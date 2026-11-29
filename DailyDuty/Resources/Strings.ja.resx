@@ -162,7 +162,7 @@
     <value>モジュール設定</value>
   </data>
   <data name="ConfigNodeBase_FeatureSettings" xml:space="preserve">
-    <value>Feature Settings</value>
+    <value>一般設定</value>
   </data>
   <data name="DataNodeBase_ModuleData" xml:space="preserve">
     <value>モジュールの情報</value>
@@ -545,6 +545,18 @@
   <data name="WondrousTails_ShuffleNotification" xml:space="preserve">
     <value>シャッフル可能なときに通知</value>
   </data>
+  <data name="WondrousTails_ClickableLinkLabel" xml:space="preserve">
+    <value>クリック可能なリンク</value>
+  </data>
+  <data name="WondrousTails_FeatureOptions" xml:space="preserve">
+    <value>機能設定</value>
+  </data>
+  <data name="WondrousTails_NotificationOptions" xml:space="preserve">
+    <value>通知設定</value>
+  </data>
+  <data name="WondrousTails_Overlay" xml:space="preserve">
+    <value>コンテンツファインダーオーバーレイ</value>
+  </data>
   <data name="WondrousTails_BookObtained" xml:space="preserve">
     <value>空想帳を入手済み</value>
   </data>
@@ -696,7 +708,7 @@
     <value>Completing this duty will reward you with a sticker.</value>
   </data>
   <data name="WondrousTails_RerollsAvailable" xml:space="preserve">
-    <value>リロール可能</value>
+    <value>このコンテンツは達成済みです。ステッカー獲得のため、{0}回再挑戦できます。</value>
   </data>
   <data name="WondrousTails_StickersClaimable" xml:space="preserve">
     <value>印貼付可能</value>
@@ -715,5 +727,8 @@
   </data>
   <data name="Tooltip_AllowancesAboveThreshold" xml:space="preserve">
     <value>通知しきい値を超える残り回数：{0}</value>
+  </data>
+    <data name="WondrousTails_CloverIndicator" xml:space="preserve">
+    <value>Show Clover Indicator</value>
   </data>
 </root>

@@ -177,22 +177,22 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
         _ => $"{9 - PlacedStickers} {Strings.WondrousTails_StatusMessageStickerRemaining}",
     };
 
-    public unsafe bool PlayerHasBook
+    private unsafe bool PlayerHasBook
         => PlayerState.Instance()->HasWeeklyBingoJournal;
 
-    public unsafe DateTime Deadline
+    private unsafe DateTime Deadline
         => DateTimeOffset.FromUnixTimeSeconds(PlayerState.Instance()->GetWeeklyBingoExpireUnixTimestamp()).DateTime;
 
-    public unsafe uint SecondChancePoints
+    private unsafe uint SecondChancePoints
         => PlayerState.Instance()->WeeklyBingoNumSecondChancePoints;
 
-    public unsafe int PlacedStickers
+    private unsafe int PlacedStickers
         => PlayerState.Instance()->WeeklyBingoNumPlacedStickers;
 
-    public bool IsNewBookAvailable
+    private bool IsNewBookAvailable
         => DateTime.UtcNow > Deadline - TimeSpan.FromDays(7);
 
-    public unsafe bool IsBookExpired
+    private unsafe bool IsBookExpired
         => PlayerState.Instance()->IsWeeklyBingoExpired();
 
     private static unsafe bool IsStickerAvailable
@@ -207,7 +207,7 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
 
         switch (taskState) {
             case PlayerState.WeeklyBingoTaskStatus.Claimed when this is { PlacedStickers: > 0, SecondChancePoints: > 0 }:
-                IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, $"{SecondChancePoints} {Strings.WondrousTails_RerollsAvailable}");
+                IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, string.Format(Strings.WondrousTails_RerollsAvailable, SecondChancePoints));
                 break;
 
             case PlayerState.WeeklyBingoTaskStatus.Claimable:

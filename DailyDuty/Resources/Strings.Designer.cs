@@ -186,7 +186,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Feature Settings.
+        ///     Looks up a localized string similar to General Settings.
         /// </summary>
         internal static string ConfigNodeBase_FeatureSettings {
             get {
@@ -1921,6 +1921,15 @@ namespace Resources {
                 return ResourceManager.GetString("WondrousTails_BookObtained", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Clickable Link.
+        /// </summary>
+        internal static string WondrousTails_ClickableLinkLabel {
+            get {
+                return ResourceManager.GetString("WondrousTails_ClickableLinkLabel", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Completing this duty will reward you with a sticker..
@@ -1957,6 +1966,42 @@ namespace Resources {
                 return ResourceManager.GetString("WondrousTails_ForgotBook", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Feature Options.
+        /// </summary>
+        internal static string WondrousTails_FeatureOptions {
+            get {
+                return ResourceManager.GetString("WondrousTails_FeatureOptions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Color Duty Finder Text.
+        /// </summary>
+        internal static string WondrousTails_ColorDutyFinderText {
+            get {
+                return ResourceManager.GetString("WondrousTails_ColorDutyFinderText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Show Clover Indicator.
+        /// </summary>
+        internal static string WondrousTails_CloverIndicator {
+            get {
+                return ResourceManager.GetString("WondrousTails_CloverIndicator", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Duty Finder Text Color.
+        /// </summary>
+        internal static string WondrousTails_DutyFinderColor {
+            get {
+                return ResourceManager.GetString("WondrousTails_DutyFinderColor", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Instance Notifications.
@@ -1973,6 +2018,24 @@ namespace Resources {
         internal static string WondrousTails_NewBookAvailable {
             get {
                 return ResourceManager.GetString("WondrousTails_NewBookAvailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Notification Options.
+        /// </summary>
+        internal static string WondrousTails_NotificationOptions {
+            get {
+                return ResourceManager.GetString("WondrousTails_NotificationOptions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Duty Finder Overlay.
+        /// </summary>
+        internal static string WondrousTails_Overlay {
+            get {
+                return ResourceManager.GetString("WondrousTails_Overlay", resourceCulture);
             }
         }
         
@@ -2072,6 +2135,15 @@ namespace Resources {
         internal static string WondrousTails_StickersClaimable {
             get {
                 return ResourceManager.GetString("WondrousTails_StickersClaimable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to [DailyDuty] This duty is a Wondrous Tails task.
+        /// </summary>
+        internal static string WondrousTailsNode_DutyNotification {
+            get {
+                return ResourceManager.GetString("WondrousTailsNode_DutyNotification", resourceCulture);
             }
         }
         
