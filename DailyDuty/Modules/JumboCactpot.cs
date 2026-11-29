@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using DailyDuty.Data;
 using DailyDuty.UI;
@@ -99,13 +100,15 @@ public class JumboCactpot : Module<JumboCactpotData, JumboCactpotConfig>, ISpeci
 
     unsafe void INpcInteractListener.OnNpcInteract(EventFramework* thisPtr, GameObject* gameObject, EventId eventId, short scene, ulong sceneFlags, uint* sceneData, byte sceneDataCount) {
         if (gameObject->BaseId is not 1010446) return;
+        if (scene is not 9) return;
 
         Data.Tickets.Clear();
 
-        for (var i = 0; i < 3; i++) {
-            var ticketValue = sceneData[i + 2];
-            if (ticketValue != 10000) {
-                Data.Tickets.Add((int)ticketValue);
+        foreach (var index in Enumerable.Range(2, 3)) {
+            var ticketValue = (int)sceneData[index];
+
+            if (ticketValue is not 10_000) {
+                Data.Tickets.Add(ticketValue);
             }
         }
 
@@ -119,17 +122,24 @@ public class JumboCactpot : Module<JumboCactpotData, JumboCactpotConfig>, ISpeci
         var sender = eventArgs.EventKind;
 
         switch (sender) {
+            // Sender is Self, "Purchase" button clicked.
             case 0 when data >= 0:
                 ticketData = data;
                 break;
 
+            // SelectYesNo Events
             case 5:
                 switch (data) {
+
+                    // "X" button clicked.
                     case -1:
+
+                    // "No" button clicked.
                     case 1:
                         ticketData = -1;
                         break;
 
+                    // "Yes" button clicked.
                     case 0 when ticketData >= 0:
                         Data.Tickets.Add(ticketData);
                         ticketData = -1;

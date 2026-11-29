@@ -8,17 +8,22 @@ namespace DailyDuty.Extensions;
 
 public static class AtkValueExtensions {
     extension(AgentReceiveEventArgs args) {
-        public unsafe Span<AtkValuePtr> AtkValueSpan
-            => new((AtkValuePtr*)args.AtkValues, (int)args.ValueCount);
+        public unsafe Span<AtkValue> AtkValueSpan
+            => new((AtkValue*)args.AtkValues, (int)args.ValueCount);
     }
 
     extension(AddonArgs addon) {
-        public Span<AtkValuePtr> AtkValueSpan
+        public Span<AtkValue> AtkValueSpan
             => addon.Addon.AtkValueSpan;
     }
 
     extension(AtkUnitBasePtr addon) {
-        public unsafe Span<AtkValuePtr> AtkValueSpan
-            => new((AtkValuePtr*)((AtkUnitBase*)addon.Address)->AtkValues, addon.AtkValuesCount);
+        public unsafe Span<AtkValue> AtkValueSpan
+            => new(((AtkUnitBase*)addon.Address)->AtkValues, addon.AtkValuesCount);
+    }
+
+    extension(AtkValue atkValue) {
+        public unsafe bool TryGet<T>(out T result) where T : struct
+            => new AtkValuePtr((nint)(&atkValue)).TryGet(out result);
     }
 }
