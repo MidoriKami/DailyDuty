@@ -230,6 +230,7 @@ public class SystemController : IAsyncDisposable {
                 IPluginLog.Get().Debug(
                     $"[FrameworkEvent]\n" +
                     $"  Scene: {scene}\n" +
+                    $"  GameObject BaseId: {(gameObject == null ? "null" : gameObject->BaseId.ToString())}\n" +
                     $"  Flags: {sceneFlags} (0x{sceneFlags:X})\n" +
                     $"  Event ID: Content={eventId.ContentId}, Entry={eventId.EntryId}, ID={eventId.Id}\n" +
                     $"  Scene Data ({sceneDataCount}):\n" +
