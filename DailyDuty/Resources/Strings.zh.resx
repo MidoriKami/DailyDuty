@@ -734,4 +734,10 @@
   <data name="Tooltip_AllowancesAboveThreshold" xml:space="preserve">
     <value>{0} 次可用次数已超过通知阈值</value>
   </data>
+    <data name="WondrousTails_CloverIndicator" xml:space="preserve">
+    <value>Show Clover Indicator</value>
+  </data>
+    <data name="WondrousTails_ColorDutyFinderText" xml:space="preserve">
+    <value>Color Duty Finder Text</value>
+  </data>
 </root>
