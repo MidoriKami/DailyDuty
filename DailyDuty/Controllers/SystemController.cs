@@ -145,6 +145,13 @@ public class SystemController : IAsyncDisposable {
                 }
                 break;
 
+            case ["eventlog"] when Config is not null:
+                Config.EnableSceneEventLogging = !Config.EnableSceneEventLogging;
+                IChatGui.Get().Print($"Scene Event Logging is now {(Config.EnableSceneEventLogging ? "Enabled" : "Disabled")}", "DailyDuty");
+                IPluginLog.Get().Info($"Scene Event Logging is now {(Config.EnableSceneEventLogging ? "Enabled" : "Disabled")}");
+                Config.Save();
+                break;
+
             default:
                 var isHandled = false;
                 foreach (var listener in CommandListeners) {
@@ -222,11 +229,13 @@ public class SystemController : IAsyncDisposable {
             if (Config?.EnableSceneEventLogging ?? false) {
                 IPluginLog.Get().Debug(
                     $"[FrameworkEvent]\n" +
-                    $"Scene: {scene}, Flags: {sceneFlags}, EventId: {eventId.ContentId}-{eventId.EntryId}-{eventId.Id} DataCount: {sceneDataCount}\n" +
-                    string.Join("\n", Enumerable.Range(0, sceneDataCount).Select(index => $"[{index}] {sceneData[index]}"))
+                    $"  Scene: {scene}\n" +
+                    $"  Flags: {sceneFlags} (0x{sceneFlags:X})\n" +
+                    $"  Event ID: Content={eventId.ContentId}, Entry={eventId.EntryId}, ID={eventId.Id}\n" +
+                    $"  Scene Data ({sceneDataCount}):\n" +
+                    string.Join("\n", Enumerable.Range(0, sceneDataCount).Select(index => $"    [{index}] {sceneData[index]}"))
                 );
             }
-
         }
         catch (Exception e) {
             IPluginLog.Get().Exception(e);
