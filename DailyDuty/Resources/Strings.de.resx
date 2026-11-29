@@ -545,9 +545,6 @@
   <data name="WondrousTails_ShuffleNotification" xml:space="preserve">
     <value>Shuffle Available Notification</value>
   </data>
-  <data name="WondrousTails_ClickableLinkLabel" xml:space="preserve">
-    <value>Clickable Link</value>
-  </data>
   <data name="WondrousTails_FeatureOptions" xml:space="preserve">
     <value>Feature Options</value>
   </data>
@@ -559,9 +556,6 @@
   </data>
   <data name="WondrousTails_DutyFinderColor" xml:space="preserve">
     <value>Duty Finder Text Color</value>
-  </data>
-  <data name="WondrousTails_NotificationOptions" xml:space="preserve">
-    <value>Notification Options</value>
   </data>
   <data name="WondrousTails_Overlay" xml:space="preserve">
     <value>Duty Finder Overlay</value>
