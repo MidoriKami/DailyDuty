@@ -1,68 +1,78 @@
 # DailyDuty
 [![Download count](https://img.shields.io/endpoint?url=https://qzysathwfhebdai6xgauhz4q7m0mzmrf.lambda-url.us-east-1.on.aws/DailyDuty)](https://github.com/MidoriKami/DailyDuty)
 
-DailyDuty is a XivLauncher/Dalamud plugin.
+DailyDuty is a plugin for XIVLauncher and Dalamud that helps you keep track of recurring daily and weekly tasks in Final Fantasy XIV.
 
-DailyDuty allows you to easily and automatically track various daily and weekly tasks.
-DailyDuty is designed for people that need _**constant reminders**_ to do things or else they will entirely forget to do them.
+It's made for players who benefit from a reminder, making it easier to remember and complete tasks with daily or weekly rewards.
 
-The goal of this plugin is to allow you to more easily and more passively complete tasks that reward weekly or daily bonuses.
-
-DailyDuty will **not** track anything to do with Retainers or Free Companies, for that use `Accountant` by `Ottermandias`
+DailyDuty does **not** track Retainers or Free Companies. For those, use `Accountant` by `Ottermandias`.
 
 ## Configuration Window
 
-You can open the configuration window with the chat command `/dd` or `/dailyduty`
+Open the configuration window with `/dd` or `/dailyduty`.
 
-This window has all the available configuration options for each module within DailyDuty
+Use this window to configure the available options for each DailyDuty module.
 
-<img width="705" height="596" alt="image" src="https://github.com/user-attachments/assets/7d218ae1-9d04-4586-aad1-55863c15a729" />
+<img alt="DailyDuty configuration window showing daily modules" src="screenshots/configuration-daily.png" />
 
 ## Status Display
 
-Each module can show you its current status at a glance to see basic information.
+Check a module's status at a glance to see a summary of where things stand.
 
-<img width="703" height="596" alt="image" src="https://github.com/user-attachments/assets/90109bd4-7884-4d59-b36f-6e04a99267d7" />
+<img alt="Weekly module list and Challenge Log status" src="screenshots/module-status-weekly.png" />
 
 ## Data Display
 
-You can also see the current state of all the data that is being tracked via the data tab.
+The Data tab shows the current state of the information DailyDuty is tracking.
 
-<img width="705" height="597" alt="image" src="https://github.com/user-attachments/assets/c61e5708-1184-4f12-b769-f96be6a348ec" />
+<img alt="Challenge Log data display" src="screenshots/challenge-log-data.png" />
 
 ## Module Configuration
 
-Modes are enabled and configured independently from each other and can be configured from the gear button near the module name in the main window.
+Enable and configure each module independently using the gear button beside its name in the main window.
 
-<img width="803" height="470" alt="image" src="https://github.com/user-attachments/assets/ec2e4cc7-a806-4498-b7a9-f623427ea113" />
+Every module has notification settings. Some also have module-specific options, such as choosing which entries count toward completion.
 
-All modules have Notification Settings, but not all modules will have settings for the module itself.
+<img alt="Notification settings for a module" src="screenshots/notification-settings.png" />
+
+For modules with configurable tracking, choose which entries count toward completion.
+
+<img alt="Challenge Log tracking settings" src="screenshots/module-tracking-settings.png" />
+
+## Timers Overlay
+
+The Timers Overlay can show countdowns for selected modules. Customize its label, appearance, size, visibility, and behavior.
+
+<img alt="Timers Overlay display settings" src="screenshots/timers-overlay-settings.png" />
 
 ## Todo Panel
 
-The primary way to track what tasks are still outstanding is via the Todo Panels, you can have several panels each configured to track a different set of modules, or even the same modules.
+Todo Panels show which tasks are still outstanding. Create multiple panels and choose which modules each one tracks—you can use different module combinations or repeat the same modules across panels.
 
-<img width="971" height="924" alt="image" src="https://github.com/user-attachments/assets/b15eb5f9-1dd6-48a4-b999-029848b8be2a" />
+Configure which modules each panel tracks, and choose when to hide the panel.
 
-Hovering over an entry in the Todo Panel will show a tooltip elaborating on the modules specific status, and some modules will have a click interaction that will take you to the relevent location to do that task.
+<img alt="Todo Panel visibility settings" src="screenshots/todo-panel-feature-settings.png" />
 
-Note: Not all modules have tooltips, and not all modules have click interactions.
+<img alt="Todo Panel module selection settings" src="screenshots/todo-panel-module-settings.png" />
 
-<img width="403" height="293" alt="image" src="https://github.com/user-attachments/assets/1ecd7843-c16a-4b7a-a169-c4cf84a0d6b5" />
+Hover over an entry to see more detail about that module's status. Some entries are clickable and take you to the relevant place to complete the task.
+
+Not every module provides a tooltip or a clickable action.
+
+<img width="403" height="293" alt="Todo Panel entry with additional details" src="https://github.com/user-attachments/assets/1ecd7843-c16a-4b7a-a169-c4cf84a0d6b5" />
 
 ## Chat Notifications
 
-DailyDuty also uses chat messages to notify you of tasks that are able to be completed.
+DailyDuty can send chat messages when a task is available to complete.
 
-You will not see notifications for tasks that aren't yet available to be completed, such as Fashion Report, until there is something that you the user are able to do.
+You won't receive a notification for a task until there's something you can do. For example, Fashion Report notifications wait until the activity becomes available.
 
-You will not see notifications for tasks that are "Complete", you can use `/dd status` to view the status of the various modules.
+Completed tasks don't generate notifications. Use `/dd` to check the status of the modules.
 
-DailyDuty also includes clickable chat links that have an associated action they will do once clicked on.
-Modules that have clickable links will describe what that modules links will do, and allow you to enable or disable the link.
+Some notifications include clickable links that perform an action. Modules with these links explain what they do and let you enable or disable them.
 
-**All chat messages can only been seen by you, Dalamud Plugins are client side only**
- 
- (Example notifications, this is not a complete list)
- 
-![image](https://user-images.githubusercontent.com/9083275/172264986-6a4a5528-9e65-4d30-bd84-288e36ce26da.png)
+**Chat messages are only visible to you; Dalamud plugins run client-side.**
+
+Examples of chat notifications (not a complete list):
+
+![img.png](img.png)
