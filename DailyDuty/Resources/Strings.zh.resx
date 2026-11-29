@@ -162,7 +162,7 @@
     <value>模块设置</value>
   </data>
   <data name="ConfigNodeBase_FeatureSettings" xml:space="preserve">
-    <value>常规设置</value>
+    <value>General Settings</value>
   </data>
   <data name="DataNodeBase_ModuleData" xml:space="preserve">
     <value>模块数据</value>
@@ -545,17 +545,20 @@
   <data name="WondrousTails_ShuffleNotification" xml:space="preserve">
     <value>可重抽通知</value>
   </data>
-  <data name="WondrousTails_ClickableLinkLabel" xml:space="preserve">
-    <value>可点击链接</value>
-  </data>
   <data name="WondrousTails_FeatureOptions" xml:space="preserve">
-    <value>功能选项</value>
+    <value>Feature Options</value>
   </data>
-  <data name="WondrousTails_NotificationOptions" xml:space="preserve">
-    <value>通知选项</value>
+  <data name="WondrousTails_CloverIndicator" xml:space="preserve">
+    <value>Show Clover Indicator</value>
+  </data>
+  <data name="WondrousTails_ColorDutyFinderText" xml:space="preserve">
+    <value>Color Duty Finder Text</value>
+  </data>
+  <data name="WondrousTails_DutyFinderColor" xml:space="preserve">
+    <value>Duty Finder Text Color</value>
   </data>
   <data name="WondrousTails_Overlay" xml:space="preserve">
-    <value>任务搜索器覆盖层</value>
+    <value>Duty Finder Overlay</value>
   </data>
   <data name="WondrousTails_BookObtained" xml:space="preserve">
     <value>已获得天书</value>
@@ -708,10 +711,13 @@
     <value>完成此副本即可获得一张贴纸。</value>
   </data>
   <data name="WondrousTails_RerollsAvailable" xml:space="preserve">
-    <value>该副本已领取奖励；可用 {0} 次重抽机会再次挑战以获得贴纸。</value>
+    <value>Duty claimed; {0} rerolls to try again for a sticker.</value>
   </data>
   <data name="WondrousTails_StickersClaimable" xml:space="preserve">
     <value>可领取贴纸</value>
+  </data>
+  <data name="WondrousTailsNode_DutyNotification" xml:space="preserve">
+    <value>[DailyDuty] This duty is a Wondrous Tails task</value>
   </data>
   <data name="DutyRoulette_DutyFinderTooltip" xml:space="preserve">
     <value>[DailyDuty] 随机任务功能</value>
