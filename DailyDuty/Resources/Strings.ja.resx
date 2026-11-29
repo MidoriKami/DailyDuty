@@ -162,7 +162,7 @@
     <value>モジュール設定</value>
   </data>
   <data name="ConfigNodeBase_FeatureSettings" xml:space="preserve">
-    <value>一般設定</value>
+    <value>General Settings</value>
   </data>
   <data name="DataNodeBase_ModuleData" xml:space="preserve">
     <value>モジュールの情報</value>
@@ -456,7 +456,7 @@
     <value>現在の完了数</value>
   </data>
   <data name="FauxHollows_TooltipRemainingCompletions" xml:space="preserve">
-    <value>幻討滅戦の残り完了回数：{0}回。</value>
+    <value>{0} Unreal Trial completion(s) remaining.</value>
   </data>
   <data name="GrandCompanySquadron_MissionCompleted" xml:space="preserve">
     <value>小隊任務完了</value>
@@ -546,16 +546,25 @@
     <value>シャッフル可能なときに通知</value>
   </data>
   <data name="WondrousTails_ClickableLinkLabel" xml:space="preserve">
-    <value>クリック可能なリンク</value>
+    <value>Clickable Link</value>
   </data>
   <data name="WondrousTails_FeatureOptions" xml:space="preserve">
-    <value>機能設定</value>
+    <value>Feature Options</value>
+  </data>
+  <data name="WondrousTails_CloverIndicator" xml:space="preserve">
+    <value>Show Clover Indicator</value>
+  </data>
+  <data name="WondrousTails_ColorDutyFinderText" xml:space="preserve">
+    <value>Color Duty Finder Text</value>
+  </data>
+  <data name="WondrousTails_DutyFinderColor" xml:space="preserve">
+    <value>Duty Finder Text Color</value>
   </data>
   <data name="WondrousTails_NotificationOptions" xml:space="preserve">
-    <value>通知設定</value>
+    <value>Notification Options</value>
   </data>
   <data name="WondrousTails_Overlay" xml:space="preserve">
-    <value>コンテンツファインダーオーバーレイ</value>
+    <value>Duty Finder Overlay</value>
   </data>
   <data name="WondrousTails_BookObtained" xml:space="preserve">
     <value>空想帳を入手済み</value>
@@ -708,10 +717,13 @@
     <value>Completing this duty will reward you with a sticker.</value>
   </data>
   <data name="WondrousTails_RerollsAvailable" xml:space="preserve">
-    <value>このコンテンツは達成済みです。ステッカー獲得のため、{0}回再挑戦できます。</value>
+    <value>Duty claimed; {0} rerolls to try again for a sticker.</value>
   </data>
   <data name="WondrousTails_StickersClaimable" xml:space="preserve">
     <value>印貼付可能</value>
+  </data>
+  <data name="WondrousTailsNode_DutyNotification" xml:space="preserve">
+    <value>[DailyDuty] This duty is a Wondrous Tails task</value>
   </data>
   <data name="DutyRoulette_DutyFinderTooltip" xml:space="preserve">
     <value>[DailyDuty] コンテンツルーレット機能</value>
@@ -726,9 +738,6 @@
     <value>[DailyDuty] Time Until Next Reset</value>
   </data>
   <data name="Tooltip_AllowancesAboveThreshold" xml:space="preserve">
-    <value>通知しきい値を超える残り回数：{0}</value>
-  </data>
-    <data name="WondrousTails_CloverIndicator" xml:space="preserve">
-    <value>Show Clover Indicator</value>
+    <value>{0} allowance(s) above the notification threshold</value>
   </data>
 </root>
