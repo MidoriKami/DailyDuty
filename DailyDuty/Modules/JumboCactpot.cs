@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using DailyDuty.Data;
 using DailyDuty.UI;
 using DailyDuty.Enums;
 using DailyDuty.Interfaces;
+using DailyDuty.Utilities;
 using Dalamud.Game.Agent;
 using Dalamud.Game.Agent.AgentArgTypes;
 using Dalamud.Plugin.Services;
@@ -16,7 +18,7 @@ using AgentId = Dalamud.Game.Agent.AgentId;
 
 namespace DailyDuty.Modules;
 
-public class JumboCactpot : Module<JumboCactpotData, JumboCactpotConfig>, IWeeklyResettable, INpcInteractListener, IClickableTooltip {
+public class JumboCactpot : Module<JumboCactpotData, JumboCactpotConfig>, ISpecialResettable, INpcInteractListener, IClickableTooltip {
 
     public override string DisplayName => Strings.JumboCactpot_DisplayName;
 
@@ -69,6 +71,9 @@ public class JumboCactpot : Module<JumboCactpotData, JumboCactpotConfig>, IWeekl
 
     public void OnTooltipClicked()
         => goldSaucerTeleportPayload?.ClickAction();
+
+    protected override DateTime GetSpecialNextResetTime()
+        => Time.NextJumboCactpotReset();
 
     protected override async Task ResetAsync() {
         Data.Tickets.Clear();
