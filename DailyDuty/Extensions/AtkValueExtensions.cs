@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Game.Agent.AgentArgTypes;
 using Dalamud.Game.NativeWrapper;
@@ -22,8 +23,8 @@ public static class AtkValueExtensions {
             => new(((AtkUnitBase*)addon.Address)->AtkValues, addon.AtkValuesCount);
     }
 
-    extension(AtkValue atkValue) {
+    extension(ref AtkValue atkValue) {
         public unsafe bool TryGet<T>(out T result) where T : struct
-            => new AtkValuePtr((nint)(&atkValue)).TryGet(out result);
+            => new AtkValuePtr((nint)Unsafe.AsPointer(ref atkValue)).TryGet(out result);
     }
 }
