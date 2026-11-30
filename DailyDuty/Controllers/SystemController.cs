@@ -169,7 +169,7 @@ public class SystemController : IAsyncDisposable {
         Config = await SystemConfig.Load();
 
         await Task.WhenAll(Toggleables
-            .Where(toggleable => Config.EnabledModules.Contains(toggleable.DisplayName))
+            .Where(toggleable => Config.EnabledModules.Contains(toggleable.GetType().Name))
             .Select(module => EnableModule(module, false))
         );
 
@@ -290,7 +290,7 @@ public class SystemController : IAsyncDisposable {
             }
 
             if (addToList) {
-                Config.EnabledModules.Add(toggleable.DisplayName);
+                Config.EnabledModules.Add(toggleable.GetType().Name);
                 await Config.Save();
             }
 
@@ -351,7 +351,7 @@ public class SystemController : IAsyncDisposable {
             toggleable.Enabled = false;
 
             if (removeFromList) {
-                Config.EnabledModules.Remove(toggleable.DisplayName);
+                Config.EnabledModules.Remove(toggleable.GetType().Name);
                 await Config.Save();
             }
 
