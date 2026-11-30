@@ -609,7 +609,7 @@
     <value>张怪物通缉令未完成</value>
   </data>
   <data name="JumboCactpot_StatusMessageRemaining" xml:space="preserve">
-    <value>彩票剩余数</value>
+    <value>张彩票未使用</value>
   </data>
   <data name="Levequest_StatusMessageIncomplete" xml:space="preserve">
     <value>个理符任务即可达到报酬上限</value>
