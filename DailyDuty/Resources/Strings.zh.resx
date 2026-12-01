@@ -162,7 +162,7 @@
     <value>模块设置</value>
   </data>
   <data name="ConfigNodeBase_FeatureSettings" xml:space="preserve">
-    <value>General Settings</value>
+    <value>通用设置</value>
   </data>
   <data name="DataNodeBase_ModuleData" xml:space="preserve">
     <value>模块数据</value>
@@ -546,19 +546,19 @@
     <value>可重抽通知</value>
   </data>
   <data name="WondrousTails_FeatureOptions" xml:space="preserve">
-    <value>Feature Options</value>
+    <value>功能选项</value>
   </data>
   <data name="WondrousTails_CloverIndicator" xml:space="preserve">
-    <value>Show Clover Indicator</value>
+    <value>显示幸运草标记</value>
   </data>
   <data name="WondrousTails_ColorDutyFinderText" xml:space="preserve">
-    <value>Color Duty Finder Text</value>
+    <value>着色任务搜索器文本</value>
   </data>
   <data name="WondrousTails_DutyFinderColor" xml:space="preserve">
-    <value>Duty Finder Text Color</value>
+    <value>任务搜索器文本颜色</value>
   </data>
   <data name="WondrousTails_Overlay" xml:space="preserve">
-    <value>Duty Finder Overlay</value>
+    <value>任务搜索器悬浮窗</value>
   </data>
   <data name="WondrousTails_BookObtained" xml:space="preserve">
     <value>已获得天书</value>
@@ -609,7 +609,7 @@
     <value>张怪物通缉令未完成</value>
   </data>
   <data name="JumboCactpot_StatusMessageRemaining" xml:space="preserve">
-    <value>彩票剩余数</value>
+    <value>张彩票未使用</value>
   </data>
   <data name="Levequest_StatusMessageIncomplete" xml:space="preserve">
     <value>个理符任务即可达到报酬上限</value>
@@ -711,13 +711,13 @@
     <value>完成此副本即可获得一张贴纸。</value>
   </data>
   <data name="WondrousTails_RerollsAvailable" xml:space="preserve">
-    <value>Duty claimed; {0} rerolls to try again for a sticker.</value>
+    <value>副本已贴贴纸；剩余 {0} 次重抽，可重置并重新完成以获取贴纸。</value>
   </data>
   <data name="WondrousTails_StickersClaimable" xml:space="preserve">
     <value>可领取贴纸</value>
   </data>
   <data name="WondrousTailsNode_DutyNotification" xml:space="preserve">
-    <value>[DailyDuty] This duty is a Wondrous Tails task</value>
+    <value>[DailyDuty] 此副本为天书奇谈任务</value>
   </data>
   <data name="DutyRoulette_DutyFinderTooltip" xml:space="preserve">
     <value>[DailyDuty] 随机任务功能</value>
