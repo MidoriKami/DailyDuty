@@ -153,7 +153,7 @@ public sealed class TodoPanelNode : OverlayNode {
         if (PanelConfig.AttachToQuestList) {
             var todoAddon = new AtkUnitBasePtr((nint)RaptureAtkUnitManager.Instance()->GetAddonByName("_ToDoList"));
             if (!todoAddon.IsNull) {
-                Position = todoAddon.Position + todoAddon.ScaledSize - new Vector2(Width / Scale.X, 0.0f);
+                Position = todoAddon.Position + todoAddon.ScaledSize - new Vector2(Width * Scale.X, 0.0f);
             }
         }
 
