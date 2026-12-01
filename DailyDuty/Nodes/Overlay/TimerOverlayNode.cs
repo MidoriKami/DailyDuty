@@ -151,7 +151,7 @@ public sealed class TimerOverlayNode : OverlayNode {
         var timerPeriod = Module.ResetPeriod;
 
         // Hide when completed
-        if ((timerData?.HideWhenCompleted ?? false) && timeRemaining.TotalSeconds <= 0) {
+        if ((timerData?.HideWhenCompleted ?? false) && Module.GetStatus() is CompletionStatus.Complete) {
             IsVisible = false;
             return;
         }
