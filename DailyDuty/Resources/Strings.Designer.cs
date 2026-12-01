@@ -1624,6 +1624,15 @@ namespace Resources {
                 return ResourceManager.GetString("TodoOverlay_ButtonAlpha", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Collapsed.
+        /// </summary>
+        internal static string TodoOverlay_Collapsed {
+            get {
+                return ResourceManager.GetString("TodoOverlay_Collapsed", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Display Label.

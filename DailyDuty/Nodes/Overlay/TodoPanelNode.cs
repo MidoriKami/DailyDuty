@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using DailyDuty.Enums;
@@ -32,7 +31,6 @@ public sealed class TodoPanelNode : OverlayNode {
     private readonly TextNode noModulesTextNode;
 
     private readonly Dictionary<IModule, TextNode> entryNodes = new();
-    private readonly Dictionary<IModule, bool> previousVisibility = new();
 
     private readonly ContextMenu optionsMenu = new();
 
@@ -115,6 +113,8 @@ public sealed class TodoPanelNode : OverlayNode {
             PanelConfig.Position = Position;
             config.Save();
         };
+
+        UpdateCollapsedState();
     }
 
     private static void ShowModuleTooltip(TextNode textNode, ITooltip tooltip) {
@@ -166,12 +166,11 @@ public sealed class TodoPanelNode : OverlayNode {
                 textNode.TextOutlineColor = PanelConfig.OutlineColor;
                 textNode.AlignmentType = textAlignment;
             }
-            windowFrameNode.Alpha = PanelConfig.Alpha;
             optionsButtonNode.Alpha = MathF.Max(0.1f, PanelConfig.ButtonAlpha);
             Scale = new Vector2(PanelConfig.Scale, PanelConfig.Scale);
             moduleListNode.ItemSpacing = PanelConfig.ItemSpacing;
-            windowFrameNode.IsVisible = PanelConfig.ShowFrame;
             titleTextNode.String = PanelConfig.Label;
+            UpdateCollapsedState();
 
             if (Math.Abs(Width - PanelConfig.Width) > 0.5f) {
                 Size = new Vector2(PanelConfig.Width, Height);
@@ -181,6 +180,7 @@ public sealed class TodoPanelNode : OverlayNode {
         }
 
         var changed = false;
+        var anyVisible = false;
 
         foreach (var (module, textNode) in entryNodes) {
             var visible = module.Enabled
@@ -188,25 +188,19 @@ public sealed class TodoPanelNode : OverlayNode {
                           && PanelConfig.Modules.Contains(module.DisplayName)
                           && module.GetStatus().RequiresAction;
 
-            if (previousVisibility.TryGetValue(module, out var prev) && prev == visible) {
-                continue;
-            }
+            anyVisible |= visible;
 
-            previousVisibility[module] = visible;
+            if (textNode.IsVisible == visible) continue;
             textNode.IsVisible = visible;
             changed = true;
         }
 
         if (changed) {
             moduleListNode.UpdateLayout();
-
-            var anyVisible = previousVisibility.Values.Any(v => v);
-            noModulesTextNode.IsVisible = !anyVisible;
-
-            if (PanelConfig.AutoHideWhenEmpty) {
-                IsVisible = anyVisible;
-            }
         }
+
+        noModulesTextNode.IsVisible = !PanelConfig.Collapsed && !anyVisible;
+        IsVisible = !PanelConfig.AutoHideWhenEmpty || anyVisible;
 
         EnableMoving = PanelConfig.EnableMoving;
 
@@ -216,26 +210,30 @@ public sealed class TodoPanelNode : OverlayNode {
         }
     }
 
-    public void Show() {
-        IsVisible = true;
-    }
-
-    public void Hide() {
-        IsVisible = false;
-    }
-
-    public bool HasVisibleItems() {
-        return previousVisibility.Values.Any(v => v);
+    private void UpdateCollapsedState() {
+        horizontalLineNode.IsVisible = !PanelConfig.Collapsed;
+        moduleListNode.IsVisible = !PanelConfig.Collapsed;
+        windowFrameNode.IsVisible = PanelConfig is { ShowFrame: true, Collapsed: false };
     }
 
     private void ShowOptionsContextMenu() {
         optionsMenu.Clear();
 
         optionsMenu.AddItem(new ContextMenuItem {
+            Name = PanelConfig.Collapsed ? "Uncollapse" : "Collapse",
+            OnClick = () => {
+                PanelConfig.Collapsed = !PanelConfig.Collapsed;
+                PanelConfig.IsDirty = true;
+                Config.Save();
+            },
+        });
+
+        optionsMenu.AddItem(new ContextMenuItem {
             Name = PanelConfig.ShowFrame ? "Hide Background" : "Show Background",
+            IsEnabled = !PanelConfig.Collapsed,
             OnClick = () => {
                 PanelConfig.ShowFrame = !PanelConfig.ShowFrame;
-                windowFrameNode.IsVisible = PanelConfig.ShowFrame;
+                windowFrameNode.IsVisible = PanelConfig is { ShowFrame: true, Collapsed: false };
                 Config.Save();
             },
         });

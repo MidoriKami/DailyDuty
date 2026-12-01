@@ -309,6 +309,9 @@
   <data name="TodoOverlay_ButtonAlpha" xml:space="preserve">
     <value>Button Alpha</value>
   </data>
+  <data name="TodoOverlay_Collapsed" xml:space="preserve">
+    <value>Collapsed</value>
+  </data>
   <data name="TodoOverlay_EnableMoving" xml:space="preserve">
     <value>Enable Moving</value>
   </data>

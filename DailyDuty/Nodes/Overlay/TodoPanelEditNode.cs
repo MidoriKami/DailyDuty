@@ -32,6 +32,7 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
     private CheckboxNode enableMovingCheck = null!;
     private CheckboxNode attachToQuestListCheck = null!;
     private CheckboxNode autoHideCheck = null!;
+    private CheckboxNode collapsedCheck = null!;
     private DropDownNode<VerticalListAlignment> alignmentCombo = null!;
     private IListNode<IModule, TodoListItemNode>? moduleList;
 
@@ -39,7 +40,6 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
 
     private TodoPanelConfig? panel;
     private TodoOverlayConfig? config;
-    private TodoPanelNode? panelNode;
     private IDropDownNode<TodoPanelConfig?>? dropDownNode;
 
     public TodoPanelEditNode() {
@@ -73,12 +73,12 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
 
         if (todoOptionNode.IsChecked) {
             panel.Modules.Add(selectedModule.DisplayName);
-            panelNode?.Show();
         }
         else {
             panel.Modules.Remove(selectedModule.DisplayName);
         }
 
+        panel.IsDirty = true;
         config?.Save();
     }
 
@@ -233,15 +233,22 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
             if (panel is null) return;
 
             panel.EnableMoving = newValue;
+            panel.IsDirty = true;
         }, out enableMovingCheck)
         .Checkbox(Strings.TodoOverlay_AutoHideWhenComplete, false, newValue => {
             if (panel is null) return;
 
             panel.AutoHideWhenEmpty = newValue;
-            if (!newValue) panelNode?.Show();
-            else if (!panelNode?.HasVisibleItems() ?? false) panelNode?.Hide();
+            panel.IsDirty = true;
             config?.Save();
         }, out autoHideCheck)
+        .Checkbox(Strings.TodoOverlay_Collapsed, false, newValue => {
+            if (panel is null) return;
+
+            panel.Collapsed = newValue;
+            panel.IsDirty = true;
+            config?.Save();
+        }, out collapsedCheck)
         .Checkbox(Strings.TodoOverlay_PinToQuestList, false, newValue => {
             if (panel is null || config is null) return;
 
@@ -250,10 +257,12 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
                 foreach (var panelConfig in config.Panels) {
                     if (panelConfig != panel) {
                         panelConfig.AttachToQuestList = false;
+                        panelConfig.IsDirty = true;
                     }
                 }
             }
             panel.AttachToQuestList = newValue;
+            panel.IsDirty = true;
             config.Save();
         }, out attachToQuestListCheck)
         .Spacer(6.0f);
@@ -264,11 +273,10 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
         layoutContainer.Size = Size;
     }
 
-    public void SetPanel(TodoPanelConfig? newPanel, TodoOverlayConfig? newConfig, TodoPanelNode? newPanelNode = null, IDropDownNode<TodoPanelConfig?>? newDropDownNode = null) {
+    public void SetPanel(TodoPanelConfig? newPanel, TodoOverlayConfig? newConfig, IDropDownNode<TodoPanelConfig?>? newDropDownNode = null) {
         if (newPanel is null) {
             panel = null;
             config = null;
-            panelNode = null;
             dropDownNode = null;
 
             optionNode!.IsVisible = false;
@@ -278,7 +286,6 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
 
         panel = newPanel;
         config = newConfig;
-        panelNode = newPanelNode;
         dropDownNode = newDropDownNode;
 
         optionNode!.IsVisible = true;
@@ -306,6 +313,7 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
         spacingSlider.SetValueSilent(panel.ItemSpacing);
         alignmentCombo.SelectedOption = panel.Alignment;
         showFrameCheck.SetValueSilent(panel.ShowFrame);
+        collapsedCheck.SetValueSilent(panel.Collapsed);
 
         // Set interaction
         enableMovingCheck.SetValueSilent(panel.EnableMoving);

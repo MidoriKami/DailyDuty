@@ -317,6 +317,9 @@
   <data name="TodoOverlay_ButtonAlpha" xml:space="preserve">
     <value>Bouton Alpha</value>
   </data>
+  <data name="TodoOverlay_Collapsed" xml:space="preserve">
+    <value>Replié</value>
+  </data>
   <data name="TodoOverlay_EnableMoving" xml:space="preserve">
     <value>Active le déplacement</value>
   </data>

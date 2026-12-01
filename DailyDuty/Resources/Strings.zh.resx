@@ -317,6 +317,9 @@
   <data name="TodoOverlay_ButtonAlpha" xml:space="preserve">
     <value>按钮不透明度</value>
   </data>
+  <data name="TodoOverlay_Collapsed" xml:space="preserve">
+    <value>已折叠</value>
+  </data>
   <data name="TodoOverlay_EnableMoving" xml:space="preserve">
     <value>允许移动</value>
   </data>

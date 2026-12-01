@@ -108,7 +108,7 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
         dropDownNode.SelectedOption = newPanel;
 
         selectedPanel = newPanel;
-        panelEditNode?.SetPanel(newPanel, Config, panelNodes[newPanel], dropDownNode);
+        panelEditNode?.SetPanel(newPanel, Config, dropDownNode);
     }
 
     private void OnRemovePanelClicked() {
@@ -123,12 +123,12 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
         dropDownNode.SelectedOption = null;
 
         selectedPanel = null;
-        panelEditNode?.SetPanel(null, Config, null, dropDownNode);
+        panelEditNode?.SetPanel(null, Config, dropDownNode);
     }
 
     private void OnEditPanelSelected(TodoPanelConfig? selectedPanelConfig) {
         selectedPanel = selectedPanelConfig;
-        panelEditNode?.SetPanel(selectedPanelConfig, Config, selectedPanelConfig is not null ? panelNodes[selectedPanelConfig] : null, dropDownNode);
+        panelEditNode?.SetPanel(selectedPanelConfig, Config, dropDownNode);
     }
 
     private void BuildPanelNodes() {
@@ -172,6 +172,7 @@ public class TodoPanelConfig {
     public float Scale { get; set; } = 1.0f;
     public string Label { get; set; } = Strings.TodoOverlay_NewPanel;
     public bool ShowFrame { get; set; } = true;
+    public bool Collapsed { get; set; }
     public VerticalListAlignment Alignment { get; set; } = VerticalListAlignment.Left;
     public HashSet<string> Modules { get; set; } = [];
     public Vector4 TextColor { get; set; } = ColorHelper.GetColor(1);

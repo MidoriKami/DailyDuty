@@ -317,6 +317,9 @@
   <data name="TodoOverlay_ButtonAlpha" xml:space="preserve">
     <value>ボタンの透明度</value>
   </data>
+  <data name="TodoOverlay_Collapsed" xml:space="preserve">
+    <value>折りたたみ</value>
+  </data>
   <data name="TodoOverlay_EnableMoving" xml:space="preserve">
     <value>移動を有効にする</value>
   </data>
