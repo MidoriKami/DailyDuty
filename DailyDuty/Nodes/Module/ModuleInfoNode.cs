@@ -40,14 +40,14 @@ public class ModuleInfoNode : ResNode, INativeUpdatable {
 
     public void Update() {
         statusNode.String = module.GetStatus().ToString();
-        UpdateTimerNode(nextResetDateNode, nextResetTimeRemainingNode, module.GetNextResetTime());
+        UpdateTimeTextNode(nextResetDateNode, nextResetTimeRemainingNode, module.GetNextResetTime());
 
         if (windowEndDateNode is not null && windowEndTimeRemainingNode is not null) {
 
             if (module.GetWindowEndTime() is { } windowEndTime) {
                 windowEndDateNode.IsVisible = true;
                 windowEndTimeRemainingNode.IsVisible = true;
-                UpdateTimerNode(windowEndDateNode, windowEndTimeRemainingNode, windowEndTime);
+                UpdateTimeTextNode(windowEndDateNode, windowEndTimeRemainingNode, windowEndTime);
             }
             else {
                 windowEndDateNode.IsVisible = false;
@@ -59,7 +59,7 @@ public class ModuleInfoNode : ResNode, INativeUpdatable {
         module.UpdateDataUi();
     }
 
-    private static void UpdateTimerNode(TextNode? dateNode, TextNode? remainingNode, DateTime time) {
+    private static void UpdateTimeTextNode(TextNode? dateNode, TextNode? remainingNode, DateTime time) {
         if (time == DateTime.MaxValue) {
             dateNode?.String = "N/A";
             remainingNode?.String = "N/A";
