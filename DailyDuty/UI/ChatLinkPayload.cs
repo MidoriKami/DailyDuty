@@ -35,9 +35,9 @@ public class ChatLinkPayload : IDisposable {
 
     public static unsafe ChatLinkPayload TeleportToGrandCompany() => new(() => {
         uint? aetheryteId = IPlayerState.Get().GrandCompany.RowId switch {
-            0 => 8, // Maelstorm - Limsa
-            1 => 2, // Twin Adder - Gridania
-            2 => 9, // Immortal Flames - Ul'dah
+            1 => 8, // Maelstorm - Limsa
+            2 => 2, // Twin Adder - Gridania
+            3 => 9, // Immortal Flames - Ul'dah
             _ => null,
         };
 
