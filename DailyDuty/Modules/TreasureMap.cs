@@ -102,6 +102,7 @@ public class TreasureMap : Module<TreasureMapData, TreasureMapConfig>, ISpecialR
         IPluginLog.Get().Debug($"Player gathered {itemInfo.Name} corresponding to TreasureHuntRank#{treasureHunt.RowId}");
 
         Data.LastMapGatheredTime = DateTime.UtcNow;
+        Data.NextReset = GetSpecialNextResetTime();
         Config.Suppressed = false;
 
         Data.Save();

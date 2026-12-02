@@ -98,9 +98,20 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
 
     /// <inheritdoc/>
     public bool IsResetDue()
-        => GetNextResetTimeInternal().ToUniversalTime() < DateTime.UtcNow;
+        => GetNextResetTimeInternal().ToUniversalTime() <= DateTime.UtcNow;
 
-    private DateTime GetNextResetTimeInternal() => this switch {
+    private DateTime GetNextResetTimeInternal() {
+
+        // If next reset hasn't been initialized, write it immediately.
+        if (Data.NextReset == default) {
+            Data.NextReset = CalculateNextResetTime();
+            Data.Save();
+        }
+
+        return Data.NextReset;
+    }
+
+    private DateTime CalculateNextResetTime() => this switch {
         IDailyResettable => Time.NextDailyReset(),
         IWeeklyResettable => Time.NextWeeklyReset(),
         ISpecialResettable => GetSpecialNextResetTime(),
@@ -255,14 +266,15 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
         => Task.Run(async () => {
             await ResetAsync();
 
-            Data.NextReset = default;
+            Data.NextReset = CalculateNextResetTime();
             await Data.Save();
 
             Config.Suppressed = false;
             await Config.Save();
         });
 
-    DateTime IResettable.NextResetTime => Data.NextReset;
+    DateTime IResettable.NextResetTime
+        => GetNextResetTimeInternal();
 
     TimeSpan IResettable.ResetPeriod => this switch {
         IDailyResettable => TimeSpan.FromDays(1),
