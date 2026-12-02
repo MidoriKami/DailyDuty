@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using DailyDuty.Enums;
 using DailyDuty.Interfaces;
 using DailyDuty.Nodes.Module;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -135,14 +136,14 @@ public class ConfigWindow : NativeAddon {
     }
 
     private void OnModuleSelected(IModule? module) {
-        if (module is not null) {
+        if (module is { LoadState: State.Enabled }) {
             selectOptionTextNode?.IsVisible = false;
             infoNode?.SetModuleInfo(module);
         }
     }
 
     private void OnFeatureSelected(IFeature? feature) {
-        if (feature is not null) {
+        if (feature is { LoadState: State.Enabled }) {
             selectOptionTextNode?.IsVisible = false;
             infoNode?.SetFeatureInfo(feature);
         }

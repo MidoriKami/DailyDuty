@@ -2,6 +2,7 @@ using System.Numerics;
 using System.Threading.Tasks;
 using DailyDuty.Enums;
 using DailyDuty.Interfaces;
+using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Core.Interfaces;
 using KamiToolKit.UI.Nodes;
@@ -75,15 +76,27 @@ public class FeatureListNode : ListItemNode<IFeature>, IListItemNode {
     }
 
     private void ToggleFeature(bool shouldEnable) {
-        if (ItemData is null) return;
+        if (ItemData is not { } feature) return;
 
-        if (shouldEnable) {
-            Task.Run(() => System.Controller.EnableModule(ItemData));
-        }
-        else {
-            Task.Run(() => System.Controller.DisableModule(ItemData));
-        }
+        checkboxNode.IsEnabled = false;
 
-        OnStateChanged?.Invoke(this);
+        Task.Run(async () => {
+            if (shouldEnable) {
+                await System.Controller.EnableModule(feature);
+            }
+            else {
+                await System.Controller.DisableModule(feature);
+            }
+
+            await IFramework.Get().Run(() => {
+                if (ItemData != feature) return;
+
+                Refresh();
+
+                if (!shouldEnable && IsSelected) {
+                    OnStateChanged?.Invoke(this);
+                }
+            });
+        });
     }
 }

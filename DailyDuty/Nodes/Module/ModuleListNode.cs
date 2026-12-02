@@ -2,6 +2,7 @@ using System.Numerics;
 using System.Threading.Tasks;
 using DailyDuty.Enums;
 using DailyDuty.Interfaces;
+using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.UI;
 using KamiToolKit.Core.Interfaces;
@@ -123,15 +124,27 @@ public class ModuleListNode : ListItemNode<IModule>, IListItemNode {
     }
 
     private void ToggleModule(bool shouldEnable) {
-        if (ItemData is null) return;
+        if (ItemData is not { } module) return;
 
-        if (shouldEnable) {
-            Task.Run(() => System.Controller.EnableModule(ItemData));
-        }
-        else {
-            Task.Run(() => System.Controller.DisableModule(ItemData));
-        }
+        checkboxNode.IsEnabled = false;
 
-        OnStateChanged?.Invoke(this);
+        Task.Run(async () => {
+            if (shouldEnable) {
+                await System.Controller.EnableModule(module);
+            }
+            else {
+                await System.Controller.DisableModule(module);
+            }
+
+            await IFramework.Get().Run(() => {
+                if (ItemData != module) return;
+
+                Refresh();
+
+                if (!shouldEnable && IsSelected) {
+                    OnStateChanged?.Invoke(this);
+                }
+            });
+        });
     }
 }
