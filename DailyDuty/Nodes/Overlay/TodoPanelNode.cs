@@ -42,6 +42,7 @@ public sealed class TodoPanelNode : OverlayNode {
         Config = config;
 
         Position = panelConfig.Position ?? (Vector2)AtkStage.Instance()->ScreenSize / 2.0f;
+        Scale = new Vector2(panelConfig.Scale, panelConfig.Scale);
 
         windowFrameNode = new WindowFrameNode {
             IsVisible = panelConfig.ShowFrame,
