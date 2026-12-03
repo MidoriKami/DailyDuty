@@ -16,6 +16,7 @@ public class ModuleInfoNode : ResNode, INativeUpdatable {
     private TextNode nextResetTimeRemainingNode = null!;
     private TextNode? windowEndDateNode;
     private TextNode? windowEndTimeRemainingNode;
+    private bool isDataTabBuilt;
 
     public ModuleInfoNode(IModule module) {
         this.module = module;
@@ -56,7 +57,9 @@ public class ModuleInfoNode : ResNode, INativeUpdatable {
 
         }
 
-        module.UpdateDataUi();
+        if (isDataTabBuilt) {
+            module.UpdateDataUi();
+        }
     }
 
     private static void UpdateTimeTextNode(TextNode? dateNode, TextNode? remainingNode, DateTime time) {
@@ -105,13 +108,16 @@ public class ModuleInfoNode : ResNode, INativeUpdatable {
         }
     }
 
-    private void BuildDataTab(NodeBuilder dataBuilder)
-        => dataBuilder
+    private void BuildDataTab(NodeBuilder dataBuilder) {
+        dataBuilder
             .Spacer(10.0f)
             .TextCentered(Strings.DataNodeBase_ModuleData, 14)
             .Separator()
             .Spacer(5.0f)
             .BuildAction(module.BuildDataUi);
+
+        isDataTabBuilt = true;
+    }
 
     private void BuildConfigTab(NodeBuilder configBuilder) {
 
