@@ -41,6 +41,7 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
     private TodoPanelConfig? panel;
     private TodoOverlayConfig? config;
     private IDropDownNode<TodoPanelConfig?>? dropDownNode;
+    private bool styleTabBuilt;
 
     public TodoPanelEditNode() {
         layoutContainer = NativeUiBuilder.Create(builder => builder
@@ -82,17 +83,22 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
         config?.Save();
     }
 
-    private void BuildFeaturesTab(NodeBuilder builder) => builder
-        .Spacer(10.0f)
-        .VerticalList(options => options
-            .Scrolling(BuildScrollableFeatures, scrollingNode => {
-                scrollingNode.LayoutFill = LayoutFill.Both;
-                scrollingNode.AutoHideScrollBar = true;
-            }),
-            content => {
-                content.LayoutFill = LayoutFill.Both;
-                content.ItemSpacing = 8.0f;
-            });
+    private void BuildFeaturesTab(NodeBuilder builder) {
+        builder
+            .Spacer(10.0f)
+            .VerticalList(options => options
+                .Scrolling(BuildScrollableFeatures, scrollingNode => {
+                    scrollingNode.LayoutFill = LayoutFill.Both;
+                    scrollingNode.AutoHideScrollBar = true;
+                }),
+                content => {
+                    content.LayoutFill = LayoutFill.Both;
+                    content.ItemSpacing = 8.0f;
+                });
+
+        styleTabBuilt = true;
+        UpdateStyleControls();
+    }
 
     private void BuildScrollableFeatures(NodeBuilder builder) => builder
         .Spacer(5.0f)
@@ -291,14 +297,22 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
         optionNode!.IsVisible = true;
         warningNode!.IsVisible = false;
 
-        // Set panel info
-        labelInput.SetValueSilent(panel.Label);
-
         // Update module list reference data
         if (moduleList is not null) {
             moduleList.NodeReferenceData = panel;
             moduleList.Update();
         }
+
+        if (!styleTabBuilt) return;
+
+        UpdateStyleControls();
+    }
+
+    private void UpdateStyleControls() {
+        if (panel is null) return;
+
+        // Set panel info
+        labelInput.SetValueSilent(panel.Label);
 
         // Set appearance
         textColorEdit.CurrentColor = panel.TextColor;
