@@ -168,6 +168,7 @@ public sealed class TodoPanelNode : OverlayNode {
                 textNode.AlignmentType = textAlignment;
             }
             optionsButtonNode.Alpha = MathF.Max(0.1f, PanelConfig.ButtonAlpha);
+            windowFrameNode.Alpha = PanelConfig.Alpha;
             Scale = new Vector2(PanelConfig.Scale, PanelConfig.Scale);
             moduleListNode.ItemSpacing = PanelConfig.ItemSpacing;
             titleTextNode.String = PanelConfig.Label;
