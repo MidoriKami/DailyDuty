@@ -9,6 +9,7 @@ using Dalamud.Plugin.Services;
 using KamiToolKit.UI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
+using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Overlays.UiOverlay;
 
@@ -23,9 +24,11 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
     private OverlayController? overlayController;
 
     private readonly Dictionary<TodoPanelConfig, TodoPanelNode> panelNodes = [];
+
     private TodoPanelEditNode? panelEditNode;
     private TodoPanelConfig? selectedPanel;
-    private DropDownNode<TodoPanelConfig?> dropDownNode = null!;
+    private DropDownNode<TodoPanelConfig?>? dropDownNode;
+    private TextNode? selectPanelWarningNode;
 
     public override async Task EnableAsync() {
         Config = await TodoOverlayConfig.Load();
@@ -37,14 +40,14 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
     }
 
     public override async Task DisableAsync() {
-        await IFramework.Get().Run(() => {
-            overlayController?.Dispose();
-            overlayController = null;
-        });
+        await overlayController.DisposeAsyncSafe();
+        overlayController = null;
 
         panelEditNode = null;
-
         selectedPanel = null;
+        dropDownNode = null;
+        selectPanelWarningNode = null;
+
         panelNodes.Clear();
     }
 
@@ -91,9 +94,15 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
                 removeBuilder => removeBuilder
                     .CircleButton(CircleButtonIcon.Cross, OnRemovePanelClicked, button => {
                         button.Size = new Vector2(24.0f, 24.0f);
+                        button.IsEnabled = false;
                     }))
             .Spacer(8.0f)
-            .AddNode(panelEditNode = new TodoPanelEditNode())
+            .FittedContent(
+                firstPage => firstPage.TextWarningFilled(Strings.TodoOverlay_SelectPanel, out selectPanelWarningNode),
+                secondPage => secondPage.AddNode(panelEditNode = new TodoPanelEditNode {
+                    IsVisible = false,
+                    OnPanelNameChanged = () => dropDownNode?.RefreshLabel(),
+                }))
         );
 
     private void OnAddPanelClicked() {
@@ -104,11 +113,8 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
 
         AddPanelNode(newPanel);
 
-        dropDownNode.Options = Config.Panels!;
-        dropDownNode.SelectedOption = newPanel;
-
-        selectedPanel = newPanel;
-        panelEditNode?.SetPanel(newPanel, Config, dropDownNode);
+        dropDownNode?.Options = Config.Panels!;
+        dropDownNode?.SelectedOption = newPanel;
     }
 
     private void OnRemovePanelClicked() {
@@ -119,16 +125,19 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
 
         RemovePanelNode(selectedPanel);
 
-        dropDownNode.Options = Config.Panels!;
-        dropDownNode.SelectedOption = null;
-
-        selectedPanel = null;
-        panelEditNode?.SetPanel(null, Config, dropDownNode);
+        dropDownNode?.Options = Config.Panels!;
+        dropDownNode?.SelectedOption = null;
     }
 
     private void OnEditPanelSelected(TodoPanelConfig? selectedPanelConfig) {
         selectedPanel = selectedPanelConfig;
-        panelEditNode?.SetPanel(selectedPanelConfig, Config, dropDownNode);
+
+        selectPanelWarningNode?.IsVisible = selectedPanelConfig is null;
+        panelEditNode?.IsVisible = selectedPanelConfig is not null;
+
+        if (selectedPanelConfig is not null) {
+            panelEditNode?.LoadPanelData(selectedPanelConfig, Config);
+        }
     }
 
     private void BuildPanelNodes() {
