@@ -177,7 +177,6 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
             overlayConfig?.Save();
         }, out showFrameNode);
 
-
     private void BuildInteractionSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TodoOverlay_Interaction)
         .Spacer(2.0f)
