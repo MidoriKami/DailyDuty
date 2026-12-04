@@ -200,8 +200,12 @@ public sealed class TodoPanelNode : OverlayNode {
             moduleListNode.UpdateLayout();
         }
 
+        var isHideInDuty = Config.HideInDuties && ICondition.Get().IsBoundByDuty;
+        var isHideInQuestEvent = Config.HideDuringQuests && ICondition.Get().IsInCutsceneOrQuestEvent;
+        var isHideWhenEmpty = PanelConfig.AutoHideWhenEmpty && !anyVisible;
+
         noModulesTextNode.IsVisible = !PanelConfig.Collapsed && !anyVisible;
-        IsVisible = !PanelConfig.AutoHideWhenEmpty || anyVisible;
+        IsVisible = !isHideInQuestEvent && !isHideInDuty && !isHideWhenEmpty;
 
         EnableMoving = PanelConfig.EnableMoving;
 
