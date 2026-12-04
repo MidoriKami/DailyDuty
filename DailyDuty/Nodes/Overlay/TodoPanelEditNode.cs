@@ -200,7 +200,7 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
             panelConfig?.AttachToQuestList = newValue;
             panelConfig?.IsDirty = true;
             overlayConfig?.Save();
-        }, out questListPinNode, configure => configure.TextTooltip = "Only one panel can be pinned at a time.")
+        }, out questListPinNode, configure => configure.TextTooltip = Strings.TodoOverlay_PinToQuestListTooltip)
         .Spacer(6.0f);
 
     private void OnModuleSelected(TodoListItemNode todoOptionNode, IModule selectedModule) {
