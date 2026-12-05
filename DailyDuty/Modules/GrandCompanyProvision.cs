@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using DailyDuty.Data;
 using DailyDuty.UI;
@@ -101,9 +102,10 @@ public class GrandCompanyProvision : Module<GrandCompanyProvisionData, GrandComp
 
             // Offset ClassJob by 8, as there's 8 non-DoH/DoL jobs at the start of the sheet that native omits
             var classJobPosition = (uint)(item.Position + 8);
+            var isComplete = Marshal.ReadByte((nint)(&item), 0x9E) == 0;
 
-            if (Data.ClassJobStatus.TryGetValue(classJobPosition, out var value) && value != !item.IsTurnInAvailable) {
-                Data.ClassJobStatus[classJobPosition] = !item.IsTurnInAvailable;
+            if (Data.ClassJobStatus.TryGetValue(classJobPosition, out var value) && value != isComplete) {
+                Data.ClassJobStatus[classJobPosition] = isComplete;
                 Data.Save();
             }
         }
