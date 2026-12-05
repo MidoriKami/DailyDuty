@@ -329,9 +329,6 @@
   <data name="TodoOverlay_PinToQuestListTooltip" xml:space="preserve">
     <value>Only one panel can be pinned at a time.</value>
   </data>
-  <data name="TodoOverlay_QuestListAttachmentLimit" xml:space="preserve">
-    <value>Only one panel can be attached to the quest list; "{0}" is already attached.</value>
-  </data>
   <data name="TodoOverlay_OutlineColor" xml:space="preserve">
     <value>文字の縁取り色</value>
   </data>
