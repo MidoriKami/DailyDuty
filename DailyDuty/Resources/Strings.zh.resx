@@ -318,13 +318,19 @@
     <value>按钮不透明度</value>
   </data>
   <data name="TodoOverlay_Collapsed" xml:space="preserve">
-    <value>Collapsed</value>
+    <value>收起</value>
   </data>
   <data name="TodoOverlay_EnableMoving" xml:space="preserve">
     <value>允许移动</value>
   </data>
   <data name="TodoOverlay_PinToQuestList" xml:space="preserve">
     <value>固定至任务列表</value>
+  </data>
+  <data name="TodoOverlay_PinToQuestListTooltip" xml:space="preserve">
+    <value>Only one panel can be pinned at a time.</value>
+  </data>
+  <data name="TodoOverlay_QuestListAttachmentLimit" xml:space="preserve">
+    <value>Only one panel can be attached to the quest list; "{0}" is already attached.</value>
   </data>
   <data name="TodoOverlay_OutlineColor" xml:space="preserve">
     <value>文字描边色</value>
