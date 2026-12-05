@@ -9,7 +9,7 @@ namespace DailyDuty.Extensions;
 public static class MobHuntExtensions {
     public static IEnumerable<MobHuntOrderType> GetValidHuntMarks(byte targetType) =>
         IDataManager.Get().GetExcelSheet<MobHuntOrderType>()
-            .Where(orderType => orderType is { RowId: not 0, Type: var type, EventItem.ValueNullable.Name.ByteLength: > 0 } && type == targetType);
+            .Where(orderType => orderType is { RowId: not 0, Type: var type, EventItem.RowId: not 0 } && type == targetType);
 
     extension(MobHunt hunt) {
         public bool IsBillComplete(byte rowId) {
