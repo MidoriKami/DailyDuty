@@ -1,3 +1,4 @@
+using Dalamud.Utility;
 using DailyDuty.Enums;
 using Lumina.Excel.Sheets;
 using Lumina.Excel;
@@ -31,7 +32,7 @@ public static class Excel {
             ContentsNote contentsNote => contentsNote.Name,
             ContentRoulette contentRoulette => contentRoulette.Name,
             ContentFinderCondition contentFinderCondition => contentFinderCondition.Name,
-            MobHuntOrderType mobHuntOrderType => mobHuntOrderType.EventItem.ValueNullable?.Name ?? string.Empty,
+            MobHuntOrderType mobHuntOrderType => ItemUtil.GetItemName(mobHuntOrderType.EventItem.RowId, includeIcon: false),
             _ => string.Empty,
         };
 
