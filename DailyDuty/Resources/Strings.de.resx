@@ -737,7 +737,4 @@
   <data name="Tooltip_AllowancesAboveThreshold" xml:space="preserve">
     <value>{0} allowance(s) above the notification threshold</value>
   </data>
-    <data name="TodoOverlay_QuestListAttachmentLimit" xml:space="preserve">
-    <value>Only one panel can be attached to the quest list; "{0}" is already attached.</value>
-  </data>
 </root>

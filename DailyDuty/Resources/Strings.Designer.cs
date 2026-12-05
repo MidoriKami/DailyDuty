@@ -1662,15 +1662,6 @@ namespace Resources {
         }
 
         /// <summary>
-        ///     Looks up a localized string similar to Only one panel can be attached to the quest list; "{0}" is already attached..
-        /// </summary>
-        internal static string TodoOverlay_QuestListAttachmentLimit {
-            get {
-                return ResourceManager.GetString("TodoOverlay_QuestListAttachmentLimit", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///     Looks up a localized string similar to Hide in Duties.
         /// </summary>
         internal static string TodoOverlay_HideInDuties {
