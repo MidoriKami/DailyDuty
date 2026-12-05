@@ -1660,6 +1660,15 @@ namespace Resources {
                 return ResourceManager.GetString("TodoOverlay_EnableMoving", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Only one panel can be attached to the quest list; "{0}" is already attached..
+        /// </summary>
+        internal static string TodoOverlay_QuestListAttachmentLimit {
+            get {
+                return ResourceManager.GetString("TodoOverlay_QuestListAttachmentLimit", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Hide in Duties.
@@ -1784,6 +1793,15 @@ namespace Resources {
         internal static string TodoOverlay_PinToQuestList {
             get {
                 return ResourceManager.GetString("TodoOverlay_PinToQuestList", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Only one panel can be pinned at a time..
+        /// </summary>
+        internal static string TodoOverlay_PinToQuestListTooltip {
+            get {
+                return ResourceManager.GetString("TodoOverlay_PinToQuestListTooltip", resourceCulture);
             }
         }
         
