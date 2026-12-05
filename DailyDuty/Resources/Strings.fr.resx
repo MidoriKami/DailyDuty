@@ -326,6 +326,9 @@
   <data name="TodoOverlay_PinToQuestList" xml:space="preserve">
     <value>Épingle à la liste des objectifs</value>
   </data>
+  <data name="TodoOverlay_PinToQuestListTooltip" xml:space="preserve">
+    <value>Only one panel can be pinned at a time.</value>
+  </data>
   <data name="TodoOverlay_OutlineColor" xml:space="preserve">
     <value>Couleur du contour du texte</value>
   </data>

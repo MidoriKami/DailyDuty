@@ -326,6 +326,9 @@
   <data name="TodoOverlay_PinToQuestList" xml:space="preserve">
     <value>クエストリストにピン留めする</value>
   </data>
+  <data name="TodoOverlay_PinToQuestListTooltip" xml:space="preserve">
+    <value>Only one panel can be pinned at a time.</value>
+  </data>
   <data name="TodoOverlay_OutlineColor" xml:space="preserve">
     <value>文字の縁取り色</value>
   </data>
