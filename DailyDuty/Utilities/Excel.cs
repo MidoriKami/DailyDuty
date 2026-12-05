@@ -32,7 +32,7 @@ public static class Excel {
             ContentsNote contentsNote => contentsNote.Name,
             ContentRoulette contentRoulette => contentRoulette.Name,
             ContentFinderCondition contentFinderCondition => contentFinderCondition.Name,
-            MobHuntOrderType mobHuntOrderType => ItemUtil.GetItemName(mobHuntOrderType.EventItem.RowId, includeIcon: false),
+            MobHuntOrderType mobHuntOrderType => ItemUtil.GetItemName(mobHuntOrderType.EventItem.RowId),
             _ => string.Empty,
         };
 
