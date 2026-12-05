@@ -42,21 +42,21 @@ public class ChatLinkPayload : IDisposable {
         };
 
         if (aetheryteId is { } realAetheryteId) {
-            Telepo.Instance()->Teleport(realAetheryteId, 0);
+            Teleport(realAetheryteId);
         }
     });
 
     public static unsafe ChatLinkPayload TeleportToGoldSaucer() => new(() =>
-        Telepo.Instance()->Teleport(62, 0));
+        Teleport(62));
 
     public static unsafe ChatLinkPayload TeleportToDomanEnclave() => new(() =>
-        Telepo.Instance()->Teleport(127, 0));
+        Teleport(127));
 
     public static unsafe ChatLinkPayload TeleportToIdyllshire() => new(() =>
-        Telepo.Instance()->Teleport(75, 0));
+        Teleport(75));
 
     public static unsafe ChatLinkPayload TeleportToUldah() => new(() =>
-        Telepo.Instance()->Teleport(9, 0));
+        Teleport(9));
 
     public static unsafe ChatLinkPayload OpenChallengeLog() => new(() =>
         UIModule.Instance()->ExecuteMainCommand(60));
@@ -87,6 +87,13 @@ public class ChatLinkPayload : IDisposable {
             AgentInventoryContext.Instance()->UseItem(wondrousTailsBookItemId);
         }
     });
+
+    private static unsafe void Teleport(uint aetheryteId) {
+        var telepo = Telepo.Instance();
+        if (telepo is null || IObjectTable.Get().LocalPlayer is null || ICondition.Get().IsBetweenAreas) return;
+
+        telepo->Teleport(aetheryteId, 0);
+    }
 
     private static unsafe void ClearDutyFinderSelection() {
         using var returnValue = new RentedAtkValues(1);
