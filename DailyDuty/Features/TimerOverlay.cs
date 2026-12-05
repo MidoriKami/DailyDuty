@@ -101,7 +101,6 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
         .VerticalList(editContent => editContent
             .Combo(
                 [.. System.Controller.Modules],
-                null!,
                 OnEditModuleSelected,
                 module => module.DisplayName,
                 node => node.LayoutFill = LayoutFill.Horizontal)
@@ -124,7 +123,7 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
         }
     }
 
-    private void OnEditModuleSelected(IModule? selectedModule)
+    private void OnEditModuleSelected(IModule selectedModule)
         => timerEditNode?.SetModule(selectedModule, Config);
 
     private void BuildTimerNodes() {
