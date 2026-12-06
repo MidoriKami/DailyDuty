@@ -327,7 +327,7 @@
     <value>固定至任务列表</value>
   </data>
   <data name="TodoOverlay_PinToQuestListTooltip" xml:space="preserve">
-    <value>Only one panel can be pinned at a time.</value>
+    <value>同一时间只可固定一个面板。</value>
   </data>
   <data name="TodoOverlay_OutlineColor" xml:space="preserve">
     <value>文字描边色</value>
