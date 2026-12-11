@@ -96,110 +96,86 @@ public class TimerEditNode : ResNode, ILayoutFiller {
         .CategoryLabel(Strings.TimersOverlay_EditTimerInfo)
         .Spacer(2.0f)
         .InputTextRow(Strings.TimersOverlay_EditLabel, newValue => {
-            if (TimerData is null) return;
-
-            TimerData.Label = newValue.IsEmpty ? module?.DisplayName ?? string.Empty : newValue.ToString();
-            TimerData.IsDirty = true;
-            config?.Save();
-        },
+                TimerData?.Label = newValue.IsEmpty ? module?.DisplayName ?? string.Empty : newValue.ToString();
+                TimerData?.IsDirty = true;
+                config?.Save();
+            },
             out labelInput);
 
     private void BuildAppearanceSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TimersOverlay_EditAppearance)
         .Spacer(2.0f)
         .ColorEditRow(Strings.TimersOverlay_EditColor, Vector4.Zero, KnownColor.CornflowerBlue, newColor => {
-            if (TimerData is null) return;
-
-            TimerData.Color = newColor;
-            TimerData.IsDirty = true;
-            config?.Save();
-        },
+                TimerData?.Color = newColor;
+                TimerData?.IsDirty = true;
+                config?.Save();
+            },
             out colorEdit)
         .ColorEditRow(Strings.TimersOverlay_EditTextColor, Vector4.Zero, KnownColor.White, newTextColor => {
-            if (TimerData is null) return;
-
-            TimerData.TextColor = newTextColor;
-            TimerData.IsDirty = true;
-            config?.Save();
-        },
+                TimerData?.TextColor = newTextColor;
+                TimerData?.IsDirty = true;
+                config?.Save();
+            },
             out textColorEdit)
         .IntSliderRow(Strings.TimersOverlay_EditFontSize, 16, 8, 48, newFontSize => {
-            if (TimerData is null) return;
-
-            TimerData.FontSize = newFontSize;
-            TimerData.IsDirty = true;
-            config?.Save();
-        },
+                TimerData?.FontSize = newFontSize;
+                TimerData?.IsDirty = true;
+                config?.Save();
+            },
             out fontSizeSlider)
         .ComboRow(Strings.TimersOverlay_EditDirection, [TimerCountDirection.CountDown, TimerCountDirection.CountUp], TimerCountDirection.CountDown, newDirection => {
-            if (TimerData is null) return;
-
-            TimerData.CountDirection = newDirection;
-            TimerData.IsDirty = true;
-            config?.Save();
-        },
+                TimerData?.CountDirection = newDirection;
+                TimerData?.IsDirty = true;
+                config?.Save();
+            },
             d => d == TimerCountDirection.CountDown
-                ? Strings.TimersOverlay_RemainingTime
-                : Strings.TimersOverlay_ElapsedTime,
+                     ? Strings.TimersOverlay_RemainingTime
+                     : Strings.TimersOverlay_ElapsedTime,
             out directionCombo);
 
     private void BuildSizeScaleSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TimersOverlay_EditSizeScale)
         .Spacer(2.0f)
         .InputIntRow(Strings.TimersOverlay_EditWidth, 300, 100, 800, newWidth => {
-            if (TimerData is null) return;
-
-            TimerData.Width = newWidth;
-            TimerData.IsDirty = true;
-            config?.Save();
-        },
+                TimerData?.Width = newWidth;
+                TimerData?.IsDirty = true;
+                config?.Save();
+            },
             out widthInput)
         .InputIntRow(Strings.TimersOverlay_EditHeight, 64, 24, 256, newHeight => {
-            if (TimerData is null) return;
-
-            TimerData.Height = newHeight;
-            TimerData.IsDirty = true;
-            config?.Save();
-        },
+                TimerData?.Height = newHeight;
+                TimerData?.IsDirty = true;
+                config?.Save();
+            },
             out heightInput)
         .FloatSliderRow(Strings.TimersOverlay_Scale, 1.0f, 0.5f, 2.0f, newScale => {
-            if (TimerData is null) return;
-
-            TimerData.Scale = newScale;
-            TimerData.IsDirty = true;
-            config?.Save();
-        },
+                TimerData?.Scale = newScale;
+                TimerData?.IsDirty = true;
+                config?.Save();
+            },
             out scaleSlider);
 
     private void BuildVisibilitySection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TimersOverlay_EditDisplay)
         .Spacer(2.0f)
         .CheckboxRow(Strings.TimersOverlay_EditShowLabel, true, newValue => {
-            if (TimerData is null) return;
-
-            TimerData.ShowLabel = newValue;
-            TimerData.IsDirty = true;
+            TimerData?.ShowLabel = newValue;
+            TimerData?.IsDirty = true;
             config?.Save();
         }, out showLabelCheck)
         .CheckboxRow(Strings.TimersOverlay_EditShowCountdown, true, newValue => {
-            if (TimerData is null) return;
-
-            TimerData.ShowCountdown = newValue;
-            TimerData.IsDirty = true;
+            TimerData?.ShowCountdown = newValue;
+            TimerData?.IsDirty = true;
             config?.Save();
         }, out showCountdownCheck)
         .CheckboxRow(Strings.TimersOverlay_EditHideSeconds, false, newValue => {
-            if (TimerData is null) return;
-
-            TimerData.HideSeconds = newValue;
-            TimerData.IsDirty = true;
+            TimerData?.HideSeconds = newValue;
+            TimerData?.IsDirty = true;
             config?.Save();
         }, out hideSecondsCheck)
         .CheckboxRow(Strings.TimersOverlay_EditHideExpired, false, newValue => {
-            if (TimerData is null) return;
-
-            TimerData.HideWhenCompleted = newValue;
-            TimerData.IsDirty = true;
+            TimerData?.HideWhenCompleted = newValue;
+            TimerData?.IsDirty = true;
             config?.Save();
         }, out hideExpiredCheck);
 
@@ -207,10 +183,8 @@ public class TimerEditNode : ResNode, ILayoutFiller {
         .CategoryLabel(Strings.TimersOverlay_EditBehavior)
         .Spacer(2.0f)
         .CheckboxRow(Strings.TimersOverlay_EditEnableMoving, true, newValue => {
-            if (TimerData is null) return;
-
-            TimerData.EnableMoving = newValue;
-            TimerData.IsDirty = true;
+            TimerData?.EnableMoving = newValue;
+            TimerData?.IsDirty = true;
         }, out enableMovingCheck)
         .Spacer(6.0f);
 
