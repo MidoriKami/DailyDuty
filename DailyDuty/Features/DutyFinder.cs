@@ -48,8 +48,8 @@ public class DutyFinder : Feature<DutyFinderConfig> {
         unsafe {
             addonController = new AddonController<AddonContentsFinder> {
                 AddonName = "ContentsFinder",
-                OnSetup = SetupContentsFinder,
-                OnUpdate = UpdateContentsFinder,
+                OnPostSetup = SetupContentsFinder,
+                OnPostUpdate = UpdateContentsFinder,
                 OnFinalize = FinalizeContentsFinder,
             };
         }

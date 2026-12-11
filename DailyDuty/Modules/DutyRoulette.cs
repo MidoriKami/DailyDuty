@@ -64,8 +64,8 @@ public class DutyRoulette : Module<DutyRouletteData, DutyRouletteConfig>, IDaily
         unsafe {
             addonController = new AddonController<AddonContentsFinder> {
                 AddonName = "ContentsFinder",
-                OnSetup = SetupContentsFinder,
-                OnRefresh = RefreshContentsFinder,
+                OnPostSetup = SetupContentsFinder,
+                OnPostRefresh = RefreshContentsFinder,
                 OnFinalize = FinalizeContentsFinder,
             };
         }

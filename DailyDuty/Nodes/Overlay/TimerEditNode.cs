@@ -3,7 +3,6 @@ using System.Numerics;
 using DailyDuty.Enums;
 using DailyDuty.Features;
 using DailyDuty.Interfaces;
-using Dalamud.Interface;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.Core.Layout;
