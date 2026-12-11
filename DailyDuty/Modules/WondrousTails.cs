@@ -135,7 +135,7 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
     public ReadOnlySeString GetTooltip() {
         if (IsNewBookAvailable) return Strings.WondrousTails_NewBookAvailable;
 
-        return $"{9 - PlacedStickers} {Strings.WondrousTails_PlacedStickers}";
+        return $"{9 - PlacedStickers} {Strings.WondrousTails_StatusMessageStickerRemaining}";
     }
 
     public void OnTooltipClicked() {
