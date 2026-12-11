@@ -50,11 +50,10 @@ public class Levequest : Module<LevequestData, LevequestConfig>, ISpecialResetta
 
     public void BuildConfigUi(NodeBuilder builder) => builder
         .TextCentered(Strings.Levequest_ThresholdNote)
-        .Row(Strings.Levequest_NotificationThreshold, rowBuilder => rowBuilder
-            .IntSlider(Config.NotificationThreshold, 0, 100, newValue => {
-                Config.NotificationThreshold = newValue;
-                Config.Save();
-            }));
+        .IntSliderRow(Strings.Levequest_NotificationThreshold, Config.NotificationThreshold, 0, 100, newValue => {
+            Config.NotificationThreshold = newValue;
+            Config.Save();
+        });
 
     protected override Task ResetAsync()
         => Task.CompletedTask;

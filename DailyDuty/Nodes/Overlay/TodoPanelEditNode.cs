@@ -98,79 +98,69 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
     private void BuildPanelInfoSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TodoOverlay_PanelInfo)
         .Spacer(2.0f)
-        .Row(Strings.TodoOverlay_DisplayLabel, right => right
-            .InputText(newValue => {
-                panelConfig?.Label = newValue.IsEmpty ? Strings.TodoOverlay_NewPanel : newValue.ToString();
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-                OnPanelNameChanged?.Invoke();
-            },
-                out displayLabelNode,
-            panelConfig?.Label ?? string.Empty));
+        .InputTextRow(Strings.TodoOverlay_DisplayLabel, newValue => {
+            panelConfig?.Label = newValue.IsEmpty ? Strings.TodoOverlay_NewPanel : newValue.ToString();
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+            OnPanelNameChanged?.Invoke();
+        },
+            out displayLabelNode,
+            panelConfig?.Label ?? string.Empty);
 
     private void BuildAppearanceSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TodoOverlay_Appearance)
         .Spacer(2.0f)
-        .Row(Strings.TodoOverlay_TextColor, right => right
-            .ColorEdit4(panelConfig?.TextColor ?? ColorHelper.GetColor(1), ColorHelper.GetColor(1), newTextColor => {
-                panelConfig?.TextColor = newTextColor;
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-            }, out textColorNode))
-        .Row(Strings.TodoOverlay_OutlineColor, right => right
-            .ColorEdit4(panelConfig?.OutlineColor ?? ColorHelper.GetColor(53), ColorHelper.GetColor(53), newOutlineColor => {
-                panelConfig?.OutlineColor = newOutlineColor;
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-            }, out outlineColorNode))
-        .Row(Strings.TodoOverlay_BackgroundAlpha, right => right
-            .FloatSlider(panelConfig?.Alpha ?? 1.0f, 0.0f, 1.0f, newAlpha => {
-                panelConfig?.Alpha = newAlpha;
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-            }, out backgroundAlphaNode))
-        .Row(Strings.TodoOverlay_ButtonAlpha, right => right
-            .FloatSlider(panelConfig?.ButtonAlpha ?? 1.0f, 0.1f, 1.0f, newButtonAlpha => {
-                panelConfig?.ButtonAlpha = newButtonAlpha;
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-            }, out buttonAlphaNode));
+        .ColorEditRow(Strings.TodoOverlay_TextColor, panelConfig?.TextColor ?? ColorHelper.GetColor(1), ColorHelper.GetColor(1), newTextColor => {
+            panelConfig?.TextColor = newTextColor;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out textColorNode)
+        .ColorEditRow(Strings.TodoOverlay_OutlineColor, panelConfig?.OutlineColor ?? ColorHelper.GetColor(53), ColorHelper.GetColor(53), newOutlineColor => {
+            panelConfig?.OutlineColor = newOutlineColor;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out outlineColorNode)
+        .FloatSliderRow(Strings.TodoOverlay_BackgroundAlpha, panelConfig?.Alpha ?? 1.0f, 0.0f, 1.0f, newAlpha => {
+            panelConfig?.Alpha = newAlpha;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out backgroundAlphaNode)
+        .FloatSliderRow(Strings.TodoOverlay_ButtonAlpha, panelConfig?.ButtonAlpha ?? 1.0f, 0.1f, 1.0f, newButtonAlpha => {
+            panelConfig?.ButtonAlpha = newButtonAlpha;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out buttonAlphaNode);
 
     private void BuildLayoutSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TodoOverlay_Layout)
         .Spacer(2.0f)
-        .Row(Strings.TodoOverlay_Scale, right => right
-            .FloatSlider(panelConfig?.Scale ?? 1.0f, 0.5f, 2.0f, newScale => {
-                panelConfig?.Scale = newScale;
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-            }, out scaleNode))
-        .Row(Strings.TodoOverlay_Width, right => right
-            .IntSlider(panelConfig?.Width ?? 225, 150, 400, newWidth => {
-                panelConfig?.Width = newWidth;
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-            }, out widthNode))
-        .Row(Strings.TodoOverlay_ListXOffset, right => right
-            .IntSlider(panelConfig?.ListXOffset ?? 18, 0, 100, newListXOffset => {
-                panelConfig?.ListXOffset = newListXOffset;
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-            }, out listOffsetNode))
-        .Row(Strings.TodoOverlay_ItemSpacing, right => right
-            .IntSlider(panelConfig?.ItemSpacing ?? 0, -6, 20, newSpacing => {
-                panelConfig?.ItemSpacing = newSpacing;
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-            }, out itemSpacingNode))
-        .Row(Strings.TodoOverlay_Alignment, right => right
-            .Combo([VerticalListAlignment.Left, VerticalListAlignment.Right], panelConfig?.Alignment ?? VerticalListAlignment.Left, newAlignment => {
-                panelConfig?.Alignment = newAlignment;
-                panelConfig?.IsDirty = true;
-                overlayConfig?.Save();
-            },
+        .FloatSliderRow(Strings.TodoOverlay_Scale, panelConfig?.Scale ?? 1.0f, 0.5f, 2.0f, newScale => {
+            panelConfig?.Scale = newScale;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out scaleNode)
+        .IntSliderRow(Strings.TodoOverlay_Width, panelConfig?.Width ?? 225, 150, 400, newWidth => {
+            panelConfig?.Width = newWidth;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out widthNode)
+        .IntSliderRow(Strings.TodoOverlay_ListXOffset, panelConfig?.ListXOffset ?? 18, 0, 100, newListXOffset => {
+            panelConfig?.ListXOffset = newListXOffset;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out listOffsetNode)
+        .IntSliderRow(Strings.TodoOverlay_ItemSpacing, panelConfig?.ItemSpacing ?? 0, -6, 20, newSpacing => {
+            panelConfig?.ItemSpacing = newSpacing;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out itemSpacingNode)
+        .ComboRow(Strings.TodoOverlay_Alignment, [VerticalListAlignment.Left, VerticalListAlignment.Right], panelConfig?.Alignment ?? VerticalListAlignment.Left, newAlignment => {
+            panelConfig?.Alignment = newAlignment;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        },
             alignment => alignment == VerticalListAlignment.Left ? Strings.TodoOverlay_Left : Strings.TodoOverlay_Right,
-            out alignmentNode))
+            out alignmentNode)
         .Checkbox(Strings.TodoOverlay_ShowFrame, panelConfig?.ShowFrame ?? true, newValue => {
             panelConfig?.ShowFrame = newValue;
             panelConfig?.IsDirty = true;

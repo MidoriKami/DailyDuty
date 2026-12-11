@@ -90,27 +90,21 @@ public class DutyFinder : Feature<DutyFinderConfig> {
 
     private void BuildSettingsTab(NodeBuilder builder) => builder
         .Spacer(5.0f)
-        .Row(Strings.DutyFinder_HideSeconds, rowBuilder => rowBuilder
-            .Checkbox("", Config.HideSeconds, val => {
-                Config.HideSeconds = val;
-                Config.Save();
-            }))
-        .Row(Strings.DutyFinder_TextColor, rowBuilder => rowBuilder
-            .ColorEdit4(Config.Color, ColorHelper.GetColor(8), color => {
-                Config.Color = color;
-                Config.Save();
-            }))
+        .CheckboxRow(Strings.DutyFinder_HideSeconds, Config.HideSeconds, val => {
+            Config.HideSeconds = val;
+            Config.Save();
+        })
+        .ColorEditRow(Strings.DutyFinder_TextColor, Config.Color, ColorHelper.GetColor(8), color => {
+            Config.Color = color;
+            Config.Save();
+        })
         .Spacer(5.0f)
-        .Row(Strings.DutyFinder_ShowOpenButton, rowBuilder => rowBuilder
-            .Checkbox("", Config.OpenDailyDutyButton, val => {
-                Config.OpenDailyDutyButton = val;
-                Config.Save();
-            }));
+        .CheckboxRow(Strings.DutyFinder_ShowOpenButton, Config.OpenDailyDutyButton, val => {
+            Config.OpenDailyDutyButton = val;
+            Config.Save();
+        });
 
     private void BuildWondrousTailsTab(NodeBuilder builder) => builder
-        .Spacer(10.0f)
-        .TextCentered(Strings.WondrousTails_FeatureOptions, 14)
-        .Separator()
         .Spacer(5.0f)
         .VerticalList(overlaySettingsBuilder => overlaySettingsBuilder
             .Checkbox(Strings.WondrousTails_CloverIndicator, Config.CloverIndicator, val => {
@@ -121,11 +115,10 @@ public class DutyFinder : Feature<DutyFinderConfig> {
                 Config.ColorDutyFinderText = val;
                 Config.Save();
             })
-            .Row(Strings.WondrousTails_DutyFinderColor, rowBuilder => rowBuilder
-                .ColorEdit4(Config.DutyFinderColor, KnownColor.Yellow.Vector(), color => {
-                    Config.DutyFinderColor = color;
-                    Config.Save();
-                })), node => {
+            .ColorEditRow(Strings.WondrousTails_DutyFinderColor, Config.DutyFinderColor, KnownColor.Yellow, color => {
+                Config.DutyFinderColor = color;
+                Config.Save();
+            }), node => {
             node.FirstItemSpacing = 5.0f;
             node.ItemSpacing = 4.0f;
         });

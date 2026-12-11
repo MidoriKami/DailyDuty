@@ -41,11 +41,10 @@ public class BeastTribes : Module<BeastTribesData, BeastTribesConfig>, IDailyRes
 
     public void BuildConfigUi(NodeBuilder builder) => builder
         .TextCentered(Strings.BeastTribes_ThresholdNote)
-        .Row(Strings.BeastTribes_NotificationThreshold, rowBuilder => rowBuilder
-            .IntSlider(Config.NotificationThreshold, 0, 12, newValue => {
-                Config.NotificationThreshold = newValue;
-                Config.Save();
-            }));
+        .IntSliderRow(Strings.BeastTribes_NotificationThreshold, Config.NotificationThreshold, 0, 12, newValue => {
+            Config.NotificationThreshold = newValue;
+            Config.Save();
+        });
 
     protected override Task ResetAsync()
         => Task.CompletedTask;

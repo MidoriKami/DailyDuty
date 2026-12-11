@@ -39,27 +39,23 @@ public class ServerInfoBar : Feature<ServerInfoBarConfig>, IFrameworkUpdatable {
 
     public override void BuildConfigUi(NodeBuilder builder) => builder
         .Spacer(5.0f)
-        .Row(Strings.ServerInfoBar_DailyTimer, rowBuilder => rowBuilder
-            .Checkbox("", Config.SoloDaily, val => {
-                Config.SoloDaily = val;
-                Config.Save();
-            }))
-        .Row(Strings.ServerInfoBar_WeeklyTimer, rowBuilder => rowBuilder
-            .Checkbox("", Config.SoloWeekly, val => {
-                Config.SoloWeekly = val;
-                Config.Save();
-            }))
-        .Row(Strings.ServerInfoBar_ToggleableTimer, rowBuilder => rowBuilder
-            .Checkbox("", Config.Combo, val => {
-                Config.Combo = val;
-                Config.Save();
-            }))
+        .CheckboxRow(Strings.ServerInfoBar_DailyTimer, Config.SoloDaily, val => {
+            Config.SoloDaily = val;
+            Config.Save();
+        })
+        .CheckboxRow(Strings.ServerInfoBar_WeeklyTimer, Config.SoloWeekly, val => {
+            Config.SoloWeekly = val;
+            Config.Save();
+        })
+        .CheckboxRow(Strings.ServerInfoBar_ToggleableTimer, Config.Combo, val => {
+            Config.Combo = val;
+            Config.Save();
+        })
         .Spacer(5.0f)
-        .Row(Strings.ServerInfoBar_HideSeconds, rowBuilder => rowBuilder
-            .Checkbox("", Config.HideSeconds, val => {
-                Config.HideSeconds = val;
-                Config.Save();
-            }));
+        .CheckboxRow(Strings.ServerInfoBar_HideSeconds, Config.HideSeconds, val => {
+            Config.HideSeconds = val;
+            Config.Save();
+        });
 
     void IFrameworkUpdatable.Update() {
         if (!Enabled) return;

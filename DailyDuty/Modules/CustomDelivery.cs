@@ -41,11 +41,10 @@ public class CustomDelivery : Module<CustomDeliveryData, CustomDeliveryConfig>, 
 
     public void BuildConfigUi(NodeBuilder builder) => builder
         .TextCentered(Strings.CustomDelivery_ThresholdNote)
-        .Row(Strings.CustomDelivery_NotificationThreshold, rowBuilder => rowBuilder
-            .IntSlider(Config.NotificationThreshold, 0, 12, newValue => {
-                Config.NotificationThreshold = newValue;
-                Config.Save();
-            }));
+        .IntSliderRow(Strings.CustomDelivery_NotificationThreshold, Config.NotificationThreshold, 0, 12, newValue => {
+            Config.NotificationThreshold = newValue;
+            Config.Save();
+        });
 
     protected override Task ResetAsync()
         => Task.CompletedTask;

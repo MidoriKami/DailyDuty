@@ -87,11 +87,10 @@ public class FashionReport : Module<FashionReportData, FashionReportConfig>, ISp
         => goldSaucerTeleportPayload?.ClickAction();
 
     public void BuildConfigUi(NodeBuilder builder) => builder
-        .Row(Strings.FashionReport_CompletionMode, rowBuilder => rowBuilder
-            .Combo(Config.CompletionMode, mode => {
-                Config.CompletionMode = mode;
-                Config.Save();
-            }));
+        .ComboRow(Strings.FashionReport_CompletionMode, Config.CompletionMode, mode => {
+            Config.CompletionMode = mode;
+            Config.Save();
+        });
 
     protected override async Task ResetAsync() {
         Data.HighestScore = 0;

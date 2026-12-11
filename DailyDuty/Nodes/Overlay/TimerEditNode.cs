@@ -96,89 +96,81 @@ public class TimerEditNode : ResNode, ILayoutFiller {
         .Spacer(6.0f)
         .CategoryLabel(Strings.TimersOverlay_EditTimerInfo)
         .Spacer(2.0f)
-        .Row(Strings.TimersOverlay_EditLabel, right => right
-            .InputText(newValue => {
-                if (TimerData is null) return;
+        .InputTextRow(Strings.TimersOverlay_EditLabel, newValue => {
+            if (TimerData is null) return;
 
-                TimerData.Label = newValue.IsEmpty ? module?.DisplayName ?? string.Empty : newValue.ToString();
-                TimerData.IsDirty = true;
-                config?.Save();
-            },
-            out labelInput));
+            TimerData.Label = newValue.IsEmpty ? module?.DisplayName ?? string.Empty : newValue.ToString();
+            TimerData.IsDirty = true;
+            config?.Save();
+        },
+            out labelInput);
 
     private void BuildAppearanceSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TimersOverlay_EditAppearance)
         .Spacer(2.0f)
-        .Row(Strings.TimersOverlay_EditColor, right => right
-            .ColorEdit4(Vector4.Zero, KnownColor.CornflowerBlue.Vector(), newColor => {
-                if (TimerData is null) return;
+        .ColorEditRow(Strings.TimersOverlay_EditColor, Vector4.Zero, KnownColor.CornflowerBlue, newColor => {
+            if (TimerData is null) return;
 
-                TimerData.Color = newColor;
-                TimerData.IsDirty = true;
-                config?.Save();
-            },
-            out colorEdit))
-        .Row(Strings.TimersOverlay_EditTextColor, right => right
-            .ColorEdit4(Vector4.Zero, KnownColor.White.Vector(), newTextColor => {
-                if (TimerData is null) return;
+            TimerData.Color = newColor;
+            TimerData.IsDirty = true;
+            config?.Save();
+        },
+            out colorEdit)
+        .ColorEditRow(Strings.TimersOverlay_EditTextColor, Vector4.Zero, KnownColor.White, newTextColor => {
+            if (TimerData is null) return;
 
-                TimerData.TextColor = newTextColor;
-                TimerData.IsDirty = true;
-                config?.Save();
-            },
-            out textColorEdit))
-        .Row(Strings.TimersOverlay_EditFontSize, right => right
-            .IntSlider(16, 8, 48, newFontSize => {
-                if (TimerData is null) return;
+            TimerData.TextColor = newTextColor;
+            TimerData.IsDirty = true;
+            config?.Save();
+        },
+            out textColorEdit)
+        .IntSliderRow(Strings.TimersOverlay_EditFontSize, 16, 8, 48, newFontSize => {
+            if (TimerData is null) return;
 
-                TimerData.FontSize = newFontSize;
-                TimerData.IsDirty = true;
-                config?.Save();
-            },
-            out fontSizeSlider))
-        .Row(Strings.TimersOverlay_EditDirection, right => right
-            .Combo([TimerCountDirection.CountDown, TimerCountDirection.CountUp], TimerCountDirection.CountDown, newDirection => {
-                if (TimerData is null) return;
+            TimerData.FontSize = newFontSize;
+            TimerData.IsDirty = true;
+            config?.Save();
+        },
+            out fontSizeSlider)
+        .ComboRow(Strings.TimersOverlay_EditDirection, [TimerCountDirection.CountDown, TimerCountDirection.CountUp], TimerCountDirection.CountDown, newDirection => {
+            if (TimerData is null) return;
 
-                TimerData.CountDirection = newDirection;
-                TimerData.IsDirty = true;
-                config?.Save();
-            },
+            TimerData.CountDirection = newDirection;
+            TimerData.IsDirty = true;
+            config?.Save();
+        },
             d => d == TimerCountDirection.CountDown
                 ? Strings.TimersOverlay_RemainingTime
                 : Strings.TimersOverlay_ElapsedTime,
-            out directionCombo));
+            out directionCombo);
 
     private void BuildSizeScaleSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TimersOverlay_EditSizeScale)
         .Spacer(2.0f)
-        .Row(Strings.TimersOverlay_EditWidth, right => right
-            .InputInt(300, 100, 800, newWidth => {
-                if (TimerData is null) return;
+        .InputIntRow(Strings.TimersOverlay_EditWidth, 300, 100, 800, newWidth => {
+            if (TimerData is null) return;
 
-                TimerData.Width = newWidth;
-                TimerData.IsDirty = true;
-                config?.Save();
-            },
-            out widthInput))
-        .Row(Strings.TimersOverlay_EditHeight, right => right
-            .InputInt(64, 24, 256, newHeight => {
-                if (TimerData is null) return;
+            TimerData.Width = newWidth;
+            TimerData.IsDirty = true;
+            config?.Save();
+        },
+            out widthInput)
+        .InputIntRow(Strings.TimersOverlay_EditHeight, 64, 24, 256, newHeight => {
+            if (TimerData is null) return;
 
-                TimerData.Height = newHeight;
-                TimerData.IsDirty = true;
-                config?.Save();
-            },
-            out heightInput))
-        .Row(Strings.TimersOverlay_Scale, right => right
-            .FloatSlider(1.0f, 0.5f, 2.0f, newScale => {
-                if (TimerData is null) return;
+            TimerData.Height = newHeight;
+            TimerData.IsDirty = true;
+            config?.Save();
+        },
+            out heightInput)
+        .FloatSliderRow(Strings.TimersOverlay_Scale, 1.0f, 0.5f, 2.0f, newScale => {
+            if (TimerData is null) return;
 
-                TimerData.Scale = newScale;
-                TimerData.IsDirty = true;
-                config?.Save();
-            },
-            out scaleSlider));
+            TimerData.Scale = newScale;
+            TimerData.IsDirty = true;
+            config?.Save();
+        },
+            out scaleSlider);
 
     private void BuildVisibilitySection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TimersOverlay_EditDisplay)
