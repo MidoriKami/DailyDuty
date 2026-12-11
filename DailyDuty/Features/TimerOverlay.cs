@@ -71,11 +71,11 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
     private void BuildSettingsTab(NodeBuilder builder) => builder
         .Spacer(10.0f)
         .VerticalList(generalSettingsBuilder => generalSettingsBuilder
-            .Checkbox(Strings.TimersOverlay_HideInDuties, Config.HideInDuties, val => {
+            .CheckboxRow(Strings.TimersOverlay_HideInDuties, Config.HideInDuties, val => {
                 Config.HideInDuties = val;
                 Config.Save();
             })
-            .Checkbox(Strings.TimersOverlay_HideInQuests, Config.HideInQuests, val => {
+            .CheckboxRow(Strings.TimersOverlay_HideInQuests, Config.HideInQuests, val => {
                 Config.HideInQuests = val;
                 Config.Save();
             }), node => {

@@ -161,7 +161,7 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
         },
             alignment => alignment == VerticalListAlignment.Left ? Strings.TodoOverlay_Left : Strings.TodoOverlay_Right,
             out alignmentNode)
-        .Checkbox(Strings.TodoOverlay_ShowFrame, panelConfig?.ShowFrame ?? true, newValue => {
+        .CheckboxRow(Strings.TodoOverlay_ShowFrame, panelConfig?.ShowFrame ?? true, newValue => {
             panelConfig?.ShowFrame = newValue;
             panelConfig?.IsDirty = true;
             overlayConfig?.Save();
@@ -170,26 +170,26 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
     private void BuildInteractionSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TodoOverlay_Interaction)
         .Spacer(2.0f)
-        .Checkbox(Strings.TodoOverlay_EnableMoving, panelConfig?.EnableMoving ?? false, newValue => {
+        .CheckboxRow(Strings.TodoOverlay_EnableMoving, panelConfig?.EnableMoving ?? false, newValue => {
             panelConfig?.EnableMoving = newValue;
             panelConfig?.IsDirty = true;
         }, out enableMovingNode)
-        .Checkbox(Strings.TodoOverlay_AutoHideWhenComplete, panelConfig?.AutoHideWhenEmpty ?? false, newValue => {
+        .CheckboxRow(Strings.TodoOverlay_AutoHideWhenComplete, panelConfig?.AutoHideWhenEmpty ?? false, newValue => {
             panelConfig?.AutoHideWhenEmpty = newValue;
             panelConfig?.IsDirty = true;
             overlayConfig?.Save();
         }, out autoHideNode)
-        .Checkbox(Strings.TodoOverlay_Collapsed, panelConfig?.Collapsed ?? false, newValue => {
+        .CheckboxRow(Strings.TodoOverlay_Collapsed, panelConfig?.Collapsed ?? false, newValue => {
             panelConfig?.Collapsed = newValue;
             panelConfig?.IsDirty = true;
             overlayConfig?.Save();
         }, out collapsedNode)
         .Spacer(2.0f)
-        .Checkbox(Strings.TodoOverlay_PinToQuestList, panelConfig?.AttachToQuestList ?? false, newValue => {
+        .CheckboxRow(Strings.TodoOverlay_PinToQuestList, panelConfig?.AttachToQuestList ?? false, newValue => {
             panelConfig?.AttachToQuestList = newValue;
             panelConfig?.IsDirty = true;
             overlayConfig?.Save();
-        }, out questListPinNode, configure => configure.TextTooltip = Strings.TodoOverlay_PinToQuestListTooltip)
+        }, out questListPinNode, configureCheckbox: configure => configure.TextTooltip = Strings.TodoOverlay_PinToQuestListTooltip)
         .Spacer(6.0f);
 
     private void OnModuleSelected(TodoListItemNode todoOptionNode, IModule selectedModule) {

@@ -86,7 +86,7 @@ public class MaskedCarnivale : Module<MaskedCarnivaleData, MaskedCarnivaleConfig
         };
 
         foreach (var (text, rowId) in difficulties) {
-            builder.Checkbox(text, Config.TrackedTasks.Contains(rowId), isChecked => {
+            builder.CheckboxRow(text, Config.TrackedTasks.Contains(rowId), isChecked => {
 
                 if (isChecked) {
                     Config.TrackedTasks.Add(rowId);

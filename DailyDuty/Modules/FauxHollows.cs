@@ -56,7 +56,7 @@ public class FauxHollows : Module<FauxHollowsData, FauxHollowsConfig>, IWeeklyRe
         => idyllShireTeleportPayload?.ClickAction();
 
     public void BuildConfigUi(NodeBuilder builder) => builder
-        .Checkbox(Strings.FauxHollows_IncludeRetelling, Config.IncludeRetelling, val => {
+        .CheckboxRow(Strings.FauxHollows_IncludeRetelling, Config.IncludeRetelling, val => {
             Config.IncludeRetelling = val;
             Config.Save();
         });

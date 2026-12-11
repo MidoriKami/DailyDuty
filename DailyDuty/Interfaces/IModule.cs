@@ -216,15 +216,15 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
         .TextCentered(Strings.NotificationSettingsNode_NotificationSettings, 14)
         .Separator()
         .Spacer(5.0f)
-        .Checkbox(Strings.NotificationSettingsNode_LoginStatus, Config.OnLoginMessage, val => {
+        .CheckboxRow(Strings.NotificationSettingsNode_LoginStatus, Config.OnLoginMessage, val => {
             Config.OnLoginMessage = val;
             Config.Save();
         })
-        .Checkbox(Strings.NotificationSettingsNode_ZoneStatus, Config.OnZoneChangeMessage, val => {
+        .CheckboxRow(Strings.NotificationSettingsNode_ZoneStatus, Config.OnZoneChangeMessage, val => {
             Config.OnZoneChangeMessage = val;
             Config.Save();
         })
-        .Checkbox(Strings.NotificationSettingsNode_ResetStatus, Config.ResetMessages, val => {
+        .CheckboxRow(Strings.NotificationSettingsNode_ResetStatus, Config.ResetMessages, val => {
             Config.ResetMessages = val;
             Config.Save();
         })

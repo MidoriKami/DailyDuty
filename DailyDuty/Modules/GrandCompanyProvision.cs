@@ -49,7 +49,7 @@ public class GrandCompanyProvision : Module<GrandCompanyProvisionData, GrandComp
         foreach (var (job, _) in Data.ClassJobStatus) {
             var classJob = classJobSheet.GetRow(job);
 
-            builder.Checkbox(classJob.NameEnglish.ToString(), Config.TrackedClasses.GetValueOrDefault(job, false), isChecked => {
+            builder.CheckboxRow(classJob.NameEnglish.ToString(), Config.TrackedClasses.GetValueOrDefault(job, false), isChecked => {
                 Config.TrackedClasses[job] = isChecked;
                 Config.Save();
             });

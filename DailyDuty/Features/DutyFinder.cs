@@ -107,11 +107,11 @@ public class DutyFinder : Feature<DutyFinderConfig> {
     private void BuildWondrousTailsTab(NodeBuilder builder) => builder
         .Spacer(5.0f)
         .VerticalList(overlaySettingsBuilder => overlaySettingsBuilder
-            .Checkbox(Strings.WondrousTails_CloverIndicator, Config.CloverIndicator, val => {
+            .CheckboxRow(Strings.WondrousTails_CloverIndicator, Config.CloverIndicator, val => {
                 Config.CloverIndicator = val;
                 Config.Save();
             })
-            .Checkbox(Strings.WondrousTails_ColorDutyFinderText, Config.ColorDutyFinderText, val => {
+            .CheckboxRow(Strings.WondrousTails_ColorDutyFinderText, Config.ColorDutyFinderText, val => {
                 Config.ColorDutyFinderText = val;
                 Config.Save();
             })

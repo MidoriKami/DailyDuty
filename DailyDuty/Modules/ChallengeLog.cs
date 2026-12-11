@@ -79,11 +79,11 @@ public class ChallengeLog : Module<ChallengeLogData, ChallengeLogConfig>, IConfi
                 .Spacer(10.0f)
                 .TextWrapped("This tab allows you to select entries that you want to be warned about when opening duty finder or completing a duty.", 2)
                 .Spacer(10.0f)
-                .Checkbox(Strings.ChallengeLog_DutyFinderWarningSound, Config.EnableContentFinderWarning, newValue => {
+                .CheckboxRow(Strings.ChallengeLog_DutyFinderWarningSound, Config.EnableContentFinderWarning, newValue => {
                     Config.EnableContentFinderWarning = newValue;
                     Config.Save();
                 })
-                .Checkbox("Enable Duty Complete Warning Sound", Config.EnableDutyCompleteWarning, newValue => {
+                .CheckboxRow("Enable Duty Complete Warning Sound", Config.EnableDutyCompleteWarning, newValue => {
                     Config.EnableDutyCompleteWarning = newValue;
                     Config.Save();
                 })

@@ -88,19 +88,19 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
     }
 
     public void BuildConfigUi(NodeBuilder builder) => builder
-        .Checkbox(Strings.WondrousTails_InstanceNotifications, Config.InstanceNotifications, newValue => {
+        .CheckboxRow(Strings.WondrousTails_InstanceNotifications, Config.InstanceNotifications, newValue => {
             Config.InstanceNotifications = newValue;
             Config.Save();
         })
-        .Checkbox(Strings.WondrousTails_StickerNotification, Config.StickerAvailableNotice, newValue => {
+        .CheckboxRow(Strings.WondrousTails_StickerNotification, Config.StickerAvailableNotice, newValue => {
             Config.StickerAvailableNotice = newValue;
             Config.Save();
         })
-        .Checkbox(Strings.WondrousTails_UnclaimedNotification, Config.UnclaimedBookWarning, newValue => {
+        .CheckboxRow(Strings.WondrousTails_UnclaimedNotification, Config.UnclaimedBookWarning, newValue => {
             Config.UnclaimedBookWarning = newValue;
             Config.Save();
         })
-        .Checkbox(Strings.WondrousTails_ShuffleNotification, Config.ShuffleAvailableNotice, newValue => {
+        .CheckboxRow(Strings.WondrousTails_ShuffleNotification, Config.ShuffleAvailableNotice, newValue => {
             Config.ShuffleAvailableNotice = newValue;
             Config.Save();
         });

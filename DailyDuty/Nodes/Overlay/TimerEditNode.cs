@@ -174,28 +174,28 @@ public class TimerEditNode : ResNode, ILayoutFiller {
     private void BuildVisibilitySection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TimersOverlay_EditDisplay)
         .Spacer(2.0f)
-        .Checkbox(Strings.TimersOverlay_EditShowLabel, true, newValue => {
+        .CheckboxRow(Strings.TimersOverlay_EditShowLabel, true, newValue => {
             if (TimerData is null) return;
 
             TimerData.ShowLabel = newValue;
             TimerData.IsDirty = true;
             config?.Save();
         }, out showLabelCheck)
-        .Checkbox(Strings.TimersOverlay_EditShowCountdown, true, newValue => {
+        .CheckboxRow(Strings.TimersOverlay_EditShowCountdown, true, newValue => {
             if (TimerData is null) return;
 
             TimerData.ShowCountdown = newValue;
             TimerData.IsDirty = true;
             config?.Save();
         }, out showCountdownCheck)
-        .Checkbox(Strings.TimersOverlay_EditHideSeconds, false, newValue => {
+        .CheckboxRow(Strings.TimersOverlay_EditHideSeconds, false, newValue => {
             if (TimerData is null) return;
 
             TimerData.HideSeconds = newValue;
             TimerData.IsDirty = true;
             config?.Save();
         }, out hideSecondsCheck)
-        .Checkbox(Strings.TimersOverlay_EditHideExpired, false, newValue => {
+        .CheckboxRow(Strings.TimersOverlay_EditHideExpired, false, newValue => {
             if (TimerData is null) return;
 
             TimerData.HideWhenCompleted = newValue;
@@ -206,7 +206,7 @@ public class TimerEditNode : ResNode, ILayoutFiller {
     private void BuildInteractionSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TimersOverlay_EditBehavior)
         .Spacer(2.0f)
-        .Checkbox(Strings.TimersOverlay_EditEnableMoving, true, newValue => {
+        .CheckboxRow(Strings.TimersOverlay_EditEnableMoving, true, newValue => {
             if (TimerData is null) return;
 
             TimerData.EnableMoving = newValue;

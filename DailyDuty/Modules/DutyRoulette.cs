@@ -96,11 +96,11 @@ public class DutyRoulette : Module<DutyRouletteData, DutyRouletteConfig>, IDaily
         => dataListNode?.Update();
 
     public void BuildConfigUi(NodeBuilder nodeBuilder) => nodeBuilder
-        .Checkbox(Strings.DutyRoulette_MarkCompleteTomecapped, Config.CompleteWhenCapped, newValue => {
+        .CheckboxRow(Strings.DutyRoulette_MarkCompleteTomecapped, Config.CompleteWhenCapped, newValue => {
             Config.CompleteWhenCapped = newValue;
             Config.Save();
         })
-        .Checkbox(Strings.DutyRoulette_ColorRoulette, Config.ColorContentFinder, newValue => {
+        .CheckboxRow(Strings.DutyRoulette_ColorRoulette, Config.ColorContentFinder, newValue => {
             Config.ColorContentFinder = newValue;
             Config.Save();
         })

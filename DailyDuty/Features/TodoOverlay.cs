@@ -61,11 +61,11 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
     private void BuildSettingsTab(NodeBuilder builder) => builder
         .Spacer(10.0f)
         .VerticalList(generalSettingsBuilder => generalSettingsBuilder
-            .Checkbox(Strings.TodoOverlay_HideInDuties, Config.HideInDuties, val => {
+            .CheckboxRow(Strings.TodoOverlay_HideInDuties, Config.HideInDuties, val => {
                 Config.HideInDuties = val;
                 Config.Save();
             })
-            .Checkbox(Strings.TodoOverlay_HideInQuests, Config.HideDuringQuests, val => {
+            .CheckboxRow(Strings.TodoOverlay_HideInQuests, Config.HideDuringQuests, val => {
                 Config.HideDuringQuests = val;
                 Config.Save();
             }), node => {
