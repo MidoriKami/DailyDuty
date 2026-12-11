@@ -91,7 +91,7 @@ public class GrandCompanySupply : Module<GrandCompanySupplyData, GrandCompanySup
 
             // Offset ClassJob by 8, as there's 8 non-DoH/DoL jobs at the start of the sheet that native omits
             var classJobPosition = (uint)(item.Position + 8);
-            var isComplete = Marshal.ReadByte((nint)(&item), 0x9B) == 0;
+            var isComplete = Marshal.ReadByte((nint)(&item), 0x9B) != 0;
 
             if (Data.ClassJobStatus.TryGetValue(classJobPosition, out var value) && value != isComplete) {
                 Data.ClassJobStatus[classJobPosition] = isComplete;
