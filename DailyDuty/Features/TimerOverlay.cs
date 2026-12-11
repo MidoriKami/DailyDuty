@@ -34,19 +34,17 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
 
         System.Controller.OnModuleStateChanged += OnModuleStateChanged;
 
-        await IFramework.Get().Run(() => {
-            overlayController = new OverlayController();
-            BuildTimerNodes();
-        });
+        overlayController = new OverlayController();
+        await overlayController.EnableAsync();
+
+        await IFramework.Get().Run(BuildTimerNodes);
     }
 
     public override async Task DisableAsync() {
         System.Controller.OnModuleStateChanged -= OnModuleStateChanged;
 
-        await IFramework.Get().Run(() => {
-            overlayController?.Dispose();
-            overlayController = null;
-        });
+        await overlayController.DisposeAsyncSafe();
+        overlayController = null;
 
         timerNodes.Clear();
     }

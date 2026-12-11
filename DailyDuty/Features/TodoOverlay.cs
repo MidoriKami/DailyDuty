@@ -34,10 +34,10 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
     public override async Task EnableAsync() {
         Config = await TodoOverlayConfig.Load();
 
-        await IFramework.Get().Run(() => {
-            overlayController = new OverlayController();
-            BuildPanelNodes();
-        });
+        overlayController = new OverlayController();
+        await overlayController.EnableAsync();
+
+        await IFramework.Get().Run(BuildPanelNodes);
     }
 
     public override async Task DisableAsync() {
