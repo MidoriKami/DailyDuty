@@ -12,7 +12,7 @@ using FFXIVClientStructs.Interop;
 namespace DailyDuty.UI;
 
 public class ChatLinkPayload : IDisposable {
-    private static uint commandIdCounter = 1;
+    private static uint commandIdCounter;
 
     public DalamudLinkPayload Payload { get; }
     public Action ClickAction { get; }
@@ -24,8 +24,7 @@ public class ChatLinkPayload : IDisposable {
     public ChatLinkPayload(Action payloadAction) {
         ClickAction = payloadAction;
 
-        CommandId = commandIdCounter;
-        Interlocked.Increment(ref commandIdCounter);
+        CommandId = Interlocked.Increment(ref commandIdCounter);
 
         Payload = IChatGui.Get().AddChatLinkHandler(CommandId, (_, _) => ClickAction());
     }
