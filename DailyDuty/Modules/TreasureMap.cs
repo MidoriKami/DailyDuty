@@ -89,7 +89,9 @@ public class TreasureMap : Module<TreasureMapData, TreasureMapConfig>, ISpecialR
     private void OnLogMessage(ILogMessage message) {
         if (!ICondition.Get()[ConditionFlag.ExecutingGatheringAction]) return;
 
-        // You obtain <kilo(lnum2,\,)> <ennoun(Item,3,lnum1,lnum2,1)>.
+        // Both logmessages define lnum1 as itemId, and lnum2 as quantity
+        // 1049: <head(<if([gstr1==gstr2],you,<if(gnum7,<ennoun(ObjStr,2,gnum7,1,1)>,gstr2)>)>)> <if([gstr1==gstr2],obtain,obtains)> <ennoun(Item,1,lnum1,1,1)>.
+        // 1050: <head(<if([gstr1==gstr2],you,<if(gnum7,<ennoun(ObjStr,2,gnum7,1,1)>,gstr2)>)>)> <if([gstr1==gstr2],obtain,obtains)> <if([lnum2==1],<ennoun(Item,1,lnum1,1,1)>,<num(lnum2)> <ennoun(Item,3,lnum1,lnum2,1)>)>.
         if (message.LogMessageId is not (1049 or 1050)) return;
         if (!message.TryGetIntParameter(0, out var itemId) || itemId is 0) return;
 
