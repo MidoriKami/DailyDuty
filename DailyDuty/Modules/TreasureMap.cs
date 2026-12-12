@@ -90,7 +90,7 @@ public class TreasureMap : Module<TreasureMapData, TreasureMapConfig>, ISpecialR
         if (!ICondition.Get()[ConditionFlag.ExecutingGatheringAction]) return;
 
         // You obtain <kilo(lnum2,\,)> <ennoun(Item,3,lnum1,lnum2,1)>.
-        if (message.LogMessageId is not 1053) return;
+        if (message.LogMessageId is not (1049 or 1050)) return;
         if (!message.TryGetIntParameter(0, out var itemId) || itemId is 0) return;
 
         var itemInfo = IDataManager.Get().GetExcelSheet<Item>().GetRow((uint) itemId);
