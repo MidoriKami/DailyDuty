@@ -52,7 +52,9 @@ public sealed class TodoPanelNode : OverlayNode {
 
         titleTextNode = new TextNode {
             FontType = FontType.TrumpGothic,
-            TextColor = ColorHelper.GetColor(2),
+            TextColor = ColorHelper.GetColor(50),
+            TextOutlineColor = ColorHelper.GetColor(54),
+            TextFlags = TextFlags.Edge,
             FontSize = 23,
             String = panelConfig.Label,
         };
