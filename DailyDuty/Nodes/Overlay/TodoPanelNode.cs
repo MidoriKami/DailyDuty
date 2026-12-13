@@ -253,6 +253,6 @@ public sealed class TodoPanelNode : OverlayNode {
             OnClick = System.ConfigWindow.Toggle,
         });
 
-        optionsMenu.Open();
+        optionsMenu.Open(this);
     }
 }
