@@ -1743,7 +1743,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Text Outline Color.
+        ///     Looks up a localized string similar to Task Item Text Outline Color.
         /// </summary>
         internal static string TodoOverlay_OutlineColor {
             get {
@@ -1842,11 +1842,29 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Text Color.
+        ///     Looks up a localized string similar to Task Item Text Color.
         /// </summary>
         internal static string TodoOverlay_TextColor {
             get {
                 return ResourceManager.GetString("TodoOverlay_TextColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Title Text Outline Color.
+        /// </summary>
+        internal static string TodoOverlay_TitleOutlineColor {
+            get {
+                return ResourceManager.GetString("TodoOverlay_TitleOutlineColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Title Text Color.
+        /// </summary>
+        internal static string TodoOverlay_TitleTextColor {
+            get {
+                return ResourceManager.GetString("TodoOverlay_TitleTextColor", resourceCulture);
             }
         }
         

@@ -322,7 +322,7 @@
     <value>Only one panel can be pinned at a time.</value>
   </data>
   <data name="TodoOverlay_OutlineColor" xml:space="preserve">
-    <value>Text Outline Color</value>
+    <value>Task Item Text Outline Color</value>
   </data>
   <data name="TodoOverlay_HideInDuties" xml:space="preserve">
     <value>Hide in Duties</value>
@@ -349,7 +349,13 @@
     <value>Appearance</value>
   </data>
   <data name="TodoOverlay_TextColor" xml:space="preserve">
-    <value>Text Color</value>
+    <value>Task Item Text Color</value>
+  </data>
+  <data name="TodoOverlay_TitleOutlineColor" xml:space="preserve">
+    <value>Title Text Outline Color</value>
+  </data>
+  <data name="TodoOverlay_TitleTextColor" xml:space="preserve">
+    <value>Title Text Color</value>
   </data>
   <data name="TodoOverlay_Layout" xml:space="preserve">
     <value>Layout</value>

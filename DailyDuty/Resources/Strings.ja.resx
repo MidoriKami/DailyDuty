@@ -330,7 +330,7 @@
     <value>Only one panel can be pinned at a time.</value>
   </data>
   <data name="TodoOverlay_OutlineColor" xml:space="preserve">
-    <value>文字の縁取り色</value>
+    <value>タスク項目の文字の縁取り色</value>
   </data>
   <data name="TodoOverlay_HideInDuties" xml:space="preserve">
     <value>Hide in Duties</value>
@@ -357,7 +357,13 @@
     <value>Appearance</value>
   </data>
   <data name="TodoOverlay_TextColor" xml:space="preserve">
-    <value>Text Color</value>
+    <value>タスク項目の文字色</value>
+  </data>
+  <data name="TodoOverlay_TitleOutlineColor" xml:space="preserve">
+    <value>タイトル文字の縁取り色</value>
+  </data>
+  <data name="TodoOverlay_TitleTextColor" xml:space="preserve">
+    <value>タイトル文字色</value>
   </data>
   <data name="TodoOverlay_Layout" xml:space="preserve">
     <value>Layout</value>

@@ -31,6 +31,8 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
     // Appearance Section
     private ColorEditNode? textColorNode;
     private ColorEditNode? outlineColorNode;
+    private ColorEditNode? titleTextColorNode;
+    private ColorEditNode? titleOutlineColorNode;
     private FloatSliderNode? backgroundAlphaNode;
     private FloatSliderNode? buttonAlphaNode;
 
@@ -110,6 +112,16 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
     private void BuildAppearanceSection(NodeBuilder builder) => builder
         .CategoryLabel(Strings.TodoOverlay_Appearance)
         .Spacer(2.0f)
+        .ColorEditRow(Strings.TodoOverlay_TitleTextColor, panelConfig?.TitleTextColor ?? ColorHelper.GetColor(50), ColorHelper.GetColor(50), newTitleTextColor => {
+            panelConfig?.TitleTextColor = newTitleTextColor;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out titleTextColorNode)
+        .ColorEditRow(Strings.TodoOverlay_TitleOutlineColor, panelConfig?.TitleOutlineColor ?? ColorHelper.GetColor(54), ColorHelper.GetColor(54), newTitleOutlineColor => {
+            panelConfig?.TitleOutlineColor = newTitleOutlineColor;
+            panelConfig?.IsDirty = true;
+            overlayConfig?.Save();
+        }, out titleOutlineColorNode)
         .ColorEditRow(Strings.TodoOverlay_TextColor, panelConfig?.TextColor ?? ColorHelper.GetColor(1), ColorHelper.GetColor(1), newTextColor => {
             panelConfig?.TextColor = newTextColor;
             panelConfig?.IsDirty = true;
@@ -218,6 +230,8 @@ public class TodoPanelEditNode : ResNode, ILayoutFiller {
         displayLabelNode?.SetValueSilent(panelConfig.Label);
 
         // Appearance Section
+        titleTextColorNode?.CurrentColor = panelConfig.TitleTextColor;
+        titleOutlineColorNode?.CurrentColor = panelConfig.TitleOutlineColor;
         textColorNode?.CurrentColor = panelConfig.TextColor;
         outlineColorNode?.CurrentColor = panelConfig.OutlineColor;
         backgroundAlphaNode?.SetValueSilent(panelConfig.Alpha);

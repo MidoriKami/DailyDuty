@@ -52,8 +52,8 @@ public sealed class TodoPanelNode : OverlayNode {
 
         titleTextNode = new TextNode {
             FontType = FontType.TrumpGothic,
-            TextColor = ColorHelper.GetColor(50),
-            TextOutlineColor = ColorHelper.GetColor(54),
+            TextColor = panelConfig.TitleTextColor,
+            TextOutlineColor = panelConfig.TitleOutlineColor,
             TextFlags = TextFlags.Edge,
             FontSize = 23,
             String = panelConfig.Label,
@@ -169,6 +169,8 @@ public sealed class TodoPanelNode : OverlayNode {
                 textNode.TextOutlineColor = PanelConfig.OutlineColor;
                 textNode.AlignmentType = textAlignment;
             }
+            titleTextNode.TextColor = PanelConfig.TitleTextColor;
+            titleTextNode.TextOutlineColor = PanelConfig.TitleOutlineColor;
             optionsButtonNode.Alpha = MathF.Max(0.1f, PanelConfig.ButtonAlpha);
             windowFrameNode.Alpha = PanelConfig.Alpha;
             Scale = new Vector2(PanelConfig.Scale, PanelConfig.Scale);

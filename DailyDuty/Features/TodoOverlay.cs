@@ -192,6 +192,8 @@ public class TodoPanelConfig {
     public bool Collapsed { get; set; }
     public VerticalListAlignment Alignment { get; set; } = VerticalListAlignment.Left;
     public HashSet<string> Modules { get; set; } = [];
+    public Vector4 TitleTextColor { get; set; } = ColorHelper.GetColor(50);
+    public Vector4 TitleOutlineColor { get; set; } = ColorHelper.GetColor(54);
     public Vector4 TextColor { get; set; } = ColorHelper.GetColor(1);
     public Vector4 OutlineColor { get; set; } = ColorHelper.GetColor(53);
     public int ItemSpacing { get; set; }
