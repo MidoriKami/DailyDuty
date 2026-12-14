@@ -330,7 +330,7 @@
     <value>同一时间只可固定一个面板。</value>
   </data>
   <data name="TodoOverlay_OutlineColor" xml:space="preserve">
-    <value>Task Item Text Outline Color</value>
+    <value>任务项文本描边颜色</value>
   </data>
   <data name="TodoOverlay_HideInDuties" xml:space="preserve">
     <value>在副本中隐藏</value>
@@ -357,13 +357,13 @@
     <value>外观</value>
   </data>
   <data name="TodoOverlay_TextColor" xml:space="preserve">
-    <value>Task Item Text Color</value>
+    <value>任务项文本颜色</value>
   </data>
   <data name="TodoOverlay_TitleOutlineColor" xml:space="preserve">
-    <value>Title Text Outline Color</value>
+    <value>标题文本描边颜色</value>
   </data>
   <data name="TodoOverlay_TitleTextColor" xml:space="preserve">
-    <value>Title Text Color</value>
+    <value>标题文本颜色</value>
   </data>
   <data name="TodoOverlay_Layout" xml:space="preserve">
     <value>布局</value>
