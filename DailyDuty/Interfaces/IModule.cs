@@ -112,6 +112,7 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
     }
 
     private DateTime CalculateNextResetTime() => this switch {
+        IGrandCompanyResettable => Time.NextGrandCompanyReset(),
         IDailyResettable => Time.NextDailyReset(),
         IWeeklyResettable => Time.NextWeeklyReset(),
         ISpecialResettable => GetSpecialNextResetTime(),

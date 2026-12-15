@@ -16,7 +16,7 @@ using Lumina.Text.ReadOnly;
 
 namespace DailyDuty.Modules;
 
-public class GrandCompanySupply : Module<GrandCompanySupplyData, GrandCompanySupplyConfig>, IDailyResettable, IConfigurable, IFrameworkUpdatable, IClickableTooltip {
+public class GrandCompanySupply : Module<GrandCompanySupplyData, GrandCompanySupplyConfig>, IGrandCompanyResettable, IConfigurable, IFrameworkUpdatable, IClickableTooltip {
 
     public override string DisplayName => Strings.GrandCompanySupply_DisplayName;
 
