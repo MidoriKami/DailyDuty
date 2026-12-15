@@ -213,7 +213,7 @@
     <value>点击打开配置</value>
   </data>
   <data name="ServerInfoBar_LeftClickChange" xml:space="preserve">
-    <value>左键单击切换模式</value>
+    <value>左键单击切换到{0}</value>
   </data>
   <data name="ServerInfoBar_RightClickOpenConfig" xml:space="preserve">
     <value>右键单击打开配置</value>
@@ -745,5 +745,8 @@
   </data>
   <data name="Tooltip_AllowancesAboveThreshold" xml:space="preserve">
     <value>{0} 次可用次数已超过通知阈值</value>
+  </data>
+    <data name="ServerInfoBar_GrandCompanyReset" xml:space="preserve">
+    <value>Grand Company Reset</value>
   </data>
 </root>

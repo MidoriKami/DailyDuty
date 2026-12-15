@@ -213,7 +213,7 @@
     <value>クリックして設定を開く</value>
   </data>
   <data name="ServerInfoBar_LeftClickChange" xml:space="preserve">
-    <value>左クリックでモードを変更</value>
+    <value>左クリックで{0}に切り替え</value>
   </data>
   <data name="ServerInfoBar_RightClickOpenConfig" xml:space="preserve">
     <value>右クリックで設定を開く</value>
@@ -745,5 +745,8 @@
   </data>
   <data name="Tooltip_AllowancesAboveThreshold" xml:space="preserve">
     <value>{0} allowance(s) above the notification threshold</value>
+  </data>
+    <data name="ServerInfoBar_GrandCompanyReset" xml:space="preserve">
+    <value>Grand Company Reset</value>
   </data>
 </root>

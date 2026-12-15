@@ -1255,6 +1255,15 @@ namespace Resources {
                 return ResourceManager.GetString("ServerInfoBar_DailyReset", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Grand Company Reset.
+        /// </summary>
+        internal static string ServerInfoBar_GrandCompanyReset {
+            get {
+                return ResourceManager.GetString("ServerInfoBar_GrandCompanyReset", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Daily Timer.
@@ -1284,7 +1293,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Left Click to Change Mode.
+        ///     Looks up a localized string similar to Left Click to Switch to {0}.
         /// </summary>
         internal static string ServerInfoBar_LeftClickChange {
             get {

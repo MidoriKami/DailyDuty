@@ -205,7 +205,7 @@
     <value>Click to Open Configuration</value>
   </data>
   <data name="ServerInfoBar_LeftClickChange" xml:space="preserve">
-    <value>Left Click to Change Mode</value>
+    <value>Left Click to Switch to {0}</value>
   </data>
   <data name="ServerInfoBar_RightClickOpenConfig" xml:space="preserve">
     <value>Right Click to Open Configuration</value>
@@ -215,6 +215,9 @@
   </data>
   <data name="ServerInfoBar_DailyReset" xml:space="preserve">
     <value>Daily Reset</value>
+  </data>
+  <data name="ServerInfoBar_GrandCompanyReset" xml:space="preserve">
+    <value>Grand Company Reset</value>
   </data>
   <data name="ServerInfoBar_WeeklyReset" xml:space="preserve">
     <value>Weekly Reset</value>

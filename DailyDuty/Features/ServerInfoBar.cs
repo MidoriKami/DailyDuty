@@ -62,9 +62,10 @@ public class ServerInfoBar : Feature<ServerInfoBarConfig>, IFrameworkUpdatable {
 
         var nextDailyReset = Time.NextDailyReset();
         var nextWeeklyReset = Time.NextWeeklyReset();
+        var now = DateTime.UtcNow;
 
-        var timeUntilDailyReset = nextDailyReset - DateTime.UtcNow;
-        var timeUntilWeeklyReset = nextWeeklyReset - DateTime.UtcNow;
+        var timeUntilDailyReset = nextDailyReset - now;
+        var timeUntilWeeklyReset = nextWeeklyReset - now;
 
         // Solo Daily entry
         if (daily is null && Config.SoloDaily) {
@@ -94,8 +95,6 @@ public class ServerInfoBar : Feature<ServerInfoBarConfig>, IFrameworkUpdatable {
         if (combo is null && Config.Combo) {
             combo = IDtrBar.Get().Get("DailyDuty - Combo Timer");
             combo.OnClick = OnComboClick;
-            combo.Tooltip = Strings.ServerInfoBar_LeftClickChange + "\n" +
-                            Strings.ServerInfoBar_RightClickOpenConfig;
         }
 
         if (combo is not null && !Config.Combo) {
@@ -108,20 +107,41 @@ public class ServerInfoBar : Feature<ServerInfoBarConfig>, IFrameworkUpdatable {
         weekly?.Text = $"{Strings.ServerInfoBar_WeeklyReset}: {timeUntilWeeklyReset.FormatTime(Config.HideSeconds)}";
 
         if (combo is not null) {
-            var timeText = Config.CurrentMode is DtrMode.Daily
-                ? timeUntilDailyReset.FormatTime(Config.HideSeconds)
-                : timeUntilWeeklyReset.FormatTime(Config.HideSeconds);
-            var label = Config.CurrentMode is DtrMode.Daily
-                ? Strings.ServerInfoBar_DailyReset
-                : Strings.ServerInfoBar_WeeklyReset;
-            combo.Text = $"{label}: {timeText}";
+            var mode = Config.CurrentMode;
+            var nextGrandCompanyReset = Time.NextGrandCompanyReset();
+            combo.Tooltip = string.Join(Environment.NewLine, new[] {
+                string.Format(Strings.ServerInfoBar_LeftClickChange, GetModeName(GetNextMode(mode))),
+                Strings.ServerInfoBar_RightClickOpenConfig,
+            });
+
+            var timeUntilReset = mode switch {
+                DtrMode.Daily => timeUntilDailyReset,
+                DtrMode.GrandCompany => nextGrandCompanyReset - now,
+                DtrMode.Weekly => timeUntilWeeklyReset,
+                _ => TimeSpan.Zero,
+            };
+            combo.Text = $"{GetModeName(mode)}: {timeUntilReset.FormatTime(Config.HideSeconds)}";
         }
     }
+
+    private static DtrMode GetNextMode(DtrMode mode) => mode switch {
+        DtrMode.Daily => DtrMode.Weekly,
+        DtrMode.Weekly => DtrMode.GrandCompany,
+        DtrMode.GrandCompany => DtrMode.Daily,
+        _ => throw new Exception("Unknown CurrentMode"),
+    };
+
+    private static string GetModeName(DtrMode mode) => mode switch {
+        DtrMode.Daily => Strings.ServerInfoBar_DailyReset,
+        DtrMode.Weekly => Strings.ServerInfoBar_WeeklyReset,
+        DtrMode.GrandCompany => Strings.ServerInfoBar_GrandCompanyReset,
+        _ => throw new Exception("Unknown CurrentMode"),
+    };
 
     private void OnComboClick(DtrInteractionEvent obj) {
         switch (obj.ClickType) {
             case MouseClickType.Left:
-                Config.CurrentMode = Config.CurrentMode is DtrMode.Daily ? DtrMode.Weekly : DtrMode.Daily;
+                Config.CurrentMode = GetNextMode(Config.CurrentMode);
                 Config.Save();
                 break;
 
