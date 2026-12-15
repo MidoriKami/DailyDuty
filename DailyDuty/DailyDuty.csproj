@@ -11,7 +11,7 @@
         <Author>MidoriKami</Author>
         <Name>DailyDuty</Name>
         <Punchline>Easily Track Daily and Weekly tasks</Punchline>
-        <Description>Automatically track and complete many daily and weekly tasks</Description>
+        <Description>Automatically track the completion status of many daily and weekly tasks</Description>
         <RepoUrl>https://github.com/MidoriKami/DailyDuty</RepoUrl>
         <Tags>utility;gil;tasks;dailies;tracking;todo</Tags>
         <AcceptsFeedback>false</AcceptsFeedback>
