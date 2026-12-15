@@ -213,7 +213,7 @@
     <value>Click to Open Configuration</value>
   </data>
   <data name="ServerInfoBar_LeftClickChange" xml:space="preserve">
-    <value>Linksklick zum Wechseln zu {0}</value>
+    <value>Left Click to Switch to {0}</value>
   </data>
   <data name="ServerInfoBar_RightClickOpenConfig" xml:space="preserve">
     <value>Right Click to Open Configuration</value>
@@ -223,6 +223,9 @@
   </data>
   <data name="ServerInfoBar_DailyReset" xml:space="preserve">
     <value>Daily Reset</value>
+  </data>
+  <data name="ServerInfoBar_GrandCompanyReset" xml:space="preserve">
+    <value>Grand Company Reset</value>
   </data>
   <data name="ServerInfoBar_WeeklyReset" xml:space="preserve">
     <value>Weekly Reset</value>
@@ -745,8 +748,5 @@
   </data>
   <data name="Tooltip_AllowancesAboveThreshold" xml:space="preserve">
     <value>{0} allowance(s) above the notification threshold</value>
-  </data>
-    <data name="ServerInfoBar_GrandCompanyReset" xml:space="preserve">
-    <value>Grand Company Reset</value>
   </data>
 </root>
