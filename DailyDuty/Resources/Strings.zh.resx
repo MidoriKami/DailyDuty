@@ -213,7 +213,7 @@
     <value>点击打开配置</value>
   </data>
   <data name="ServerInfoBar_LeftClickChange" xml:space="preserve">
-    <value>Left Click to Switch to {0}</value>
+    <value>左键点击切换至 {0}</value>
   </data>
   <data name="ServerInfoBar_RightClickOpenConfig" xml:space="preserve">
     <value>右键单击打开配置</value>
@@ -225,7 +225,7 @@
     <value>每日重置时间</value>
   </data>
   <data name="ServerInfoBar_GrandCompanyReset" xml:space="preserve">
-    <value>Grand Company Reset</value>
+    <value>大国防联军筹备重置</value>
   </data>
   <data name="ServerInfoBar_WeeklyReset" xml:space="preserve">
     <value>每周重置时间</value>
