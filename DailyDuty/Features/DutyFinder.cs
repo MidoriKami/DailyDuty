@@ -37,12 +37,14 @@ public class DutyFinder : Feature<DutyFinderConfig> {
     private TextButtonNode? openDailyDutyButton;
 
     private NativeListController<AddonContentsFinder, ContentsFinderListItem>? cloverListController;
-    private readonly Dictionary<uint, WondrousTailsNode> imageNodes = [];
+    private Dictionary<uint, WondrousTailsNode>? imageNodes;
 
     private WondrousTailsResolver? tailsTaskResolver;
 
     public override async Task EnableAsync() {
         Config = await DutyFinderConfig.Load();
+
+        imageNodes = [];
 
         tailsTaskResolver = new WondrousTailsResolver();
         await tailsTaskResolver.InitializeCache();
@@ -74,15 +76,14 @@ public class DutyFinder : Feature<DutyFinderConfig> {
     public override async Task DisableAsync() {
         await cloverListController.DisposeAsyncSafe();
         cloverListController = null;
-
-        imageNodes.Clear();
-        tailsTaskResolver = null;
+        imageNodes = null;
 
         await addonController.DisposeAsyncSafe();
         addonController = null;
-
         timerTextNode = null;
         openDailyDutyButton = null;
+
+        tailsTaskResolver = null;
     }
 
     public override void BuildConfigUi(NodeBuilder builder) => builder
@@ -171,6 +172,14 @@ public class DutyFinder : Feature<DutyFinderConfig> {
 
         openDailyDutyButton?.Dispose();
         openDailyDutyButton = null;
+
+        if (imageNodes is not null) {
+            foreach (var imageNode in imageNodes.Values) {
+                imageNode.Dispose();
+            }
+
+            imageNodes?.Clear();
+        }
     }
 
     private static unsafe AtkComponentListItemRenderer* GetPopulatorMethod(AddonContentsFinder* addonContentsFinder)
@@ -184,6 +193,8 @@ public class DutyFinder : Feature<DutyFinderConfig> {
     }
 
     private unsafe void UpdateElementMethod(AddonContentsFinder* addonContentsFinder, ContentsFinderListItem listItem) {
+        if (imageNodes is null) return;
+
         var contentFinderCondition = listItem.ContentsFinderCondition;
 
         // If clover is enabled
@@ -199,11 +210,13 @@ public class DutyFinder : Feature<DutyFinderConfig> {
             else {
                 listItem.DutyNameTextNode->Width = (ushort)(listItem.DutyNameTextNode->Width - 24.0f);
 
+                var isTaskAvailable = IsTaskAvailable(contentFinderCondition);
+
                 var newNode = new WondrousTailsNode {
                     Size = new Vector2(24.0f, 24.0f),
                     Position = new Vector2(listItem.DutyNameTextNode->X + listItem.DutyNameTextNode->Width, 0.0f),
-                    IsTaskAvailable = IsTaskAvailable(contentFinderCondition),
-                    TextTooltip = Strings.WondrousTailsNode_DutyNotification,
+                    IsTaskAvailable = isTaskAvailable,
+                    TextTooltip = Strings.WondrousTailsNode_DutyNotification + "\n" + (isTaskAvailable ? Strings.WondrousTailsNode_TaskAvailableTooltip : Strings.WondrousTailsNode_TaskUnavailableTooltip),
                 };
                 newNode.AttachNode(listItem.DutyNameTextNode, NodePosition.AfterTarget);
 
@@ -240,6 +253,8 @@ public class DutyFinder : Feature<DutyFinderConfig> {
     }
 
     private unsafe void ResetElementMethod(AddonContentsFinder* addonContentsFinder, ContentsFinderListItem listItem) {
+        if (imageNodes is null) return;
+
         // Remove node
         if (imageNodes.TryGetValue(listItem.NodeId, out var node)) {
             listItem.DutyNameTextNode->Width = (ushort)(listItem.DutyNameTextNode->Width + 24.0f);

@@ -2191,6 +2191,24 @@ namespace Resources {
                 return ResourceManager.GetString("WondrousTailsNode_DutyNotification", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Complete this duty to claim a sticker..
+        /// </summary>
+        internal static string WondrousTailsNode_TaskAvailableTooltip {
+            get {
+                return ResourceManager.GetString("WondrousTailsNode_TaskAvailableTooltip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Reroll this task first, then complete this duty to earn a sticker..
+        /// </summary>
+        internal static string WondrousTailsNode_TaskUnavailableTooltip {
+            get {
+                return ResourceManager.GetString("WondrousTailsNode_TaskUnavailableTooltip", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///     Looks up a localized string similar to Unclaimed Book Notification.
