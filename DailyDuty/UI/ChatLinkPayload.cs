@@ -33,15 +33,24 @@ public class ChatLinkPayload : IDisposable {
         => IChatGui.Get().RemoveChatLinkHandler(CommandId);
 
     public static unsafe ChatLinkPayload TeleportToGrandCompany() => new(() => {
-        uint? aetheryteId = IPlayerState.Get().GrandCompany.RowId switch {
-            1 => 8, // Maelstorm - Limsa
-            2 => 2, // Twin Adder - Gridania
-            3 => 9, // Immortal Flames - Ul'dah
-            _ => null,
-        };
+        switch (IPlayerState.Get().GrandCompany.RowId) {
+            case 1: // Maelstrom
+                if (!InventoryManager.Instance()->TryUseItem(21069)) {
+                    Telepo.Instance()->Teleport(8, 0); // Limsa
+                }
+                break;
 
-        if (aetheryteId is { } realAetheryteId) {
-            Telepo.Instance()->Teleport(realAetheryteId, 0);
+            case 2: // Twin Adder
+                if (!InventoryManager.Instance()->TryUseItem(21070)) {
+                    Telepo.Instance()->Teleport(2, 0); // Gridania
+                }
+                break;
+
+            case 3: // Immortal Flames
+                if (!InventoryManager.Instance()->TryUseItem(21071)) {
+                    Telepo.Instance()->Teleport(9, 0); // Ul'dah
+                }
+                break;
         }
     });
 
