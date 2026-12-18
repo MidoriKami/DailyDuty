@@ -37,9 +37,14 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
     private TextNode? newBookAvailable;
     private TextNode? isExpired;
 
+    private WondrousTailsResolver? tailsTaskResolver;
+
     public override async Task EnableAsync() {
         Data = await WondrousTailsData.Load();
         Config = await WondrousTailsConfig.Load();
+
+        tailsTaskResolver = new WondrousTailsResolver();
+        await tailsTaskResolver.InitializeCache();
 
         openWondrousTailsPayload = ChatLinkPayload.OpenWondrousTailsBook();
         teleportToIdyllshirePayload = ChatLinkPayload.TeleportToIdyllshire();
@@ -64,6 +69,8 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
         placedStickers = null;
         newBookAvailable = null;
         isExpired = null;
+
+        tailsTaskResolver = null;
 
         return Task.CompletedTask;
     }
@@ -198,44 +205,38 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
     private static unsafe bool IsStickerAvailable
         => Enumerable.Range(0, 16).Select(index => PlayerState.Instance()->GetWeeklyBingoTaskStatus(index)).Any(taskStatus => taskStatus is PlayerState.WeeklyBingoTaskStatus.Claimable);
 
-    private void OnDutyStarted(uint territoryType) {
+    private void OnDutyStarted(IDutyStateEventArgs args) {
         if (!Config.InstanceNotifications) return;
         if (!PlayerHasBook || IsBookExpired) return;
         if (GetCompletionStatus() is CompletionStatus.Complete) return;
 
-        var taskState = GetStatusForTerritory(territoryType);
+        Task.Run(() => {
+            var taskState = tailsTaskResolver?.GetTerritoryStatus(args.TerritoryType.Value);
 
-        switch (taskState) {
-            case PlayerState.WeeklyBingoTaskStatus.Claimed when this is { PlacedStickers: > 0, SecondChancePoints: > 0 }:
-                IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, string.Format(Strings.WondrousTails_RerollsAvailable, SecondChancePoints));
-                break;
+            switch (taskState) {
+                case PlayerState.WeeklyBingoTaskStatus.Claimed when this is { PlacedStickers: > 0, SecondChancePoints: > 0 }:
+                    IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, string.Format(Strings.WondrousTails_RerollsAvailable, SecondChancePoints));
+                    break;
 
-            case PlayerState.WeeklyBingoTaskStatus.Claimable:
-                IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_StickerAlreadyAvailable);
-                break;
+                case PlayerState.WeeklyBingoTaskStatus.Claimable:
+                    IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_StickerAlreadyAvailable);
+                    break;
 
-            case PlayerState.WeeklyBingoTaskStatus.Open:
-                IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_CompletingDutyReward);
-                break;
-        }
+                case PlayerState.WeeklyBingoTaskStatus.Open:
+                    IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_CompletingDutyReward);
+                    break;
+            }
+        });
     }
 
-    private void OnDutyStarted(IDutyStateEventArgs args)
-        => OnDutyStarted(args.TerritoryType.RowId);
-
-    private void OnDutyCompleted(IDutyStateEventArgs args)
-        => OnDutyCompleted(args.TerritoryType.RowId);
-
-    private void OnDutyCompleted(uint territoryType) {
+    private void OnDutyCompleted(IDutyStateEventArgs args) {
         if (!Config.InstanceNotifications) return;
         if (!PlayerHasBook || IsBookExpired) return;
         if (GetCompletionStatus() is CompletionStatus.Complete) return;
+        if (!tailsTaskResolver?.IsTailsTerritory(args.TerritoryType.Value) is false) return;
 
         Task.Run(async () => {
-
-            // This is slow, we should do this in a task.
-            // The user can wait up to a few frames for a result.
-            var taskState = GetStatusForTerritory(territoryType);
+            var taskState = tailsTaskResolver?.GetTerritoryStatus(args.TerritoryType.Value);
 
             switch (taskState) {
                 case PlayerState.WeeklyBingoTaskStatus.Claimable:
@@ -246,19 +247,6 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
                     break;
             }
         });
-    }
-
-    private static unsafe PlayerState.WeeklyBingoTaskStatus? GetStatusForTerritory(uint territory) {
-        foreach (var index in Enumerable.Range(0, 16)) {
-            var orderDataId = PlayerState.Instance()->WeeklyBingoOrderData[index];
-
-            var territoriesForSlot = IDataManager.Get().GetTerritoriesForOrderData(orderDataId);
-            if (territoriesForSlot.Any(t => t.RowId == territory)) {
-                return PlayerState.Instance()->GetWeeklyBingoTaskStatus(index);
-            }
-        }
-
-        return null;
     }
 }
 

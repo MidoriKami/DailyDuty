@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using DailyDuty.Data;
@@ -10,7 +9,6 @@ using DailyDuty.NativeListItems;
 using DailyDuty.Nodes.Module;
 using DailyDuty.Utilities;
 using Dalamud.Interface;
-using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI;
@@ -40,10 +38,14 @@ public class DutyFinder : Feature<DutyFinderConfig> {
 
     private NativeListController<AddonContentsFinder, ContentsFinderListItem>? cloverListController;
     private readonly Dictionary<uint, WondrousTailsNode> imageNodes = [];
-    private Dictionary<uint, List<uint>>? wondrousTailsDuties;
+
+    private WondrousTailsResolver? tailsTaskResolver;
 
     public override async Task EnableAsync() {
         Config = await DutyFinderConfig.Load();
+
+        tailsTaskResolver = new WondrousTailsResolver();
+        await tailsTaskResolver.InitializeCache();
 
         unsafe {
             addonController = new AddonController<AddonContentsFinder> {
@@ -74,7 +76,7 @@ public class DutyFinder : Feature<DutyFinderConfig> {
         cloverListController = null;
 
         imageNodes.Clear();
-        wondrousTailsDuties = null;
+        tailsTaskResolver = null;
 
         await addonController.DisposeAsyncSafe();
         addonController = null;
@@ -146,19 +148,6 @@ public class DutyFinder : Feature<DutyFinderConfig> {
         };
         openDailyDutyButton.AddEvent(AtkEventType.ButtonClick, () => System.ConfigWindow.Toggle());
         openDailyDutyButton.AttachNode(addon->RootNode);
-
-        // Launch a task to get all the active duty tasks.
-        // Hopefully this'll be done before the user selects a tab with valid duties.
-        Task.Run(() => {
-            wondrousTailsDuties ??= [];
-            wondrousTailsDuties.Clear();
-
-            foreach (var index in Enumerable.Range(0, 16)) {
-                var tailsTaskId = PlayerState.Instance()->WeeklyBingoOrderData[index];
-                var tailsDuties = IDataManager.Get().GetDutiesForOrderData(tailsTaskId).Select(cfc => cfc.RowId).ToList();
-                wondrousTailsDuties.Add((uint)index, tailsDuties);
-            }
-        });
     }
 
     private unsafe void UpdateContentsFinder(AddonContentsFinder* addon) {
@@ -264,22 +253,10 @@ public class DutyFinder : Feature<DutyFinderConfig> {
     }
 
     private bool IsTailsTask(ContentFinderCondition cfc)
-        => wondrousTailsDuties?.Values.Any(dutyList => dutyList.Contains(cfc.RowId)) ?? false;
+        => tailsTaskResolver?.IsTailsTask(cfc) ?? false;
 
-    private bool IsTaskAvailable(ContentFinderCondition cfc) {
-        var taskState = GetStatusForDuty(cfc.RowId);
-        return taskState is PlayerState.WeeklyBingoTaskStatus.Claimable or PlayerState.WeeklyBingoTaskStatus.Open;
-    }
-
-    private unsafe PlayerState.WeeklyBingoTaskStatus? GetStatusForDuty(uint cfc) {
-        foreach (var (taskId, dutyList) in wondrousTailsDuties ?? []) {
-            if (dutyList.Contains(cfc)) {
-                return PlayerState.Instance()->GetWeeklyBingoTaskStatus((int)taskId);
-            }
-        }
-
-        return null;
-    }
+    private bool IsTaskAvailable(ContentFinderCondition cfc)
+        => tailsTaskResolver?.GetDutyStatus(cfc) is PlayerState.WeeklyBingoTaskStatus.Claimable or PlayerState.WeeklyBingoTaskStatus.Open;
 }
 
 public class DutyFinderConfig : FeatureConfigFile<DutyFinderConfig> {
