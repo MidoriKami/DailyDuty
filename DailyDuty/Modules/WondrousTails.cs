@@ -210,23 +210,19 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
         if (!PlayerHasBook || IsBookExpired) return;
         if (GetCompletionStatus() is CompletionStatus.Complete) return;
 
-        Task.Run(() => {
-            var taskState = tailsTaskResolver?.GetTerritoryStatus(args.TerritoryType.Value);
+        switch (tailsTaskResolver?.GetTerritoryStatus(args.TerritoryType.Value)) {
+            case PlayerState.WeeklyBingoTaskStatus.Claimed when this is { PlacedStickers: > 0, SecondChancePoints: > 0 }:
+                IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, string.Format(Strings.WondrousTails_RerollsAvailable, SecondChancePoints));
+                break;
 
-            switch (taskState) {
-                case PlayerState.WeeklyBingoTaskStatus.Claimed when this is { PlacedStickers: > 0, SecondChancePoints: > 0 }:
-                    IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, string.Format(Strings.WondrousTails_RerollsAvailable, SecondChancePoints));
-                    break;
+            case PlayerState.WeeklyBingoTaskStatus.Claimable:
+                IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_StickerAlreadyAvailable);
+                break;
 
-                case PlayerState.WeeklyBingoTaskStatus.Claimable:
-                    IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_StickerAlreadyAvailable);
-                    break;
-
-                case PlayerState.WeeklyBingoTaskStatus.Open:
-                    IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_CompletingDutyReward);
-                    break;
-            }
-        });
+            case PlayerState.WeeklyBingoTaskStatus.Open:
+                IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_CompletingDutyReward);
+                break;
+        }
     }
 
     private void OnDutyCompleted(IDutyStateEventArgs args) {
@@ -235,18 +231,12 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
         if (GetCompletionStatus() is CompletionStatus.Complete) return;
         if (!tailsTaskResolver?.IsTailsTerritory(args.TerritoryType.Value) is false) return;
 
-        Task.Run(async () => {
-            var taskState = tailsTaskResolver?.GetTerritoryStatus(args.TerritoryType.Value);
-
-            switch (taskState) {
-                case PlayerState.WeeklyBingoTaskStatus.Claimable:
-                case PlayerState.WeeklyBingoTaskStatus.Open:
-                    await IFramework.Get().Run(() => {
-                        IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_StickersClaimable);
-                    });
-                    break;
-            }
-        });
+        switch (tailsTaskResolver?.GetTerritoryStatus(args.TerritoryType.Value)) {
+            case PlayerState.WeeklyBingoTaskStatus.Claimable:
+            case PlayerState.WeeklyBingoTaskStatus.Open:
+                IChatGui.Get().PrintMessage(Config.MessageChatChannel, openWondrousTailsPayload, DisplayName, Strings.WondrousTails_StickersClaimable);
+                break;
+        }
     }
 }
 
