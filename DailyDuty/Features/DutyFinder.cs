@@ -189,7 +189,7 @@ public class DutyFinder : Feature<DutyFinderConfig> {
         if (Config is { CloverIndicator: false, ColorDutyFinderText: false }) return false;
         if (listItem.ContentType is not ContentsType.Regular) return false;
 
-        return IsTailsTask(listItem.ContentsFinderCondition);
+        return tailsTaskResolver?.IsTailsTask(listItem.ContentsFinderCondition) ?? false;
     }
 
     private unsafe void UpdateElementMethod(AddonContentsFinder* addonContentsFinder, ContentsFinderListItem listItem) {
@@ -202,8 +202,13 @@ public class DutyFinder : Feature<DutyFinderConfig> {
 
             // And it is attached already, update it
             if (imageNodes.TryGetValue(listItem.NodeId, out var node)) {
+                var isTaskAvailable = IsTaskAvailable(contentFinderCondition);
+
                 node.IsVisible = true;
-                node.IsTaskAvailable = IsTaskAvailable(contentFinderCondition);
+                node.IsTaskAvailable = isTaskAvailable;
+
+                var tooltipExtra = isTaskAvailable ? Strings.WondrousTailsNode_TaskAvailableTooltip : Strings.WondrousTailsNode_TaskUnavailableTooltip;
+                node.TextTooltip = $"{Strings.WondrousTailsNode_DutyNotification}\n{tooltipExtra}";
             }
 
             // else make it and attach it
@@ -211,12 +216,13 @@ public class DutyFinder : Feature<DutyFinderConfig> {
                 listItem.DutyNameTextNode->Width = (ushort)(listItem.DutyNameTextNode->Width - 24.0f);
 
                 var isTaskAvailable = IsTaskAvailable(contentFinderCondition);
+                var tooltipExtra = isTaskAvailable ? Strings.WondrousTailsNode_TaskAvailableTooltip : Strings.WondrousTailsNode_TaskUnavailableTooltip;
 
                 var newNode = new WondrousTailsNode {
                     Size = new Vector2(24.0f, 24.0f),
                     Position = new Vector2(listItem.DutyNameTextNode->X + listItem.DutyNameTextNode->Width, 0.0f),
                     IsTaskAvailable = isTaskAvailable,
-                    TextTooltip = Strings.WondrousTailsNode_DutyNotification + "\n" + (isTaskAvailable ? Strings.WondrousTailsNode_TaskAvailableTooltip : Strings.WondrousTailsNode_TaskUnavailableTooltip),
+                    TextTooltip = $"{Strings.WondrousTailsNode_DutyNotification}\n{tooltipExtra}",
                 };
                 newNode.AttachNode(listItem.DutyNameTextNode, NodePosition.AfterTarget);
 
@@ -266,9 +272,6 @@ public class DutyFinder : Feature<DutyFinderConfig> {
         // Reset Color
         listItem.DutyNameTextNode->TextColor = listItem.LevelTextNode->TextColor;
     }
-
-    private bool IsTailsTask(ContentFinderCondition cfc)
-        => tailsTaskResolver?.IsTailsTask(cfc) ?? false;
 
     private bool IsTaskAvailable(ContentFinderCondition cfc)
         => tailsTaskResolver?.GetDutyStatus(cfc) is PlayerState.WeeklyBingoTaskStatus.Claimable or PlayerState.WeeklyBingoTaskStatus.Open;

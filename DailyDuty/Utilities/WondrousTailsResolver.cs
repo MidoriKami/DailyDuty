@@ -28,27 +28,27 @@ public class WondrousTailsResolver {
         AnyTailsDutyMatches(cfc => cfc.TerritoryType.RowId == territoryType.RowId);
 
     public unsafe PlayerState.WeeklyBingoTaskStatus? GetDutyStatus(ContentFinderCondition cfc) {
-        if (GetTailsTaskId(cfc) is { } taskId) {
-            return PlayerState.Instance()->GetWeeklyBingoTaskStatus((int)taskId);
+        if (GetTailsTaskIndex(cfc) is { } taskIndex) {
+            return PlayerState.Instance()->GetWeeklyBingoTaskStatus(taskIndex);
         }
 
         return null;
     }
 
     public unsafe PlayerState.WeeklyBingoTaskStatus? GetTerritoryStatus(TerritoryType territoryType) {
-        if (GetTailsTaskId(territoryType) is { } taskId) {
-            return PlayerState.Instance()->GetWeeklyBingoTaskStatus((int)taskId);
+        if (GetTailsTaskIndex(territoryType) is { } taskIndex) {
+            return PlayerState.Instance()->GetWeeklyBingoTaskStatus(taskIndex);
         }
 
         return null;
     }
 
-    private unsafe uint? GetTailsTaskId(ContentFinderCondition cfc) {
+    private unsafe int? GetTailsTaskIndex(ContentFinderCondition cfc) {
         foreach (var index in Enumerable.Range(0, 16)) {
             var orderDataId = PlayerState.Instance()->WeeklyBingoOrderData[index];
             if (dutyCache.TryGetValue(orderDataId, out var duties)) {
                 if (duties.Any(duty => duty.RowId == cfc.RowId)) {
-                    return orderDataId;
+                    return index;
                 }
             }
         }
@@ -56,12 +56,12 @@ public class WondrousTailsResolver {
         return null;
     }
 
-    private unsafe uint? GetTailsTaskId(TerritoryType territoryType) {
+    private unsafe int? GetTailsTaskIndex(TerritoryType territoryType) {
         foreach (var index in Enumerable.Range(0, 16)) {
             var orderDataId = PlayerState.Instance()->WeeklyBingoOrderData[index];
             if (dutyCache.TryGetValue(orderDataId, out var duties)) {
                 if (duties.Any(duty => duty.TerritoryType.RowId == territoryType.RowId)) {
-                    return orderDataId;
+                    return index;
                 }
             }
         }
