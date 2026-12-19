@@ -199,9 +199,8 @@ public class MaskedCarnivale : Module<MaskedCarnivaleData, MaskedCarnivaleConfig
 
             if (addonId < 0) return;
 
-            var completed = completionStatus;
-            Data.TaskData.TryAdd(addonId, completed);
-            Data.TaskData[addonId] = completed;
+            Data.TaskData.TryAdd(addonId, completionStatus);
+            Data.TaskData[addonId] = completionStatus;
             Data.Save();
         }
         catch (Exception e) {
