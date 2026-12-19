@@ -203,6 +203,7 @@ public sealed class TodoPanelNode : OverlayNode {
 
         if (changed) {
             moduleListNode.UpdateLayout();
+            UpdateParentCollision();
         }
 
         var isHideInDuty = Config.HideInDuties && ICondition.Get().IsBoundByDuty;
