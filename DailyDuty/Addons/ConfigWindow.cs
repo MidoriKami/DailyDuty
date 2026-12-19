@@ -94,18 +94,21 @@ public class ConfigWindow : NativeAddon {
                 .List(System.Controller.DailyModules, OnModuleSelected, out dailyModulesNode, configureList => {
                     configureList.ItemSpacing = 4.0f;
                     configureList.OnItemStateChanged += OnModuleStateChanged;
+                    configureList.ShowSeparators = true;
                 }))
             .AddTab("Weekly", weeklyTabBuilder => weeklyTabBuilder
                 .Spacer(6.0f)
                 .List(System.Controller.WeeklyModules, OnModuleSelected, out weeklyModulesNode, configureList => {
                     configureList.ItemSpacing = 4.0f;
                     configureList.OnItemStateChanged += OnModuleStateChanged;
+                    configureList.ShowSeparators = true;
                 }))
             .AddTab("Other", otherTabBuilder => otherTabBuilder
                 .Spacer(6.0f)
                 .List(System.Controller.OtherModules, OnModuleSelected, out otherModulesNode, configureList => {
                     configureList.ItemSpacing = 4.0f;
                     configureList.OnItemStateChanged += OnModuleStateChanged;
+                    configureList.ShowSeparators = true;
                 })), tabChanged: OnTabChanged);
 
     private void BuildFeaturesTab(NodeBuilder featuresBuilder) => featuresBuilder
@@ -113,6 +116,7 @@ public class ConfigWindow : NativeAddon {
         .List(System.Controller.Features, OnFeatureSelected, out featuresNode, configureList => {
             configureList.ItemSpacing = 4.0f;
             configureList.OnItemStateChanged += OnFeatureStateChanged;
+            configureList.ShowSeparators = true;
         });
 
     private void OnSearchUpdated(ReadOnlySeString searchString) {
