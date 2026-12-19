@@ -734,6 +734,12 @@
   <data name="WondrousTailsNode_DutyNotification" xml:space="preserve">
     <value>[DailyDuty] This duty is a Wondrous Tails task</value>
   </data>
+  <data name="WondrousTailsNode_TaskAvailableTooltip" xml:space="preserve">
+    <value>Complete this duty to claim a sticker.</value>
+  </data>
+  <data name="WondrousTailsNode_TaskUnavailableTooltip" xml:space="preserve">
+    <value>Reroll this task first, then complete this duty to earn a sticker.</value>
+  </data>
   <data name="DutyRoulette_DutyFinderTooltip" xml:space="preserve">
     <value>[DailyDuty] コンテンツルーレット機能</value>
   </data>
