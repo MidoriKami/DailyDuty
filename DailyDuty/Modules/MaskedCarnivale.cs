@@ -36,6 +36,10 @@ public class MaskedCarnivale : Module<MaskedCarnivaleData, MaskedCarnivaleConfig
         uldahTeleportPayload = ChatLinkPayload.TeleportToUldah();
 
         IAddonLifecycle.Get().RegisterListener(AddonEvent.PostSetup, "AOZContentResult", AozContentResultPostSetup);
+
+        unsafe {
+            AgentAozContentResult.Instance()->ShowAddon();
+        }
     }
 
     public override Task DisableAsync() {
@@ -173,8 +177,18 @@ public class MaskedCarnivale : Module<MaskedCarnivaleData, MaskedCarnivaleConfig
     private void AozContentResultPostSetup(AddonEvent eventType, AddonArgs addonInfo) {
         try {
             var atkValues = addonInfo.Addon.AtkValueSpan;
-            if (!atkValues[112].TryGet(out uint completionIndex)) return;
-            if (!atkValues[114].TryGet(out byte completionStatus)) return;
+
+            if (atkValues.Length <= 114) return;
+
+            if (!atkValues[112].TryGet(out uint completionIndex)) {
+                IPluginLog.Get().Warning($"AZOContentResult: Index 112, expected uint got {atkValues[112].Type}, with value {atkValues[112].UInt64}");
+                return;
+            }
+
+            if (!atkValues[114].TryGet(out bool completionStatus)) {
+                IPluginLog.Get().Warning($"AZOContentResult: Index 114, expected bool got {atkValues[112].Type}, with value {atkValues[112].UInt64}");
+                return;
+            }
 
             var addonId = completionIndex switch {
                 0 => 12449,
@@ -185,8 +199,9 @@ public class MaskedCarnivale : Module<MaskedCarnivaleData, MaskedCarnivaleConfig
 
             if (addonId < 0) return;
 
-            Data.TaskData.TryAdd(addonId, completionStatus != 0);
-            Data.TaskData[addonId] = completionStatus != 0;
+            var completed = completionStatus;
+            Data.TaskData.TryAdd(addonId, completed);
+            Data.TaskData[addonId] = completed;
             Data.Save();
         }
         catch (Exception e) {
