@@ -36,10 +36,6 @@ public class MaskedCarnivale : Module<MaskedCarnivaleData, MaskedCarnivaleConfig
         uldahTeleportPayload = ChatLinkPayload.TeleportToUldah();
 
         IAddonLifecycle.Get().RegisterListener(AddonEvent.PostSetup, "AOZContentResult", AozContentResultPostSetup);
-
-        unsafe {
-            AgentAozContentResult.Instance()->ShowAddon();
-        }
     }
 
     public override Task DisableAsync() {
