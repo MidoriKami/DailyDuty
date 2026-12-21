@@ -357,55 +357,55 @@
     <value>Afficher le libellé</value>
   </data>
   <data name="TodoOverlay_Appearance" xml:space="preserve">
-    <value>Appearance</value>
+    <value>Apparence</value>
   </data>
   <data name="TodoOverlay_TextColor" xml:space="preserve">
-    <value>Task Item Text Color</value>
+    <value>Couleur du texte du module</value>
   </data>
   <data name="TodoOverlay_TitleOutlineColor" xml:space="preserve">
-    <value>Title Text Outline Color</value>
+    <value>Couleur du contour du texte du module</value>
   </data>
   <data name="TodoOverlay_TitleTextColor" xml:space="preserve">
-    <value>Title Text Color</value>
+    <value>Couleur du texte du titre</value>
   </data>
   <data name="TodoOverlay_Layout" xml:space="preserve">
-    <value>Layout</value>
+    <value>Disposition</value>
   </data>
   <data name="TodoOverlay_Scale" xml:space="preserve">
-    <value>Scale</value>
+    <value>Échelle</value>
   </data>
   <data name="TodoOverlay_Width" xml:space="preserve">
-    <value>Width</value>
+    <value>Largeur</value>
   </data>
   <data name="TodoOverlay_ListXOffset" xml:space="preserve">
-    <value>List X Offset</value>
+    <value>Décalage de la liste X</value>
   </data>
   <data name="TodoOverlay_ItemSpacing" xml:space="preserve">
-    <value>Item Spacing</value>
+    <value>Espacement des éléments</value>
   </data>
   <data name="TodoOverlay_ShowFrame" xml:space="preserve">
-    <value>Show Frame</value>
+    <value>Afficher cadre</value>
   </data>
   <data name="TodoOverlay_Interaction" xml:space="preserve">
     <value>Interaction</value>
   </data>
   <data name="TodoOverlay_AutoHideWhenComplete" xml:space="preserve">
-    <value>Auto-hide when all complete</value>
+    <value>Masquer automatiquement quand tout est terminé</value>
   </data>
   <data name="TodoOverlay_Left" xml:space="preserve">
-    <value>Left</value>
+    <value>Gauche</value>
   </data>
   <data name="TodoOverlay_Right" xml:space="preserve">
-    <value>Right</value>
+    <value>Droite</value>
   </data>
   <data name="ChallengeLog_DutyFinderWarningSound" xml:space="preserve">
     <value>Active les alertes sonores de l'outil de mission</value>
   </data>
   <data name="CustomDelivery_NotificationThreshold" xml:space="preserve">
-    <value>Notification Threshold</value>
+    <value>Limitation des notifications</value>
   </data>
   <data name="CustomDelivery_ThresholdNote" xml:space="preserve">
-    <value>Warnings are sent when remaining allowances are above this threshold.</value>
+    <value>Des avertissements sont envoyés lorsque les quotas restants sont supérieurs à ce seuil.</value>
   </data>
   <data name="CustomDelivery_AllowancesRemaining" xml:space="preserve">
     <value>Livraisons restantes</value>
@@ -420,10 +420,10 @@
     <value>Donation restante</value>
   </data>
   <data name="DomanEnclave_UnavailableStatus" xml:space="preserve">
-    <value>Status is unavailable, visit the Doman Enclave to update.</value>
+    <value>État indisponible, rendez-vous au quartier enclavé pour le mettre à jour.</value>
   </data>
   <data name="DomanEnclave_UnknownStatus" xml:space="preserve">
-    <value>Status unknown, visit the enclave to update.</value>
+    <value>État inconnu, rendez-vous au quartier enclavé pour le mettre à jour.</value>
   </data>
   <data name="DutyRoulette_MarkCompleteTomecapped" xml:space="preserve">
     <value>Marquer complété quand les mémoquartz hebdomadaire sont au maximum</value>
@@ -450,19 +450,19 @@
     <value>Meilleur score non à jour</value>
   </data>
   <data name="FashionReport_AttemptsAvailable" xml:space="preserve">
-    <value>Attempts Available</value>
+    <value>Tentatives restantes</value>
   </data>
   <data name="FashionReport_NotAttempted" xml:space="preserve">
-    <value>Not attempted yet</value>
+    <value>Pas encore de tentative</value>
   </data>
   <data name="FashionReport_NotAvailable" xml:space="preserve">
-    <value>Fashion Report will be available later this week.</value>
+    <value>La revue de mode sera disponible plus tard dans la semaine.</value>
   </data>
   <data name="FashionReport_AttemptsRemaining" xml:space="preserve">
-    <value>Attempt(s) Remaining</value>
+    <value>Tentatives restantes</value>
   </data>
   <data name="FashionReport_ScoreTarget" xml:space="preserve">
-    <value>Score Target</value>
+    <value>Score visé</value>
   </data>
   <data name="FauxHollows_IncludeRetelling" xml:space="preserve">
     <value>Inclure la reformulation</value>
@@ -471,7 +471,7 @@
     <value>Tentative actuelle complétée</value>
   </data>
   <data name="FauxHollows_TooltipRemainingCompletions" xml:space="preserve">
-    <value>{0} Unreal Trial completion(s) remaining.</value>
+    <value>{0} Tentative(s) de l'Épreuve Irréelle restante(s).</value>
   </data>
   <data name="GrandCompanySquadron_MissionCompleted" xml:space="preserve">
     <value>Mission accomplie</value>
@@ -501,10 +501,10 @@
     <value>Mandats acceptés</value>
   </data>
   <data name="Levequest_NotificationThreshold" xml:space="preserve">
-    <value>Notification Threshold</value>
+    <value>Limitation des notifications</value>
   </data>
   <data name="Levequest_ThresholdNote" xml:space="preserve">
-    <value>Warnings are sent when remaining allowances are above this threshold.</value>
+    <value>Des avertissements sont envoyés lorsque les mandats restants sont supérieurs à ce seuil.</value>
   </data>
   <data name="MiniCactpot_AttemptsAvailable" xml:space="preserve">
     <value>Tentatives restantes</value>
@@ -513,16 +513,16 @@
     <value>Tentatives non à jour</value>
   </data>
   <data name="RaidsAlliance_NoneLimited" xml:space="preserve">
-    <value>No raids are currently limited.</value>
+    <value>Aucun raid en alliance n'est actuellement soumis à des restrictions.</value>
   </data>
   <data name="RaidsAlliance_NoneTracked" xml:space="preserve">
-    <value>No raids are being tracked. Enable raids in the config to start tracking.</value>
+    <value>Aucun raid en alliance n'est suivi. Activez les raids en alliance dans la configuration pour commencer à suivre.</value>
   </data>
   <data name="RaidsNormal_NoneLimited" xml:space="preserve">
-    <value>No raids are currently limited.</value>
+    <value>Aucun raid n'est actuellement soumis à des restrictions.</value>
   </data>
   <data name="RaidsNormal_NoneTracked" xml:space="preserve">
-    <value>No raids are being tracked. Enable raids in the config to start tracking.</value>
+    <value>Aucun raid normal n'est suivi. Activez les raids normaux dans la configuration pour commencer à suivre.</value>
   </data>
   <data name="TreasureMap_LastGathered" xml:space="preserve">
     <value>Dernière carte récoltée</value>
@@ -531,22 +531,22 @@
     <value>Carte au trésor récoltable</value>
   </data>
   <data name="TreasureMap_NeverGathered" xml:space="preserve">
-    <value>Never Gathered</value>
+    <value>Non récolté</value>
   </data>
   <data name="TreasureMap_AttemptsNotUpdated" xml:space="preserve">
-    <value>Attempts Not Updated</value>
+    <value>Tentatives non à jour</value>
   </data>
   <data name="BeastTribes_Available" xml:space="preserve">
-    <value>Tribal Quests Available</value>
+    <value>Quêtes PA disponible</value>
   </data>
   <data name="BeastTribes_NotificationThreshold" xml:space="preserve">
-    <value>Notification Threshold</value>
+    <value>Limitation des notifications</value>
   </data>
   <data name="BeastTribes_ThresholdNote" xml:space="preserve">
-    <value>Warnings are sent when remaining allowances are above this threshold.</value>
+    <value>Des avertissements sont envoyés lorsque vos droits restants dépassent ce seuil.</value>
   </data>
   <data name="BeastTribes_StatusMessageIncomplete" xml:space="preserve">
-    <value>Quest(s) left to reach Threshold</value>
+    <value>Quête(s) restante(s) pour atteindre le seuil</value>
   </data>
   <data name="WondrousTails_InstanceNotifications" xml:space="preserve">
     <value>Notifications d'instance</value>
@@ -561,19 +561,19 @@
     <value>Notification de recollage disponible</value>
   </data>
   <data name="WondrousTails_FeatureOptions" xml:space="preserve">
-    <value>Feature Options</value>
+    <value>Options de fonctionnalités</value>
   </data>
   <data name="WondrousTails_CloverIndicator" xml:space="preserve">
-    <value>Show Clover Indicator</value>
+    <value>Affiche l'icône trèfle</value>
   </data>
   <data name="WondrousTails_ColorDutyFinderText" xml:space="preserve">
-    <value>Color Duty Finder Text</value>
+    <value>Colorer le texte de l'Outil de mission</value>
   </data>
   <data name="WondrousTails_DutyFinderColor" xml:space="preserve">
-    <value>Duty Finder Text Color</value>
+    <value>Couleur du texte dans l'Outil de mission</value>
   </data>
   <data name="WondrousTails_Overlay" xml:space="preserve">
-    <value>Duty Finder Overlay</value>
+    <value>Affichage de l'outil de mission</value>
   </data>
   <data name="WondrousTails_BookObtained" xml:space="preserve">
     <value>Carnet obtenu</value>
@@ -603,31 +603,31 @@
     <value>Attends ! Tu as oublié ton carnet de Khloe !</value>
   </data>
   <data name="ChallengeLog_StatusMessageIncomplete" xml:space="preserve">
-    <value>Challenge Log(s) Incomplete</value>
+    <value>Objectif(s) incomplet(s)</value>
   </data>
   <data name="CustomDelivery_StatusMessageIncomplete" xml:space="preserve">
-    <value>Custom Delivery(s) left to reach Threshold</value>
+    <value>Commande(s) spéciale(s) restante(s) pour atteindre le seuil</value>
   </data>
   <data name="DutyRoulette_StatusMessageIncomplete" xml:space="preserve">
-    <value>Roulette(s) Incomplete</value>
+    <value>Mission(s) aléatoire(s) incomplète(s)</value>
   </data>
   <data name="GrandCompanyProvision_StatusMessageIncomplete" xml:space="preserve">
-    <value>Delivery(s) Incomplete</value>
+    <value>Ravitaillement(s) de matériel(aux) incomplet(s)</value>
   </data>
   <data name="GrandCompanySupply_StatusMessageIncomplete" xml:space="preserve">
-    <value>Delivery(s) Incomplete</value>
+    <value>Ravitaillement(s) de ressource(s) incomplet(s)</value>
   </data>
   <data name="HuntMarksDaily_StatusMessageIncomplete" xml:space="preserve">
-    <value>Hunt Bill(s) Incomplete</value>
+    <value>Contrat(s) de chasse incomplet(s)</value>
   </data>
   <data name="HuntMarksWeekly_StatusMessageIncomplete" xml:space="preserve">
-    <value>Hunt Bill(s) Incomplete</value>
+    <value>Contrat(s) de chasse hebdomadaire incomplet(s)</value>
   </data>
   <data name="JumboCactpot_StatusMessageRemaining" xml:space="preserve">
-    <value>Ticket(s) Remaining</value>
+    <value>Tentatives restantes</value>
   </data>
   <data name="Levequest_StatusMessageIncomplete" xml:space="preserve">
-    <value>Levequest(s) left to reach Threshold</value>
+    <value>Mandat(s) restant(s) pour atteindre le seuil</value>
   </data>
   <data name="MaskedCarnivale_StatusMessageIncomplete" xml:space="preserve">
     <value>Objectif(s) incomplet(s)</value>
@@ -738,7 +738,7 @@
     <value>Compléter cette mission pour obtenir un autocollant.</value>
   </data>
   <data name="WondrousTailsNode_TaskUnavailableTooltip" xml:space="preserve">
-    <value>Reroll this task first, then complete this duty to earn a sticker.</value>
+    <value>Relancez d'abord cette tâche, puis complétez cette mission pour gagner un autocollant.</value>
   </data>
   <data name="DutyRoulette_DutyFinderTooltip" xml:space="preserve">
     <value>[DailyDuty] Fonctionnalité de l'outil de mission</value>
@@ -750,9 +750,9 @@
     <value>Erreur critique : le module n'a pas pu être chargé et une nouvelle erreur s'est produite lors de son déchargement.</value>
   </data>
   <data name="DutyFinder_NextReset" xml:space="preserve">
-    <value>[DailyDuty] Time Until Next Reset</value>
+    <value>[DailyDuty] Temps restant avant la prochaine réinitialisation</value>
   </data>
   <data name="Tooltip_AllowancesAboveThreshold" xml:space="preserve">
-    <value>{0} allowance(s) above the notification threshold</value>
+    <value>{0} mandat(s) au-delà du seuil de notification</value>
   </data>
 </root>
