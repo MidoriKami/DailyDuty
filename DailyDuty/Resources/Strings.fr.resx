@@ -51,7 +51,7 @@
     <value>Reconstruction de Doma</value>
   </data>
   <data name="DutyFinder_DisplayName" xml:space="preserve">
-    <value>Duty Finder</value>
+    <value>Outil de mission</value>
   </data>
   <data name="DutyRoulette_DisplayName" xml:space="preserve">
     <value>Missions aléatoires</value>
@@ -102,13 +102,13 @@
     <value>Affichage des comptes à rebours</value>
   </data>
   <data name="TodoOverlay_DisplayName" xml:space="preserve">
-    <value>Todo Panel Overlay</value>
+    <value>Affichage de la liste des tâches</value>
   </data>
   <data name="TreasureMap_DisplayName" xml:space="preserve">
     <value>Carte au trésor</value>
   </data>
   <data name="BeastTribes_DisplayName" xml:space="preserve">
-    <value>Tribal Quests</value>
+    <value>Quêtes des peuples alliés</value>
   </data>
   <data name="WondrousTails_DisplayName" xml:space="preserve">
     <value>Carnet de Khloe</value>
@@ -123,7 +123,7 @@
     <value>Terminé</value>
   </data>
   <data name="CompletionStatus_NotStarted" xml:space="preserve">
-    <value>Not Started</value>
+    <value>Au repos</value>
   </data>
   <data name="GenericDataNode_ModuleStatus" xml:space="preserve">
     <value>État du module</value>
@@ -135,7 +135,7 @@
     <value>Temps restant</value>
   </data>
   <data name="GenericDataNode_AvailableUntil" xml:space="preserve">
-    <value>Available Until</value>
+    <value>Disponible jusqu'à</value>
   </data>
   <data name="NotificationSettingsNode_NotificationSettings" xml:space="preserve">
     <value>Paramètres de notification</value>
@@ -162,7 +162,7 @@
     <value>Réglages du module</value>
   </data>
   <data name="ConfigNodeBase_FeatureSettings" xml:space="preserve">
-    <value>General Settings</value>
+    <value>Paramètres généraux</value>
   </data>
   <data name="DataNodeBase_ModuleData" xml:space="preserve">
     <value>Donnée du module</value>
@@ -177,10 +177,10 @@
     <value>Sortir de la veille</value>
   </data>
   <data name="DataNodeBase_SnoozeTooltip" xml:space="preserve">
-    <value>Suppresses notification until the next reset.</value>
+    <value>Désactive les notifications jusqu'à la prochaine réinitialisation.</value>
   </data>
   <data name="ModuleBrowserWindow_SelectOption" xml:space="preserve">
-    <value>Please select an option on the left.</value>
+    <value>Veuillez sélectionner une option à gauche.</value>
   </data>
   <data name="TimerOverlayNode_OverlayTooltip" xml:space="preserve">
     <value>Affichage issu du plugin DailyDuty</value>
@@ -189,16 +189,16 @@
     <value>Config DailyDuty</value>
   </data>
   <data name="DutyFinder_OpenDailyDuty" xml:space="preserve">
-    <value>Open DailyDuty</value>
+    <value>Ouvrir DD</value>
   </data>
   <data name="DutyFinder_HideSeconds" xml:space="preserve">
-    <value>Hide Seconds</value>
+    <value>Masquer les secondes</value>
   </data>
   <data name="DutyFinder_TextColor" xml:space="preserve">
-    <value>Text Color</value>
+    <value>Couleur du texte</value>
   </data>
   <data name="DutyFinder_ShowOpenButton" xml:space="preserve">
-    <value>Show "Open DailyDuty" Button</value>
+    <value>Afficher le bouton "Ouvrir DD"</value>
   </data>
   <data name="ServerInfoBar_ToggleableTimer" xml:space="preserve">
     <value>Minuterie à activation/désactivation</value>
@@ -213,22 +213,22 @@
     <value>Cliquer pour ouvrir la configuration</value>
   </data>
   <data name="ServerInfoBar_LeftClickChange" xml:space="preserve">
-    <value>Left Click to Switch to {0}</value>
+    <value>Clic gauche pour basculer vers {0}</value>
   </data>
   <data name="ServerInfoBar_RightClickOpenConfig" xml:space="preserve">
     <value>Clic droit pour ouvrir la configuration</value>
   </data>
   <data name="ServerInfoBar_HideSeconds" xml:space="preserve">
-    <value>Hide Timer Seconds</value>
+    <value>Masquer les secondes du compte à rebours</value>
   </data>
   <data name="ServerInfoBar_DailyReset" xml:space="preserve">
-    <value>Daily Reset</value>
+    <value>Reset Quoti</value>
   </data>
   <data name="ServerInfoBar_GrandCompanyReset" xml:space="preserve">
-    <value>Grand Company Reset</value>
+    <value>Ravitaillement de matériel</value>
   </data>
   <data name="ServerInfoBar_WeeklyReset" xml:space="preserve">
-    <value>Weekly Reset</value>
+    <value>Reset Hebdo</value>
   </data>
   <data name="TimersOverlay_HideInDuties" xml:space="preserve">
     <value>Masquer en mission</value>
@@ -243,73 +243,73 @@
     <value>Sélection des comptes à rebours</value>
   </data>
   <data name="TimersOverlay_SelectionNote" xml:space="preserve">
-    <value>Timers are only available for modules that are currently active.</value>
+    <value>Les minuteurs ne sont disponibles que pour les modules actuellement actifs.</value>
   </data>
   <data name="TimersOverlay_EditAppearance" xml:space="preserve">
-    <value>Appearance</value>
+    <value>Apparence</value>
   </data>
   <data name="TimersOverlay_EditDisplay" xml:space="preserve">
-    <value>Visibility</value>
+    <value>Visibilité</value>
   </data>
   <data name="TimersOverlay_EditBehavior" xml:space="preserve">
-    <value>Behavior</value>
+    <value>Réglage</value>
   </data>
   <data name="TimersOverlay_EditLabel" xml:space="preserve">
-    <value>Display Label</value>
+    <value>Afficher le libellé</value>
   </data>
   <data name="TimersOverlay_EditColor" xml:space="preserve">
-    <value>Background Color</value>
+    <value>Couleur de l'arrière-plan</value>
   </data>
   <data name="TimersOverlay_EditDirection" xml:space="preserve">
-    <value>Timer Mode</value>
+    <value>Mode minuteur</value>
   </data>
   <data name="TimersOverlay_EditTextColor" xml:space="preserve">
-    <value>Text Color</value>
+    <value>Couleur du texte</value>
   </data>
   <data name="TimersOverlay_EditFontSize" xml:space="preserve">
-    <value>Font Size</value>
+    <value>Taille de la police</value>
   </data>
   <data name="TimersOverlay_EditWidth" xml:space="preserve">
-    <value>Width</value>
+    <value>Largeur</value>
   </data>
   <data name="TimersOverlay_EditHeight" xml:space="preserve">
-    <value>Height</value>
+    <value>Hauteur</value>
   </data>
   <data name="TimersOverlay_EditShowLabel" xml:space="preserve">
-    <value>Show Text Label</value>
+    <value>Afficher le libellé du texte</value>
   </data>
   <data name="TimersOverlay_EditShowCountdown" xml:space="preserve">
-    <value>Show Countdown Timer</value>
+    <value>Afficher le texte du compte à rebours</value>
   </data>
   <data name="TimersOverlay_EditHideSeconds" xml:space="preserve">
-    <value>Hide Seconds</value>
+    <value>Masquer les secondes</value>
   </data>
   <data name="TimersOverlay_EditHideExpired" xml:space="preserve">
-    <value>Hide when Completed</value>
+    <value>Masquer une fois terminé</value>
   </data>
   <data name="TimersOverlay_EditEnableMoving" xml:space="preserve">
-    <value>Enable Dragging</value>
+    <value>Activer le déplacement</value>
   </data>
   <data name="TimersOverlay_EditSelectTimer" xml:space="preserve">
-    <value>Select a timer to configure</value>
+    <value>Sélectionnez un minuteur à configurer</value>
   </data>
   <data name="TimersOverlay_Edit" xml:space="preserve">
-    <value>Edit</value>
+    <value>Modifier</value>
   </data>
   <data name="TimersOverlay_EditTimerInfo" xml:space="preserve">
-    <value>Timer Info</value>
+    <value>Infos sur le minuteur</value>
   </data>
   <data name="TimersOverlay_EditSizeScale" xml:space="preserve">
-    <value>Size &amp; Scale</value>
+    <value>Taille &amp; Échelle</value>
   </data>
   <data name="TimersOverlay_RemainingTime" xml:space="preserve">
-    <value>Remaining Time</value>
+    <value>Temps Restant</value>
   </data>
   <data name="TimersOverlay_ElapsedTime" xml:space="preserve">
-    <value>Elapsed Time</value>
+    <value>Temps écoulé</value>
   </data>
   <data name="TodoOverlay_Panels" xml:space="preserve">
-    <value>Panels</value>
+    <value>Panneaux</value>
   </data>
   <data name="TodoOverlay_Alignment" xml:space="preserve">
     <value>Alignement</value>
@@ -321,7 +321,7 @@
     <value>Bouton Alpha</value>
   </data>
   <data name="TodoOverlay_Collapsed" xml:space="preserve">
-    <value>Collapsed</value>
+    <value>Réduit</value>
   </data>
   <data name="TodoOverlay_EnableMoving" xml:space="preserve">
     <value>Active le déplacement</value>
@@ -330,16 +330,16 @@
     <value>Épingle à la liste des objectifs</value>
   </data>
   <data name="TodoOverlay_PinToQuestListTooltip" xml:space="preserve">
-    <value>Only one panel can be pinned at a time.</value>
+    <value>Un seul panneau peut être épinglé à la fois.</value>
   </data>
   <data name="TodoOverlay_OutlineColor" xml:space="preserve">
-    <value>Task Item Text Outline Color</value>
+    <value>Couleur du contour du texte du module</value>
   </data>
   <data name="TodoOverlay_HideInDuties" xml:space="preserve">
-    <value>Hide in Duties</value>
+    <value>Masquer en mission</value>
   </data>
   <data name="TodoOverlay_HideInQuests" xml:space="preserve">
-    <value>Hide in Quest Events</value>
+    <value>Masquer en événement de quête</value>
   </data>
   <data name="TodoOverlay_Modules" xml:space="preserve">
     <value>Modules</value>
@@ -348,64 +348,64 @@
     <value>Style</value>
   </data>
   <data name="TodoOverlay_SelectPanel" xml:space="preserve">
-    <value>Select a panel to configure</value>
+    <value>Sélectionnez un panneau à configurer</value>
   </data>
   <data name="TodoOverlay_PanelInfo" xml:space="preserve">
-    <value>Panel Info</value>
+    <value>Infos sur le panneau</value>
   </data>
   <data name="TodoOverlay_DisplayLabel" xml:space="preserve">
-    <value>Display Label</value>
+    <value>Afficher le libellé</value>
   </data>
   <data name="TodoOverlay_Appearance" xml:space="preserve">
-    <value>Appearance</value>
+    <value>Apparence</value>
   </data>
   <data name="TodoOverlay_TextColor" xml:space="preserve">
-    <value>Task Item Text Color</value>
+    <value>Couleur du texte du module</value>
   </data>
   <data name="TodoOverlay_TitleOutlineColor" xml:space="preserve">
-    <value>Title Text Outline Color</value>
+    <value>Couleur du contour du texte du module</value>
   </data>
   <data name="TodoOverlay_TitleTextColor" xml:space="preserve">
-    <value>Title Text Color</value>
+    <value>Couleur du texte du titre</value>
   </data>
   <data name="TodoOverlay_Layout" xml:space="preserve">
-    <value>Layout</value>
+    <value>Disposition</value>
   </data>
   <data name="TodoOverlay_Scale" xml:space="preserve">
-    <value>Scale</value>
+    <value>Échelle</value>
   </data>
   <data name="TodoOverlay_Width" xml:space="preserve">
-    <value>Width</value>
+    <value>Largeur</value>
   </data>
   <data name="TodoOverlay_ListXOffset" xml:space="preserve">
-    <value>List X Offset</value>
+    <value>Décalage de la liste X</value>
   </data>
   <data name="TodoOverlay_ItemSpacing" xml:space="preserve">
-    <value>Item Spacing</value>
+    <value>Espacement des éléments</value>
   </data>
   <data name="TodoOverlay_ShowFrame" xml:space="preserve">
-    <value>Show Frame</value>
+    <value>Afficher cadre</value>
   </data>
   <data name="TodoOverlay_Interaction" xml:space="preserve">
     <value>Interaction</value>
   </data>
   <data name="TodoOverlay_AutoHideWhenComplete" xml:space="preserve">
-    <value>Auto-hide when all complete</value>
+    <value>Masquer automatiquement quand tout est terminé</value>
   </data>
   <data name="TodoOverlay_Left" xml:space="preserve">
-    <value>Left</value>
+    <value>Gauche</value>
   </data>
   <data name="TodoOverlay_Right" xml:space="preserve">
-    <value>Right</value>
+    <value>Droite</value>
   </data>
   <data name="ChallengeLog_DutyFinderWarningSound" xml:space="preserve">
     <value>Active les alertes sonores de l'outil de mission</value>
   </data>
   <data name="CustomDelivery_NotificationThreshold" xml:space="preserve">
-    <value>Notification Threshold</value>
+    <value>Limitation des notifications</value>
   </data>
   <data name="CustomDelivery_ThresholdNote" xml:space="preserve">
-    <value>Warnings are sent when remaining allowances are above this threshold.</value>
+    <value>Des avertissements sont envoyés lorsque les quotas restants sont supérieurs à ce seuil.</value>
   </data>
   <data name="CustomDelivery_AllowancesRemaining" xml:space="preserve">
     <value>Livraisons restantes</value>
@@ -420,10 +420,10 @@
     <value>Donation restante</value>
   </data>
   <data name="DomanEnclave_UnavailableStatus" xml:space="preserve">
-    <value>Status is unavailable, visit the Doman Enclave to update.</value>
+    <value>État indisponible, rendez-vous au quartier enclavé pour le mettre à jour.</value>
   </data>
   <data name="DomanEnclave_UnknownStatus" xml:space="preserve">
-    <value>Status unknown, visit the enclave to update.</value>
+    <value>État inconnu, rendez-vous au quartier enclavé pour le mettre à jour.</value>
   </data>
   <data name="DutyRoulette_MarkCompleteTomecapped" xml:space="preserve">
     <value>Marquer complété quand les mémoquartz hebdomadaire sont au maximum</value>
@@ -450,19 +450,19 @@
     <value>Meilleur score non à jour</value>
   </data>
   <data name="FashionReport_AttemptsAvailable" xml:space="preserve">
-    <value>Attempts Available</value>
+    <value>Tentatives restantes</value>
   </data>
   <data name="FashionReport_NotAttempted" xml:space="preserve">
-    <value>Not attempted yet</value>
+    <value>Pas encore de tentative</value>
   </data>
   <data name="FashionReport_NotAvailable" xml:space="preserve">
-    <value>Fashion Report will be available later this week.</value>
+    <value>La revue de mode sera disponible plus tard dans la semaine.</value>
   </data>
   <data name="FashionReport_AttemptsRemaining" xml:space="preserve">
-    <value>Attempt(s) Remaining</value>
+    <value>Tentatives restantes</value>
   </data>
   <data name="FashionReport_ScoreTarget" xml:space="preserve">
-    <value>Score Target</value>
+    <value>Score visé</value>
   </data>
   <data name="FauxHollows_IncludeRetelling" xml:space="preserve">
     <value>Inclure la reformulation</value>
@@ -471,7 +471,7 @@
     <value>Tentative actuelle complétée</value>
   </data>
   <data name="FauxHollows_TooltipRemainingCompletions" xml:space="preserve">
-    <value>{0} Unreal Trial completion(s) remaining.</value>
+    <value>{0} Tentative(s) de l'Épreuve Irréelle restante(s).</value>
   </data>
   <data name="GrandCompanySquadron_MissionCompleted" xml:space="preserve">
     <value>Mission accomplie</value>
@@ -501,10 +501,10 @@
     <value>Mandats acceptés</value>
   </data>
   <data name="Levequest_NotificationThreshold" xml:space="preserve">
-    <value>Notification Threshold</value>
+    <value>Limitation des notifications</value>
   </data>
   <data name="Levequest_ThresholdNote" xml:space="preserve">
-    <value>Warnings are sent when remaining allowances are above this threshold.</value>
+    <value>Des avertissements sont envoyés lorsque les mandats restants sont supérieurs à ce seuil.</value>
   </data>
   <data name="MiniCactpot_AttemptsAvailable" xml:space="preserve">
     <value>Tentatives restantes</value>
@@ -513,16 +513,16 @@
     <value>Tentatives non à jour</value>
   </data>
   <data name="RaidsAlliance_NoneLimited" xml:space="preserve">
-    <value>No raids are currently limited.</value>
+    <value>Aucun raid en alliance n'est actuellement soumis à des restrictions.</value>
   </data>
   <data name="RaidsAlliance_NoneTracked" xml:space="preserve">
-    <value>No raids are being tracked. Enable raids in the config to start tracking.</value>
+    <value>Aucun raid en alliance n'est suivi. Activez les raids en alliance dans la configuration pour commencer à suivre.</value>
   </data>
   <data name="RaidsNormal_NoneLimited" xml:space="preserve">
-    <value>No raids are currently limited.</value>
+    <value>Aucun raid n'est actuellement soumis à des restrictions.</value>
   </data>
   <data name="RaidsNormal_NoneTracked" xml:space="preserve">
-    <value>No raids are being tracked. Enable raids in the config to start tracking.</value>
+    <value>Aucun raid normal n'est suivi. Activez les raids normaux dans la configuration pour commencer à suivre.</value>
   </data>
   <data name="TreasureMap_LastGathered" xml:space="preserve">
     <value>Dernière carte récoltée</value>
@@ -531,22 +531,22 @@
     <value>Carte au trésor récoltable</value>
   </data>
   <data name="TreasureMap_NeverGathered" xml:space="preserve">
-    <value>Never Gathered</value>
+    <value>Non récolté</value>
   </data>
   <data name="TreasureMap_AttemptsNotUpdated" xml:space="preserve">
-    <value>Attempts Not Updated</value>
+    <value>Tentatives non à jour</value>
   </data>
   <data name="BeastTribes_Available" xml:space="preserve">
-    <value>Tribal Quests Available</value>
+    <value>Quêtes PA disponible</value>
   </data>
   <data name="BeastTribes_NotificationThreshold" xml:space="preserve">
-    <value>Notification Threshold</value>
+    <value>Limitation des notifications</value>
   </data>
   <data name="BeastTribes_ThresholdNote" xml:space="preserve">
-    <value>Warnings are sent when remaining allowances are above this threshold.</value>
+    <value>Des avertissements sont envoyés lorsque vos droits restants dépassent ce seuil.</value>
   </data>
   <data name="BeastTribes_StatusMessageIncomplete" xml:space="preserve">
-    <value>Quest(s) left to reach Threshold</value>
+    <value>Quête(s) restante(s) pour atteindre le seuil</value>
   </data>
   <data name="WondrousTails_InstanceNotifications" xml:space="preserve">
     <value>Notifications d'instance</value>
@@ -561,19 +561,19 @@
     <value>Notification de recollage disponible</value>
   </data>
   <data name="WondrousTails_FeatureOptions" xml:space="preserve">
-    <value>Feature Options</value>
+    <value>Options de fonctionnalités</value>
   </data>
   <data name="WondrousTails_CloverIndicator" xml:space="preserve">
-    <value>Show Clover Indicator</value>
+    <value>Affiche l'icône trèfle</value>
   </data>
   <data name="WondrousTails_ColorDutyFinderText" xml:space="preserve">
-    <value>Color Duty Finder Text</value>
+    <value>Colorer le texte de l'Outil de mission</value>
   </data>
   <data name="WondrousTails_DutyFinderColor" xml:space="preserve">
-    <value>Duty Finder Text Color</value>
+    <value>Couleur du texte dans l'Outil de mission</value>
   </data>
   <data name="WondrousTails_Overlay" xml:space="preserve">
-    <value>Duty Finder Overlay</value>
+    <value>Affichage de l'outil de mission</value>
   </data>
   <data name="WondrousTails_BookObtained" xml:space="preserve">
     <value>Carnet obtenu</value>
@@ -603,109 +603,109 @@
     <value>Attends ! Tu as oublié ton carnet de Khloe !</value>
   </data>
   <data name="ChallengeLog_StatusMessageIncomplete" xml:space="preserve">
-    <value>Challenge Log(s) Incomplete</value>
+    <value>Objectif(s) incomplet(s)</value>
   </data>
   <data name="CustomDelivery_StatusMessageIncomplete" xml:space="preserve">
-    <value>Custom Delivery(s) left to reach Threshold</value>
+    <value>Commande(s) spéciale(s) restante(s) pour atteindre le seuil</value>
   </data>
   <data name="DutyRoulette_StatusMessageIncomplete" xml:space="preserve">
-    <value>Roulette(s) Incomplete</value>
+    <value>Mission(s) aléatoire(s) incomplète(s)</value>
   </data>
   <data name="GrandCompanyProvision_StatusMessageIncomplete" xml:space="preserve">
-    <value>Delivery(s) Incomplete</value>
+    <value>Ravitaillement(s) de matériel(aux) incomplet(s)</value>
   </data>
   <data name="GrandCompanySupply_StatusMessageIncomplete" xml:space="preserve">
-    <value>Delivery(s) Incomplete</value>
+    <value>Ravitaillement(s) de ressource(s) incomplet(s)</value>
   </data>
   <data name="HuntMarksDaily_StatusMessageIncomplete" xml:space="preserve">
-    <value>Hunt Bill(s) Incomplete</value>
+    <value>Contrat(s) de chasse incomplet(s)</value>
   </data>
   <data name="HuntMarksWeekly_StatusMessageIncomplete" xml:space="preserve">
-    <value>Hunt Bill(s) Incomplete</value>
+    <value>Contrat(s) de chasse hebdomadaire incomplet(s)</value>
   </data>
   <data name="JumboCactpot_StatusMessageRemaining" xml:space="preserve">
-    <value>Ticket(s) Remaining</value>
+    <value>Tentatives restantes</value>
   </data>
   <data name="Levequest_StatusMessageIncomplete" xml:space="preserve">
-    <value>Levequest(s) left to reach Threshold</value>
+    <value>Mandat(s) restant(s) pour atteindre le seuil</value>
   </data>
   <data name="MaskedCarnivale_StatusMessageIncomplete" xml:space="preserve">
-    <value>Challenge(s) Incomplete</value>
+    <value>Objectif(s) incomplet(s)</value>
   </data>
   <data name="RaidsAlliance_StatusMessageIncomplete" xml:space="preserve">
-    <value>Alliance Raid(s) Incomplete</value>
+    <value>Raid(s) en alliance incomplet(s)</value>
   </data>
   <data name="RaidsNormal_StatusMessageIncomplete" xml:space="preserve">
-    <value>Normal Raid(s) Incomplete</value>
+    <value>Raid(s) normal(aux) incomplet(s)</value>
   </data>
   <data name="GrandCompanySquadron_StatusMessageResultsReady" xml:space="preserve">
-    <value>Mission Results Ready</value>
+    <value>Résultats de la mission disponible</value>
   </data>
   <data name="GrandCompanySquadron_StatusMessageNotStarted" xml:space="preserve">
-    <value>Mission Not Started</value>
+    <value>Mission non commencée</value>
   </data>
   <data name="WondrousTails_StatusMessageStickerRemaining" xml:space="preserve">
-    <value>Stickers Remaining</value>
+    <value>Autocollant(s) restant(s)</value>
   </data>
   <data name="BeastTribes_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="ChallengeLog_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="CustomDelivery_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="DomanEnclave_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="DutyRoulette_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="FashionReport_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="FauxHollows_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="GrandCompanyProvision_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="GrandCompanySquadron_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="GrandCompanySupply_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="HuntMarksDaily_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="HuntMarksWeekly_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="JumboCactpot_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="Levequest_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="MaskedCarnivale_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="MiniCactpot_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="RaidsAlliance_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="RaidsNormal_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="TreasureMap_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="WondrousTails_StatusMessageReset" xml:space="preserve">
-    <value>Module has been reset.</value>
+    <value>Le module a été réinitialisé.</value>
   </data>
   <data name="DutyRoulette_IncompleteTask" xml:space="preserve">
     <value>Tâche incomplète</value>
@@ -717,28 +717,28 @@
     <value>Nouveau panneau</value>
   </data>
   <data name="TodoOverlay_PanelsPlaceholder" xml:space="preserve">
-    <value>Select Panel</value>
+    <value>Choix du panneau</value>
   </data>
   <data name="WondrousTails_StickerAlreadyAvailable" xml:space="preserve">
     <value>L'autocollant correspondant à cette mission est déjà disponible, n'oubliez pas de le réclamer !</value>
   </data>
   <data name="WondrousTails_CompletingDutyReward" xml:space="preserve">
-    <value>Completing this duty will reward you with a sticker.</value>
+    <value>Si vous accomplissez cette mission, vous recevrez un autocollant en récompense.</value>
   </data>
   <data name="WondrousTails_RerollsAvailable" xml:space="preserve">
-    <value>Duty claimed; {0} rerolls to try again for a sticker.</value>
+    <value>Autocollant obtenu ; {0} coup(s) de pouce disponible pour réessayer.</value>
   </data>
   <data name="WondrousTails_StickersClaimable" xml:space="preserve">
     <value>Autocollants à réclamer</value>
   </data>
   <data name="WondrousTailsNode_DutyNotification" xml:space="preserve">
-    <value>[DailyDuty] This duty is a Wondrous Tails task</value>
+    <value>[DailyDuty] Cette mission fait partie du Carnet de Khloe</value>
   </data>
   <data name="WondrousTailsNode_TaskAvailableTooltip" xml:space="preserve">
-    <value>Complete this duty to claim a sticker.</value>
+    <value>Compléter cette mission pour obtenir un autocollant.</value>
   </data>
   <data name="WondrousTailsNode_TaskUnavailableTooltip" xml:space="preserve">
-    <value>Reroll this task first, then complete this duty to earn a sticker.</value>
+    <value>Relancez d'abord cette tâche, puis complétez cette mission pour gagner un autocollant.</value>
   </data>
   <data name="DutyRoulette_DutyFinderTooltip" xml:space="preserve">
     <value>[DailyDuty] Fonctionnalité de l'outil de mission</value>
@@ -750,9 +750,9 @@
     <value>Erreur critique : le module n'a pas pu être chargé et une nouvelle erreur s'est produite lors de son déchargement.</value>
   </data>
   <data name="DutyFinder_NextReset" xml:space="preserve">
-    <value>[DailyDuty] Time Until Next Reset</value>
+    <value>[DailyDuty] Temps restant avant la prochaine réinitialisation</value>
   </data>
   <data name="Tooltip_AllowancesAboveThreshold" xml:space="preserve">
-    <value>{0} allowance(s) above the notification threshold</value>
+    <value>{0} mandat(s) au-delà du seuil de notification</value>
   </data>
 </root>
