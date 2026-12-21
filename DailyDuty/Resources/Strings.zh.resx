@@ -735,10 +735,10 @@
     <value>[DailyDuty] 此副本为天书奇谈任务</value>
   </data>
   <data name="WondrousTailsNode_TaskAvailableTooltip" xml:space="preserve">
-    <value>Complete this duty to claim a sticker.</value>
+    <value>完成该副本以领取贴纸。</value>
   </data>
   <data name="WondrousTailsNode_TaskUnavailableTooltip" xml:space="preserve">
-    <value>Reroll this task first, then complete this duty to earn a sticker.</value>
+    <value>先重抽此任务，再完成该副本以获取贴纸。</value>
   </data>
   <data name="DutyRoulette_DutyFinderTooltip" xml:space="preserve">
     <value>[DailyDuty] 随机任务功能</value>
