@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using DailyDuty.Enums;
 using DailyDuty.Features;
 using DailyDuty.Interfaces;
-using Dalamud.Game.NativeWrapper;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -16,6 +15,7 @@ using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Nodes.Layout;
 using KamiToolKit.UI.Overlays.UiOverlay;
+using KamiToolKit.Core.Extensions;
 
 namespace DailyDuty.Nodes.Overlay;
 
@@ -154,9 +154,13 @@ public sealed class TodoPanelNode : OverlayNode {
     protected override unsafe void OnUpdate() {
         // Pin to quest list if enabled
         if (PanelConfig.AttachToQuestList) {
-            var todoAddon = new AtkUnitBasePtr((nint)RaptureAtkUnitManager.Instance()->GetAddonByName("_ToDoList"));
-            if (!todoAddon.IsNull) {
-                Position = todoAddon.Position + todoAddon.ScaledSize - new Vector2(Width * Scale.X, 0.0f);
+            var todoAddon = RaptureAtkUnitManager.Instance()->GetAddonByName("_ToDoList");
+            if (todoAddon is not null && todoAddon->RootNode is not null) {
+                var size = todoAddon->RootSize * todoAddon->Scale;
+                var screenCenter = AtkStage.Instance()->ScreenSize.Width / 2.0f;
+                var horizontalOffset = todoAddon->Position.X < screenCenter ? 0.0f : size.X - Width * Scale.X;
+
+                Position = todoAddon->Position + new Vector2(horizontalOffset, size.Y);
             }
         }
 
