@@ -8,6 +8,7 @@ using Lumina.Excel.Sheets;
 using Dalamud.Game.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
+using Dalamud.Utility;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.UI.Nodes;
 using Lumina.Text.ReadOnly;
@@ -94,6 +95,9 @@ public class TreasureMap : Module<TreasureMapData, TreasureMapConfig>, ISpecialR
         // 1050: <head(<if([gstr1==gstr2],you,<if(gnum7,<ennoun(ObjStr,2,gnum7,1,1)>,gstr2)>)>)> <if([gstr1==gstr2],obtain,obtains)> <if([lnum2==1],<ennoun(Item,1,lnum1,1,1)>,<num(lnum2)> <ennoun(Item,3,lnum1,lnum2,1)>)>.
         if (message.LogMessageId is not (1049 or 1050)) return;
         if (!message.TryGetIntParameter(0, out var itemId) || itemId is 0) return;
+
+        // Treasure maps are always just a normal item, they are not HQ and not Collectable.
+        if (!ItemUtil.IsNormalItem((uint) itemId)) return;
 
         var itemInfo = IDataManager.Get().GetExcelSheet<Item>().GetRow((uint) itemId);
 
