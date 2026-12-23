@@ -132,7 +132,7 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
             castingTeleport = IObjectTable.Get().LocalPlayer is { IsCasting: true, CastActionId: 5 or 6 };
             var startedTeleportingAway = lastNearKhloe && !lastCastingTeleport && castingTeleport;
 
-            if ((noLongerNearKhloe || startedTeleportingAway) && IsNewBookAvailable && (!PlayerHasBook || IsBookExpired)) {
+            if ((noLongerNearKhloe || startedTeleportingAway) && CanClaimNewBook) {
                 UIGlobals.PlayChatSoundEffect(11);
                 IChatGui.Get().PrintMessage(Config.MessageChatChannel, teleportToIdyllshirePayload, DisplayName, Strings.WondrousTails_ForgotBook);
             }
@@ -140,13 +140,13 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
     }
 
     public ReadOnlySeString GetTooltip() {
-        if (IsNewBookAvailable) return Strings.WondrousTails_NewBookAvailable;
+        if (CanClaimNewBook) return Strings.WondrousTails_NewBookAvailable;
 
         return $"{9 - PlacedStickers} {Strings.WondrousTails_StatusMessageStickerRemaining}";
     }
 
     public void OnTooltipClicked() {
-        if (IsNewBookAvailable) {
+        if (CanClaimNewBook) {
             teleportToIdyllshirePayload?.ClickAction();
         }
         else {
@@ -158,14 +158,14 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
         => Task.CompletedTask;
 
     protected override CompletionStatus GetCompletionStatus() {
-        if (Config.UnclaimedBookWarning && IsNewBookAvailable) return CompletionStatus.Incomplete;
+        if (Config.UnclaimedBookWarning && CanClaimNewBook) return CompletionStatus.Incomplete;
 
         return PlacedStickers is 9 ? CompletionStatus.Complete : CompletionStatus.Incomplete;
     }
 
     protected override void SendStatusMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
-        IsNewBookAvailable ? teleportToIdyllshirePayload : openWondrousTailsPayload,
+        CanClaimNewBook ? teleportToIdyllshirePayload : openWondrousTailsPayload,
         DisplayName,
         message ?? GetStatusMessage()
     );
@@ -178,7 +178,7 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
     );
 
     private ReadOnlySeString GetStatusMessage() => this switch {
-        { IsNewBookAvailable: true } when Config.UnclaimedBookWarning => Strings.WondrousTails_NewBookAvailable,
+        { CanClaimNewBook: true } when Config.UnclaimedBookWarning => Strings.WondrousTails_NewBookAvailable,
         { PlayerHasBook: true, IsBookExpired: false } when Config.StickerAvailableNotice && IsStickerAvailable => Strings.WondrousTails_StickerAvailable,
         { SecondChancePoints: > 7, PlacedStickers: >= 3 and <= 7, PlayerHasBook: true, IsBookExpired: false } when Config.ShuffleAvailableNotice => Strings.WondrousTails_ShuffleAvailable,
         _ => $"{9 - PlacedStickers} {Strings.WondrousTails_StatusMessageStickerRemaining}",
@@ -198,6 +198,9 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
 
     private bool IsNewBookAvailable
         => DateTime.UtcNow > Deadline - TimeSpan.FromDays(7);
+
+    private bool CanClaimNewBook
+        => IsNewBookAvailable && (!PlayerHasBook || IsBookExpired);
 
     private unsafe bool IsBookExpired
         => PlayerState.Instance()->IsWeeklyBingoExpired();
