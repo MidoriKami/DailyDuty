@@ -11,7 +11,6 @@ using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
-using KamiToolKit.UI.Overlays.UiOverlay;
 
 namespace DailyDuty.Features;
 
@@ -20,8 +19,6 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
     public override string DisplayName => Strings.TodoOverlay_DisplayName;
 
     public override TodoOverlayConfig Config { get; protected set; } = null!;
-
-    private OverlayController? overlayController;
 
     private readonly Dictionary<TodoPanelConfig, TodoPanelNode> panelNodes = [];
 
@@ -34,15 +31,16 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
     public override async Task EnableAsync() {
         Config = await TodoOverlayConfig.Load();
 
-        overlayController = new OverlayController();
-        await overlayController.EnableAsync();
-
         await IFramework.Get().Run(BuildPanelNodes);
     }
 
     public override async Task DisableAsync() {
-        await overlayController.DisposeAsyncSafe();
-        overlayController = null;
+        await IFramework.Get().Run(() => {
+            foreach (var node in panelNodes.Values) {
+                INativeOverlayProvider.Get().RemoveNode(node, 3);
+                node.Dispose();
+            }
+        });
 
         panelNodes.Clear();
 
@@ -149,30 +147,26 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
     }
 
     private void BuildPanelNodes() {
-        if (overlayController is null) return;
-
         foreach (var panel in Config.Panels) {
             AddPanelNode(panel);
         }
     }
 
     private void AddPanelNode(TodoPanelConfig panel) {
-        if (overlayController is null) return;
         if (panelNodes.ContainsKey(panel)) return;
 
         var node = new TodoPanelNode(panel, Config) {
             Size = new Vector2(panel.Width, 50.0f),
         };
 
-        overlayController.AddNode(node);
+        INativeOverlayProvider.Get().AddNode(node, 3);
         panelNodes[panel] = node;
     }
 
     private void RemovePanelNode(TodoPanelConfig panel) {
-        if (overlayController is null) return;
         if (!panelNodes.Remove(panel, out var node)) return;
 
-        overlayController.RemoveNode(node);
+        INativeOverlayProvider.Get().RemoveNode(node, 3);
     }
 }
 

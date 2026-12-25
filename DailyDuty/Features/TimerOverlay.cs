@@ -13,7 +13,6 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
 using KamiToolKit.Core.Interfaces;
-using KamiToolKit.UI.Overlays.UiOverlay;
 
 namespace DailyDuty.Features;
 
@@ -22,8 +21,6 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
     public override string DisplayName => Strings.TimersOverlay_DisplayName;
 
     public override TimerOverlayConfig Config { get; protected set; } = null!;
-
-    private OverlayController? overlayController;
 
     private readonly Dictionary<string, TimerOverlayNode> timerNodes = [];
     private IListNode<IModule, TimerOverlayListItemNode>? timerSelectionList;
@@ -34,17 +31,18 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
 
         System.Controller.OnModuleStateChanged += OnModuleStateChanged;
 
-        overlayController = new OverlayController();
-        await overlayController.EnableAsync();
-
         await IFramework.Get().Run(BuildTimerNodes);
     }
 
     public override async Task DisableAsync() {
         System.Controller.OnModuleStateChanged -= OnModuleStateChanged;
 
-        await overlayController.DisposeAsyncSafe();
-        overlayController = null;
+        await IFramework.Get().Run(() => {
+            foreach (var node in timerNodes.Values) {
+                INativeOverlayProvider.Get().RemoveNode(node, 3);
+                node.Dispose();
+            }
+        });
 
         timerNodes.Clear();
     }
@@ -125,8 +123,6 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
         => timerEditNode?.SetModule(selectedModule, Config);
 
     private void BuildTimerNodes() {
-        if (overlayController is null) return;
-
         var enabledModules = System.Controller.Modules
             .Where(m => m is { Enabled: true })
             .ToList();
@@ -139,7 +135,6 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
     }
 
     private void AddTimerNode(IModule module) {
-        if (overlayController is null) return;
         if (timerNodes.ContainsKey(module.DisplayName)) return;
         if (!module.Enabled) return;
 
@@ -161,15 +156,14 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
         }
 
         node.SetInitialPosition(initialPosition);
-        overlayController.AddNode(node);
+        INativeOverlayProvider.Get().AddNode(node, 3);
         timerNodes[module.DisplayName] = node;
     }
 
     private void RemoveTimerNode(IModule module) {
-        if (overlayController is null) return;
         if (!timerNodes.Remove(module.DisplayName, out var node)) return;
 
-        overlayController.RemoveNode(node);
+        INativeOverlayProvider.Get().RemoveNode(node, 3);
     }
 
     // When creating a new timer, pop it in centered ish, but in a grid pattern to prevent overlap.

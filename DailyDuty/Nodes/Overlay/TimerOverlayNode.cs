@@ -9,7 +9,6 @@ using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Interface;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Core.Enums;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 using KamiToolKit.UI.Overlays.UiOverlay;
@@ -17,8 +16,6 @@ using KamiToolKit.UI.Overlays.UiOverlay;
 namespace DailyDuty.Nodes.Overlay;
 
 public sealed class TimerOverlayNode : OverlayNode {
-
-    public override OverlayLayer OverlayLayer => OverlayLayer.BehindUserInterface;
 
     private readonly ProgressBarCastNode progressBarNode;
     private readonly TextNode moduleNameNode;

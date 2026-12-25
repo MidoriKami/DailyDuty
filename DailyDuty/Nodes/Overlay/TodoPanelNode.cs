@@ -21,8 +21,6 @@ namespace DailyDuty.Nodes.Overlay;
 
 public sealed class TodoPanelNode : OverlayNode {
 
-    public override OverlayLayer OverlayLayer => OverlayLayer.BehindUserInterface;
-
     private readonly WindowFrameNode windowFrameNode;
     private readonly TextNode titleTextNode;
     private readonly CircleButtonNode optionsButtonNode;
