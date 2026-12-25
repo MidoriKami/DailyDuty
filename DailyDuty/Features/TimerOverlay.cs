@@ -164,6 +164,7 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
         if (!timerNodes.Remove(module.DisplayName, out var node)) return;
 
         INativeOverlayProvider.Get().RemoveNode(node, 3);
+        node.Dispose();
     }
 
     // When creating a new timer, pop it in centered ish, but in a grid pattern to prevent overlap.

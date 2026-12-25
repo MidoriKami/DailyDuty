@@ -167,6 +167,7 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
         if (!panelNodes.Remove(panel, out var node)) return;
 
         INativeOverlayProvider.Get().RemoveNode(node, 3);
+        node.Dispose();
     }
 }
 
