@@ -37,7 +37,7 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
     public override async Task DisableAsync() {
         await IFramework.Get().Run(() => {
             foreach (var node in panelNodes.Values) {
-                INativeOverlayProvider.Get().RemoveNode(node, 3);
+                INativeOverlayProvider.Get().RemoveNode(node, 4);
                 node.Dispose();
             }
         });
@@ -159,14 +159,14 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
             Size = new Vector2(panel.Width, 50.0f),
         };
 
-        INativeOverlayProvider.Get().AddNode(node, 3);
+        INativeOverlayProvider.Get().AddNode(node, 4);
         panelNodes[panel] = node;
     }
 
     private void RemovePanelNode(TodoPanelConfig panel) {
         if (!panelNodes.Remove(panel, out var node)) return;
 
-        INativeOverlayProvider.Get().RemoveNode(node, 3);
+        INativeOverlayProvider.Get().RemoveNode(node, 4);
         node.Dispose();
     }
 }

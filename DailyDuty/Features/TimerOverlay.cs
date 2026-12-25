@@ -39,7 +39,7 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
 
         await IFramework.Get().Run(() => {
             foreach (var node in timerNodes.Values) {
-                INativeOverlayProvider.Get().RemoveNode(node, 3);
+                INativeOverlayProvider.Get().RemoveNode(node, 4);
                 node.Dispose();
             }
         });
@@ -156,14 +156,14 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
         }
 
         node.SetInitialPosition(initialPosition);
-        INativeOverlayProvider.Get().AddNode(node, 3);
+        INativeOverlayProvider.Get().AddNode(node, 4);
         timerNodes[module.DisplayName] = node;
     }
 
     private void RemoveTimerNode(IModule module) {
         if (!timerNodes.Remove(module.DisplayName, out var node)) return;
 
-        INativeOverlayProvider.Get().RemoveNode(node, 3);
+        INativeOverlayProvider.Get().RemoveNode(node, 4);
         node.Dispose();
     }
 
