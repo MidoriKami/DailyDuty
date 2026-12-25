@@ -9,6 +9,7 @@ using Dalamud.Plugin.Services;
 using KamiToolKit.UI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Extensions;
 using KamiToolKit.UI.Nodes;
 using KamiToolKit.UI.Nodes.Components;
 
@@ -35,13 +36,9 @@ public class TodoOverlay : Feature<TodoOverlayConfig> {
     }
 
     public override async Task DisableAsync() {
-        await IFramework.Get().Run(() => {
-            foreach (var node in panelNodes.Values) {
-                INativeOverlayProvider.Get().RemoveNode(node, 4);
-                node.Dispose();
-            }
-        });
-
+        foreach (var node in panelNodes.Values) {
+            await INativeOverlayProvider.Get().DisposeNodeAsync(node, 4);
+        }
         panelNodes.Clear();
 
         panelEditNode = null;

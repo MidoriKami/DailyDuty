@@ -12,6 +12,7 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.Core.Enums;
+using KamiToolKit.Core.Extensions;
 using KamiToolKit.Core.Interfaces;
 
 namespace DailyDuty.Features;
@@ -37,13 +38,9 @@ public class TimerOverlay : Feature<TimerOverlayConfig> {
     public override async Task DisableAsync() {
         System.Controller.OnModuleStateChanged -= OnModuleStateChanged;
 
-        await IFramework.Get().Run(() => {
-            foreach (var node in timerNodes.Values) {
-                INativeOverlayProvider.Get().RemoveNode(node, 4);
-                node.Dispose();
-            }
-        });
-
+        foreach (var node in timerNodes.Values) {
+            await INativeOverlayProvider.Get().DisposeNodeAsync(node, 4);
+        }
         timerNodes.Clear();
     }
 
