@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 
 namespace DailyDuty.Interfaces;
 
@@ -16,7 +17,7 @@ public interface IResettable {
     /// <summary>
     /// Resets this element.
     /// </summary>
-    void Reset();
+    Task Reset();
 
     /// <summary>
     /// Gets the datetime of when this module needs to be reset next.

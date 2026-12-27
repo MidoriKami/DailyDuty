@@ -263,7 +263,7 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
             Config.Save();
         }, out suppressionButton);
 
-    void IResettable.Reset()
+    Task IResettable.Reset()
         => Task.Run(async () => {
             await ResetAsync();
 

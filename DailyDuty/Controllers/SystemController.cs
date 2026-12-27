@@ -165,7 +165,7 @@ public class SystemController : IAsyncDisposable {
     private void OnLogin()
         => Task.Run(OnLoginAsync);
 
-    public async Task OnLoginAsync() {
+    private async Task OnLoginAsync() {
         Config = await SystemConfig.Load();
 
         await Task.WhenAll(Toggleables
@@ -181,7 +181,7 @@ public class SystemController : IAsyncDisposable {
     private void OnLogout(int type, int code)
         => Task.Run(OnLogoutAsync);
 
-    public async Task OnLogoutAsync() {
+    private async Task OnLogoutAsync() {
         await Task.WhenAll(Toggleables
             .Where(toggleable => toggleable is { Enabled: true })
             .Select(toggleable => DisableModule(toggleable, false))
@@ -283,6 +283,17 @@ public class SystemController : IAsyncDisposable {
 
             await toggleable.EnableAsync();
             toggleable.LoadState = State.Enabled;
+
+            if (toggleable is IResettable resettable) {
+                if (resettable.IsResetDue()) {
+                    if (resettable is INamed { DisplayName: var name }) {
+                        IPluginLog.Get().Info($"Resetting {name}");
+                    }
+
+                    await resettable.Reset();
+                }
+            }
+
             toggleable.Enabled = true;
 
             if (toggleable is IModule module) {
