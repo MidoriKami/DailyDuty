@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Threading.Tasks;
 using DailyDuty.Data;
 using DailyDuty.Enums;
@@ -11,6 +10,7 @@ using Dalamud.Plugin.Services;
 using Dalamud.Utility;
 using KamiToolKit.Controls.Builders;
 using KamiToolKit.UI.Nodes;
+using Lumina.Extensions;
 using Lumina.Text.ReadOnly;
 
 namespace DailyDuty.Modules;
@@ -101,11 +101,13 @@ public class TreasureMap : Module<TreasureMapData, TreasureMapConfig>, ISpecialR
 
         var itemInfo = IDataManager.Get().GetExcelSheet<Item>().GetRow((uint) itemId);
 
-        var treasureHunt = IDataManager.Get().GetExcelSheet<TreasureHuntRank>()
-            .FirstOrDefault(hunt => hunt.ItemName.RowId == itemId);
-        if (treasureHunt.RowId == 0) return;
+        var treasureHuntRank = IDataManager.Get()
+            .GetExcelSheet<TreasureHuntRank>()
+            .FirstOrNull(hunt => hunt.ItemName.RowId == itemId);
 
-        IPluginLog.Get().Debug($"Player gathered {itemInfo.Name} corresponding to TreasureHuntRank#{treasureHunt.RowId}");
+        if (treasureHuntRank is not { } treasureHuntData) return;
+
+        IPluginLog.Get().Debug($"Player gathered {itemInfo.Name} corresponding to TreasureHuntRank#{treasureHuntData.RowId}");
 
         Data.LastMapGatheredTime = DateTime.UtcNow;
         Data.NextReset = GetSpecialNextResetTime();
