@@ -76,6 +76,12 @@ public class Levequest : Module<LevequestData, LevequestConfig>, ISpecialResetta
         message ?? $"{RemainingAllowances - Config.NotificationThreshold} {Strings.Levequest_StatusMessageIncomplete}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        DisplayName,
+        message ?? Strings.Levequest_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         DisplayName,

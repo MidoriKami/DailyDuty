@@ -58,6 +58,12 @@ public class BeastTribes : Module<BeastTribesData, BeastTribesConfig>, IDailyRes
         message ?? $"{RemainingAllowances - Config.NotificationThreshold} {Strings.BeastTribes_StatusMessageIncomplete}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        DisplayName,
+        message ?? Strings.BeastTribes_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         DisplayName,

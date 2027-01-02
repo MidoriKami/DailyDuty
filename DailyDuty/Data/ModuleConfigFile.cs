@@ -20,6 +20,11 @@ public abstract class ModuleConfigFile<T> : FileBase<T> where T : ModuleConfigFi
     public bool ResetMessages { get; set; }
 
     /// <summary>
+    /// Gets whether a message should be sent when this module is completed.
+    /// </summary>
+    public bool CompletionMessages { get; set; } = true;
+
+    /// <summary>
     /// Gets what chat channel to use for this module, defaults to Dalamud's set channel on initial creation.
     /// </summary>
     public XivChatType MessageChatChannel { get; set; } = DailyDuty.PluginInterface.GeneralChatType;
@@ -33,6 +38,11 @@ public abstract class ModuleConfigFile<T> : FileBase<T> where T : ModuleConfigFi
     /// Gets a custom reset message string that the user can set.
     /// </summary>
     public string CustomResetMessage { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets a custom completion message string that the user can set.
+    /// </summary>
+    public string CustomCompletionMessage { get; set; } = string.Empty;
 
     /// <summary>
     /// Gets whether this module's status is being forced to complete.

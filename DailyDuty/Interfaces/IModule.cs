@@ -48,6 +48,11 @@ public interface IModule : IToggleable, IResettable {
     /// Sends the module's reset message.
     /// </summary>
     void SendResetMessage();
+
+    /// <summary>
+    /// Checks whether the module has just been completed and sends a notification if configured.
+    /// </summary>
+    void TrySendCompletionMessage();
 }
 
 public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new() where TU : ModuleConfigFile<TU>, new() {
@@ -146,6 +151,12 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
     protected abstract void SendResetMessage(ReadOnlySeString? message);
 
     /// <summary>
+    /// Sends a chat message reporting that the module was completed.
+    /// </summary>
+    /// <param name="message">The completion message to send.</param>
+    protected abstract void SendCompletionMessage(ReadOnlySeString? message);
+
+    /// <summary>
     /// Gets the reset period for non-standard modules.
     /// </summary>
     protected virtual TimeSpan GetSpecialResetPeriod() => TimeSpan.FromDays(1);
@@ -162,6 +173,7 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
     protected virtual DateTime? GetWindowEndTimeOverride() => null;
 
     private TextButtonNode? suppressionButton;
+    private CompletionStatus? lastCompletionStatus;
 
     private bool IsActive => LoadState is State.Enabled && !Config.Suppressed;
 
@@ -213,6 +225,20 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
         }
     }
 
+    void IModule.TrySendCompletionMessage() {
+        if (!IsActive || !Config.CompletionMessages) {
+            lastCompletionStatus = null;
+            return;
+        }
+
+        var currentStatus = GetCompletionStatus();
+        if (lastCompletionStatus is { } and not CompletionStatus.Complete && currentStatus is CompletionStatus.Complete) {
+            SendCompletionMessage(Config.CustomCompletionMessage is { Length: > 0 } customMessage ? customMessage : null);
+        }
+
+        lastCompletionStatus = currentStatus;
+    }
+
     void IModule.BuildGenericConfig(NodeBuilder builder) => builder
         .TextCentered(Strings.NotificationSettingsNode_NotificationSettings, 14)
         .Separator()
@@ -227,6 +253,10 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
         })
         .CheckboxRow(Strings.NotificationSettingsNode_ResetStatus, Config.ResetMessages, val => {
             Config.ResetMessages = val;
+            Config.Save();
+        })
+        .CheckboxRow(Strings.NotificationSettingsNode_CompletionStatus, Config.CompletionMessages, val => {
+            Config.CompletionMessages = val;
             Config.Save();
         })
         .Spacer(10.0f)
@@ -245,6 +275,14 @@ public abstract class Module<T, TU> : IModule where T : ModuleDataFile<T>, new()
             Config.CustomResetMessage = inputChanged.ToString();
             Config.Save();
         }, Config.CustomResetMessage)
+        .Spacer(10.0f)
+        .TextCentered(Strings.NotificationSettingsNode_CustomCompletion, 14)
+        .Separator()
+        .Spacer(5.0f)
+        .InputText(inputChanged => {
+            Config.CustomCompletionMessage = inputChanged.ToString();
+            Config.Save();
+        }, Config.CustomCompletionMessage)
         .Spacer(10.0f)
         .TextCentered(Strings.NotificationSettingsNode_ChatChannel, 14)
         .Separator()

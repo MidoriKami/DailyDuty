@@ -170,6 +170,13 @@ public class WondrousTails : Module<WondrousTailsData, WondrousTailsConfig>, IWe
         message ?? GetStatusMessage()
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        openWondrousTailsPayload,
+        DisplayName,
+        message ?? Strings.WondrousTails_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         openWondrousTailsPayload,

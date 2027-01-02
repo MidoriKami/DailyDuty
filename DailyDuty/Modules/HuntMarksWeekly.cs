@@ -76,6 +76,12 @@ public class HuntMarksWeekly : Module<HuntMarksWeeklyData, HuntMarksWeeklyConfig
         message ?? $"{Config.TrackedHuntMarks.Count - Config.TrackedHuntMarks.Count(Excel.IsComplete<MobHuntOrderType>)} {Strings.HuntMarksWeekly_StatusMessageIncomplete}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        DisplayName,
+        message ?? Strings.HuntMarksWeekly_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         DisplayName,

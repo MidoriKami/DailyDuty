@@ -141,9 +141,14 @@ public class FashionReport : Module<FashionReportData, FashionReportConfig>, ISp
 
     protected override void SendStatusMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
-        goldSaucerTeleportPayload,
         DisplayName,
         message ?? StatusMessage
+    );
+
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        DisplayName,
+        message ?? Strings.FashionReport_StatusMessageComplete
     );
 
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(

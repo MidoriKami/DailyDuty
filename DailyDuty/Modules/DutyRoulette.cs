@@ -146,6 +146,13 @@ public class DutyRoulette : Module<DutyRouletteData, DutyRouletteConfig>, IDaily
         message ?? $"{Config.TrackedRoulettes.Count - Config.TrackedRoulettes.Count(Excel.IsComplete<ContentRoulette>)} {Strings.DutyRoulette_StatusMessageIncomplete}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        openRoulettePayload,
+        DisplayName,
+        message ?? Strings.DutyRoulette_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         openRoulettePayload,

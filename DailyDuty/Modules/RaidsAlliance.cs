@@ -118,6 +118,13 @@ public class RaidsAlliance : Module<RaidsAllianceData, RaidsAllianceConfig>, IWe
         message ?? $"{GetIncompleteCount()} {Strings.RaidsAlliance_StatusMessageIncomplete}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        openDutyFinderPayload,
+        DisplayName,
+        message ?? Strings.RaidsAlliance_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         openDutyFinderPayload,

@@ -1023,7 +1023,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Attempts Available.
+        ///     Looks up a localized string similar to Tickets Remaining.
         /// </summary>
         internal static string MiniCactpot_AttemptsAvailable {
             get {
@@ -1032,7 +1032,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Attempts Not Updated.
+        ///     Looks up a localized string similar to Tickets Not Updated.
         /// </summary>
         internal static string MiniCactpot_AttemptsNotUpdated {
             get {
@@ -1095,6 +1095,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to Custom Completion Message.
+        /// </summary>
+        internal static string NotificationSettingsNode_CustomCompletion {
+            get {
+                return ResourceManager.GetString("NotificationSettingsNode_CustomCompletion", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///     Looks up a localized string similar to Custom Reset Message.
         /// </summary>
         internal static string NotificationSettingsNode_CustomReset {
@@ -1103,6 +1112,15 @@ namespace Resources {
             }
         }
         
+        /// <summary>
+        ///     Looks up a localized string similar to Send status on module completion.
+        /// </summary>
+        internal static string NotificationSettingsNode_CompletionStatus {
+            get {
+                return ResourceManager.GetString("NotificationSettingsNode_CompletionStatus", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///     Looks up a localized string similar to Custom Status Message.
         /// </summary>
@@ -2216,6 +2234,186 @@ namespace Resources {
         internal static string WondrousTails_UnclaimedNotification {
             get {
                 return ResourceManager.GetString("WondrousTails_UnclaimedNotification", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string BeastTribes_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("BeastTribes_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string ChallengeLog_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("ChallengeLog_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string CustomDelivery_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("CustomDelivery_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string DomanEnclave_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("DomanEnclave_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string DutyRoulette_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("DutyRoulette_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string FashionReport_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("FashionReport_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string FauxHollows_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("FauxHollows_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string GrandCompanyProvision_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("GrandCompanyProvision_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string GrandCompanySquadron_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("GrandCompanySquadron_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string GrandCompanySupply_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("GrandCompanySupply_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string HuntMarksDaily_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("HuntMarksDaily_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string HuntMarksWeekly_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("HuntMarksWeekly_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string JumboCactpot_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("JumboCactpot_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string Levequest_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("Levequest_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string MaskedCarnivale_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("MaskedCarnivale_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string MiniCactpot_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("MiniCactpot_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string RaidsAlliance_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("RaidsAlliance_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string RaidsNormal_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("RaidsNormal_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string TreasureMap_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("TreasureMap_StatusMessageComplete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Looks up a localized string similar to Module has been completed..
+        /// </summary>
+        internal static string WondrousTails_StatusMessageComplete {
+            get {
+                return ResourceManager.GetString("WondrousTails_StatusMessageComplete", resourceCulture);
             }
         }
     }

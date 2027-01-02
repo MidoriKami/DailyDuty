@@ -105,7 +105,6 @@ public class GrandCompanySquadron : Module<GrandCompanySquadronData, GrandCompan
 
     protected override void SendStatusMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
-        grandCompanyTeleportPayload,
         DisplayName,
         message ?? GetCompletionStatus() switch {
             CompletionStatus.Complete => Strings.GrandCompanySquadron_StatusMessageResultsReady,
@@ -113,6 +112,13 @@ public class GrandCompanySquadron : Module<GrandCompanySquadronData, GrandCompan
             CompletionStatus.InProgress => Strings.GrandCompanySquadron_MissionStarted,
             _ => Strings.GrandCompanySquadron_StatusMessageNotStarted,
         }
+    );
+
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        grandCompanyTeleportPayload,
+        DisplayName,
+        message ?? Strings.GrandCompanySquadron_StatusMessageComplete
     );
 
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(

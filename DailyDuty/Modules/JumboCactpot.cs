@@ -91,6 +91,13 @@ public class JumboCactpot : Module<JumboCactpotData, JumboCactpotConfig>, ISpeci
         message ?? $"{3 - Data.Tickets.Count} {Strings.JumboCactpot_StatusMessageRemaining}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        goldSaucerTeleportPayload,
+        DisplayName,
+        message ?? Strings.JumboCactpot_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         goldSaucerTeleportPayload,

@@ -72,6 +72,12 @@ public class TreasureMap : Module<TreasureMapData, TreasureMapConfig>, ISpecialR
         message ?? Strings.TreasureMap_Gatherable
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        DisplayName,
+        message ?? Strings.TreasureMap_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         DisplayName,

@@ -139,6 +139,13 @@ public class GrandCompanyProvision : Module<GrandCompanyProvisionData, GrandComp
         );
     }
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        grandCompanyTeleportPayload,
+        DisplayName,
+        message ?? Strings.GrandCompanyProvision_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         grandCompanyTeleportPayload,

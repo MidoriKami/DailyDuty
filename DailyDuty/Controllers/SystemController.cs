@@ -212,6 +212,10 @@ public class SystemController : IAsyncDisposable {
 
             updatable.Update();
         }
+
+        foreach (var module in Modules) {
+            module.TrySendCompletionMessage();
+        }
     }
 
     private void OnTerritoryChanged(uint territoryId) {

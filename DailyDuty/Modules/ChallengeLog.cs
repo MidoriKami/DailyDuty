@@ -116,6 +116,13 @@ public class ChallengeLog : Module<ChallengeLogData, ChallengeLogConfig>, IConfi
         defaultMessage ?? $"{Config.TrackedEntries.Count - Config.TrackedEntries.Count(Excel.IsComplete<ContentsNote>)} {Strings.ChallengeLog_StatusMessageIncomplete}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? defaultMessage) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        openChallengeLogPayload,
+        DisplayName,
+        defaultMessage ?? Strings.ChallengeLog_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? defaultMessage) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         openChallengeLogPayload,

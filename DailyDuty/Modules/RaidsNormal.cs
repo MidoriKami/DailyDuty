@@ -118,6 +118,13 @@ public class RaidsNormal : Module<RaidsNormalData, RaidsNormalConfig>, IWeeklyRe
         message ?? $"{GetIncompleteCount()} {Strings.RaidsNormal_StatusMessageIncomplete}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        openDutyFinderPayload,
+        DisplayName,
+        message ?? Strings.RaidsNormal_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         openDutyFinderPayload,

@@ -70,7 +70,14 @@ public class MiniCactpot : Module<MiniCactpotData, MiniCactpotConfig>, IDailyRes
         Config.MessageChatChannel,
         goldSaucerTeleportPayload,
         DisplayName,
-        message ?? $"{Data.AllowancesRemaining} Attempt(s) Remaining"
+        message ?? $"{Data.AllowancesRemaining} Ticket(s) Remaining"
+    );
+
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        goldSaucerTeleportPayload,
+        DisplayName,
+        message ?? Strings.MiniCactpot_StatusMessageComplete
     );
 
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(

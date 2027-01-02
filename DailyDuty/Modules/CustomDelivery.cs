@@ -58,6 +58,12 @@ public class CustomDelivery : Module<CustomDeliveryData, CustomDeliveryConfig>, 
         message ?? $"{RemainingAllowances - Config.NotificationThreshold} {Strings.CustomDelivery_StatusMessageIncomplete}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        DisplayName,
+        message ?? Strings.CustomDelivery_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         DisplayName,

@@ -123,6 +123,13 @@ public class DomanEnclave : Module<DomanEnclaveData, DomanEnclaveConfig>, IWeekl
         message ?? $"{Data.RemainingAllowance:N0} {Strings.DomanEnclave_AllowanceRemaining}"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        domanEnclaveTeleportPayload,
+        DisplayName,
+        message ?? Strings.DomanEnclave_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         domanEnclaveTeleportPayload,

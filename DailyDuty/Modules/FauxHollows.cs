@@ -79,6 +79,13 @@ public class FauxHollows : Module<FauxHollowsData, FauxHollowsConfig>, IWeeklyRe
         message ?? "Unreal Trial for Faux Hollows Incomplete"
     );
 
+    protected override void SendCompletionMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
+        Config.MessageChatChannel,
+        idyllShireTeleportPayload,
+        DisplayName,
+        message ?? Strings.FauxHollows_StatusMessageComplete
+    );
+
     protected override void SendResetMessage(ReadOnlySeString? message) => IChatGui.Get().PrintMessage(
         Config.MessageChatChannel,
         idyllShireTeleportPayload,
