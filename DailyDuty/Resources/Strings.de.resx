@@ -149,11 +149,17 @@
   <data name="NotificationSettingsNode_ResetStatus" xml:space="preserve">
     <value>Send status on module reset</value>
   </data>
+  <data name="NotificationSettingsNode_CompletionStatus" xml:space="preserve">
+    <value>Send status on module completion</value>
+  </data>
   <data name="NotificationSettingsNode_CustomStatus" xml:space="preserve">
     <value>Custom Status Message</value>
   </data>
   <data name="NotificationSettingsNode_CustomReset" xml:space="preserve">
     <value>Custom Reset Message</value>
+  </data>
+  <data name="NotificationSettingsNode_CustomCompletion" xml:space="preserve">
+    <value>Custom Completion Message</value>
   </data>
   <data name="NotificationSettingsNode_ChatChannel" xml:space="preserve">
     <value>Chat Channel</value>
@@ -507,10 +513,10 @@
     <value>Warnings are sent when remaining allowances are above this threshold.</value>
   </data>
   <data name="MiniCactpot_AttemptsAvailable" xml:space="preserve">
-    <value>Attempts Available</value>
+    <value>Tickets Remaining</value>
   </data>
   <data name="MiniCactpot_AttemptsNotUpdated" xml:space="preserve">
-    <value>Attempts Not Updated</value>
+    <value>Tickets Not Updated</value>
   </data>
   <data name="RaidsAlliance_NoneLimited" xml:space="preserve">
     <value>No raids are currently limited.</value>
@@ -646,6 +652,66 @@
   </data>
   <data name="WondrousTails_StatusMessageStickerRemaining" xml:space="preserve">
     <value>Stickers Remaining</value>
+  </data>
+  <data name="BeastTribes_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="ChallengeLog_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="CustomDelivery_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="DomanEnclave_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="DutyRoulette_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="FashionReport_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="FauxHollows_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="GrandCompanyProvision_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="GrandCompanySquadron_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="GrandCompanySupply_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="HuntMarksDaily_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="HuntMarksWeekly_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="JumboCactpot_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="Levequest_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="MaskedCarnivale_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="MiniCactpot_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="RaidsAlliance_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="RaidsNormal_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="TreasureMap_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
+  </data>
+  <data name="WondrousTails_StatusMessageComplete" xml:space="preserve">
+    <value>Module has been completed.</value>
   </data>
   <data name="BeastTribes_StatusMessageReset" xml:space="preserve">
     <value>Module has been reset.</value>
